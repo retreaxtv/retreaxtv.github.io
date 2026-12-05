@@ -56,6 +56,8 @@ jobs:
       - run: node scripts/update.mjs
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          TWITCH_CLIENT_ID: ${{ secrets.TWITCH_CLIENT_ID }}
+          TWITCH_CLIENT_SECRET: ${{ secrets.TWITCH_CLIENT_SECRET }}
       - name: Änderungen speichern
         run: |
           git config user.name "github-actions[bot]"

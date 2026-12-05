@@ -192,8 +192,17 @@
       </a>`).join('');
   }
 
-  function setupTwitch(cfg) {
+  function setupTwitch(cfg, feed) {
     const tw = cfg.twitch || {};
+    // Offline-Banner von Twitch über dem Offline-Text
+    if (feed.twitchOffline) {
+      const img = document.createElement('img');
+      img.className = 'off-banner';
+      img.alt = 'Offline-Banner von ' + tw.channel;
+      img.src = safeUrl(feed.twitchOffline);
+      img.onerror = () => img.remove();
+      $('offline').prepend(img);
+    }
     if (!tw.channel) { $('twitch').hidden = true; return; }
     $('schedule').textContent = tw.schedule || 'Folg mir auf Twitch, dann verpasst du keinen Stream. Sobald ich live bin, siehst du den Stream direkt hier.';
     $('twitchLink').href = `https://www.twitch.tv/${encodeURIComponent(tw.channel)}`;
@@ -238,7 +247,7 @@
     renderPlan(cfg);
     renderBusiness(cfg);
     discordCount(cfg);
-    setupTwitch(cfg);
+    setupTwitch(cfg, feed);
     if (feed.updated) {
       $('updated').textContent = 'Zuletzt aktualisiert: ' + new Date(feed.updated).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
     }

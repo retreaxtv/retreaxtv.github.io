@@ -284,6 +284,33 @@ async function avatar(cfg) {
   return ['data/thumbs/avatar.jpg'];
 }
 
+// Twitch-Offline-Banner über die offizielle Helix-API (App-Zugang, kein Login nötig).
+// Braucht TWITCH_CLIENT_ID und TWITCH_CLIENT_SECRET (auf GitHub als Secrets).
+async function twitchBanner(cfg) {
+  const id = (process.env.TWITCH_CLIENT_ID || '').trim();
+  const secret = (process.env.TWITCH_CLIENT_SECRET || '').trim();
+  if (!id || !secret || !cfg.twitch?.channel) { console.log('  (keine Twitch-Schlüssel gesetzt, Offline-Banner wird übersprungen)'); return []; }
+  const tr = await fetch('https://id.twitch.tv/oauth2/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ client_id: id, client_secret: secret, grant_type: 'client_credentials' })
+  });
+  const tj = await tr.json().catch(() => ({}));
+  if (!tj.access_token) throw new Error('Twitch-Anmeldung: ' + (tj.message || `HTTP ${tr.status}`));
+  const ur = await fetch(`https://api.twitch.tv/helix/users?login=${encodeURIComponent(cfg.twitch.channel.toLowerCase())}`,
+    { headers: { 'Client-Id': id, Authorization: `Bearer ${tj.access_token}` } });
+  const uj = await ur.json().catch(() => ({}));
+  if (!ur.ok) throw new Error(uj.message || `HTTP ${ur.status}`);
+  const src = uj.data?.[0]?.offline_image_url;
+  if (!src) { console.log('  (auf Twitch ist kein Offline-Banner hinterlegt)'); return []; }
+  // Dateiname aus der Bild-Adresse, damit ein neuer Banner auch neu geladen wird
+  const tag = (src.match(/([0-9a-f-]{8,})/i) || [])[1] || 'banner';
+  const name = `twitch-offline-${tag.slice(0, 12)}.${/\.png/i.test(src) ? 'png' : 'jpg'}`;
+  await mkdir(THUMBS, { recursive: true });
+  await writeFile(join(THUMBS, name), await get(src, 'buffer'));
+  return [`data/thumbs/${name}`];
+}
+
 const cfg = JSON.parse(await readFile(CONFIG, 'utf8'));
 let old = {};
 try { old = JSON.parse(await readFile(OUT, 'utf8')); } catch {}
@@ -300,7 +327,8 @@ const feed = {
   tiktok: await safe('TikTok', () => tiktok(cfg), old.tiktok || []),
   reviews: [],
   lbStats: old.lbStats || null,
-  avatar: (await safe('Profilbild', () => avatar(cfg), old.avatar ? [old.avatar] : []))[0] || ''
+  avatar: (await safe('Profilbild', () => avatar(cfg), old.avatar ? [old.avatar] : []))[0] || '',
+  twitchOffline: (await safe('Twitch-Banner', () => twitchBanner(cfg), old.twitchOffline ? [old.twitchOffline] : []))[0] || ''
 };
 
 // Letterboxd: neueste Einträge (mit oder ohne Text) und Statistik aus demselben Feed
@@ -316,7 +344,7 @@ const feed = {
 try {
   const used = JSON.stringify(feed);
   for (const f of await readdir(THUMBS)) {
-    if (/^(ig|tiktok)-/.test(f) && !used.includes(`data/thumbs/${f}`)) await unlink(join(THUMBS, f));
+    if (/^(ig|tiktok|twitch-offline)-/.test(f) && !used.includes(`data/thumbs/${f}`)) await unlink(join(THUMBS, f));
   }
 } catch {}
 
