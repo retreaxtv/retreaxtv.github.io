@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Retreax · Kanäle</title>
-<meta name="description" content="Retreax: YouTube, Twitch, TikTok, Instagram, Discord und Filmreviews an einem Ort.">
+<meta name="description" content="Retreax: YouTube, Twitch, TikTok, Instagram, Discord, Film- und Game-Reviews an einem Ort.">
 <meta name="theme-color" content="#170e1c">
 <link rel="icon" href="data/thumbs/avatar.jpg" type="image/jpeg">
 <link rel="apple-touch-icon" href="data/thumbs/avatar.jpg">
@@ -73,16 +73,22 @@
   <section class="band films-band" aria-labelledby="filmTitle">
     <div class="wrap">
       <div class="row-head">
-        <h2 id="filmTitle">Meine Filmreviews</h2>
-        <a class="lb" id="lbLink" href="#">
-          <span class="lb-dots" aria-hidden="true"><i></i><i></i><i></i></span>Mein Letterboxd
+        <h2 id="filmTitle">Meine Reviews</h2>
+        <a class="lb" id="lbLink" href="#" target="_blank" rel="noopener">
+          <span class="lb-dots" id="lbDots" aria-hidden="true"><i></i><i></i><i></i></span><span id="lbLinkText">Mein Letterboxd</span>
         </a>
       </div>
-      <dl class="stats" id="lbStats" hidden></dl>
-      <div class="seg" id="lbSort" role="group" aria-label="Reviews sortieren" hidden>
-        <button type="button" data-sort="recent" aria-pressed="true">Zuletzt</button>
-        <button type="button" data-sort="top" aria-pressed="false">Best bewertet</button>
+      <div class="rv-tools">
+        <div class="seg kind" id="rvKind" role="group" aria-label="Filme oder Games" hidden>
+          <button type="button" data-kind="films" aria-pressed="true">Filme</button>
+          <button type="button" data-kind="games" aria-pressed="false">Games</button>
+        </div>
+        <div class="seg" id="lbSort" role="group" aria-label="Reviews sortieren" hidden>
+          <button type="button" data-sort="recent" aria-pressed="true">Zuletzt</button>
+          <button type="button" data-sort="top" aria-pressed="false">Best bewertet</button>
+        </div>
       </div>
+      <dl class="stats" id="lbStats" hidden></dl>
       <div class="reviews" id="reviews"></div>
     </div>
   </section>

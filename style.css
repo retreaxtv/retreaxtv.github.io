@@ -269,3 +269,8 @@ body.cinema .cinema-btn{background:#000000c0;border-color:#ffffff40;color:#fff}
   body.cinema .player{height:auto;aspect-ratio:16/9}
   body.cinema .chat{height:100%}
 }
+
+/* Umschalter Filme / Games */
+.rv-tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:16px}
+.rv-tools .seg{margin:0}
+.seg.kind button[aria-pressed="true"]{background:var(--bulb);color:#3a1a2a}

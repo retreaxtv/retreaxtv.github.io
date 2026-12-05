@@ -343,6 +343,92 @@ async function twitchBanner(cfg) {
   return [`data/thumbs/${name}`];
 }
 
+// Pile of Games (pileof.games): neueste Einträge, Reviews und Statistik vom öffentlichen Profil.
+// Die Seite liefert ihre Daten als Next.js-Schnipsel ("self.__next_f.push"), die hier ausgelesen werden.
+function nextData(html) {
+  return [...html.matchAll(/self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)/g)]
+    .map((m) => JSON.parse('"' + m[1] + '"')).join('');
+}
+function initialItems(s) {
+  const k = '"initialItems":';
+  const i = s.indexOf(k);
+  if (i < 0) return [];
+  let j = i + k.length, d = 0;
+  for (; j < s.length; j++) {
+    const ch = s[j];
+    if (ch === '"') { j++; while (s[j] !== '"') { if (s[j] === '\\') j++; j++; } continue; }
+    if (ch === '[' || ch === '{') d++;
+    else if (ch === ']' || ch === '}') { d--; if (!d) { j++; break; } }
+  }
+  return JSON.parse(s.slice(i + k.length, j));
+}
+async function games(cfg) {
+  const user = cfg.games?.user;
+  if (!user) return null;
+  const base = `https://pileof.games/u/${encodeURIComponent(user)}`;
+  const diaryPage = nextData(await get(`${base}/diary`));
+  const reviewPage = nextData(await get(`${base}/reviews`));
+  const diary = initialItems(diaryPage);
+  if (!diary.length) throw new Error('keine Einträge gefunden');
+  // Geschriebene Reviews (Originaltext) je Spiel
+  const texts = new Map(initialItems(reviewPage).map((r) => [r.game?.slug, r]));
+  // Lange Texte stehen als Verweis ("$2c") in einem eigenen Schnipsel: "2c:T<Länge in Bytes, hex>,<Text>"
+  const resolve = (v) => {
+    const m = /^\$([0-9a-f]+)$/.exec(v || '');
+    if (!m) return v || '';
+    const at = reviewPage.indexOf(m[1] + ':T');
+    if (at < 0) return '';
+    const comma = reviewPage.indexOf(',', at);
+    const len = parseInt(reviewPage.slice(at + m[1].length + 2, comma), 16);
+    return Buffer.from(reviewPage.slice(comma + 1, comma + 1 + len * 2)).subarray(0, len).toString('utf8');
+  };
+  // Ein Spiel kann mehrfach im Tagebuch stehen (z. B. "durchgespielt" und "Review"): nur der neueste Eintrag zählt
+  const seen = new Set();
+  const list = [];
+  for (const e of diary) {
+    const g = e.game || {};
+    if (!g.slug || seen.has(g.slug)) continue;
+    seen.add(g.slug);
+    const rv = texts.get(g.slug);
+    list.push({
+      slug: g.slug,
+      title: g.name,
+      year: g.releaseYear ? String(g.releaseYear) : '',
+      rating: typeof e.rating === 'number' ? e.rating / 2 : null, // POG bewertet mit 1–10, die Seite zeigt Sterne bis 5
+      liked: !!e.liked || diary.some((x) => x.game?.slug === g.slug && x.liked),
+      done: diary.some((x) => x.game?.slug === g.slug && x.completed),
+      watched: e.loggedOn || null,
+      url: `https://pileof.games/games/${g.slug}`,
+      cover: g.coverImageId || '',
+      text: rv && !rv.containsSpoilers ? resolve(rv.body).trim() : '',
+      spoiler: !!(rv && rv.containsSpoilers)
+    });
+  }
+  // Cover lokal speichern
+  await mkdir(THUMBS, { recursive: true });
+  for (const g of list) {
+    if (!g.cover) { g.poster = ''; continue; }
+    const name = `game-${g.cover}.jpg`;
+    try { await writeFile(join(THUMBS, name), await get(`https://images.igdb.com/igdb/image/upload/t_cover_big/${g.cover}.jpg`, 'buffer')); g.poster = `data/thumbs/${name}`; }
+    catch (e) { warn('Spiele-Cover: ' + e.message); g.poster = ''; }
+  }
+  const clean = list.map(({ slug, cover, ...r }) => r);
+  const rated = clean.filter((g) => g.rating);
+  const num = (re) => Number((diaryPage.match(re)?.[1] || '').replace(/[,.]/g, '')) || 0;
+  const count = cfg.games?.count || 6;
+  return {
+    recent: clean.slice(0, count),
+    top: [...rated].sort((a, b) => b.rating - a.rating || Date.parse(b.watched) - Date.parse(a.watched)).slice(0, count),
+    stats: {
+      entries: num(/([\d,.]+) entries/),
+      hours: num(/([\d,.]+) hours/),
+      games: seen.size,
+      avg: rated.length ? Math.round(rated.reduce((s, g) => s + g.rating, 0) / rated.length * 10) / 10 : null,
+      likes: clean.filter((g) => g.liked).length
+    }
+  };
+}
+
 const cfg = JSON.parse(await readFile(CONFIG, 'utf8'));
 let old = {};
 try { old = JSON.parse(await readFile(OUT, 'utf8')); } catch {}
@@ -374,11 +460,17 @@ const feed = {
   } else feed.reviews = old.reviews || [];
 }
 
+// Games von Pile of Games
+try {
+  const g = await games(cfg);
+  if (g) { feed.games = g; console.log('✓ Games: ' + g.recent.length); }
+} catch (e) { warn('Games: ' + e.message + ' (alter Stand bleibt)'); if (old.games) feed.games = old.games; }
+
 // Alte gespeicherte Bilder löschen, die nicht mehr gebraucht werden
 try {
   const used = JSON.stringify(feed);
   for (const f of await readdir(THUMBS)) {
-    if (/^(ig|tiktok|twitch-offline|story)-/.test(f) && !used.includes(`data/thumbs/${f}`)) await unlink(join(THUMBS, f));
+    if (/^(ig|tiktok|twitch-offline|story|game)-/.test(f) && !used.includes(`data/thumbs/${f}`)) await unlink(join(THUMBS, f));
   }
 } catch {}
 

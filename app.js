@@ -269,21 +269,6 @@
     show(first);
   }
 
-  function renderStats(feed) {
-    const s = feed.lbStats;
-    if (!s || !s.total) return;
-    const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
-    const tiles = [];
-    // Ohne vollständige Daten fürs Jahr (Feed reicht nicht bis 1. Januar) steht ein "+" dahinter
-    tiles.push([`Filme ${s.year}`, s.yearComplete ? s.yearCount : `${s.yearCount}+`]);
-    if (s.monthComplete) tiles.push(['Diesen Monat', s.monthCount]);
-    if (s.avg) tiles.push(['Ø Bewertung', `${String(s.avg).replace('.', ',')} ★`]);
-    if (s.likes) tiles.push(['Mit Herz', `${s.likes} ♥`]);
-    const el = $('lbStats');
-    el.innerHTML = tiles.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
-    el.hidden = false;
-  }
-
   async function discordCount(cfg) {
     const code = (cfg.discord || '').match(/(?:discord\.gg|discord(?:app)?\.com\/invite)\/([\w-]+)/)?.[1];
     if (!code) return;
@@ -335,27 +320,84 @@
     return `<span class="stars" aria-label="${String(r).replace('.', ',')} von 5 Sternen">${'★'.repeat(full)}${half ? '½' : ''}</span>`;
   };
 
+  // Reviews: Filme (Letterboxd) und Games (Pile of Games), jeweils "Zuletzt" oder "Best bewertet"
   function renderReviews(cfg, feed) {
     const lb = cfg.letterboxd || {};
-    const link = $('lbLink');
-    if (lb.user) link.href = `https://letterboxd.com/${encodeURIComponent(lb.user)}/`; else link.hidden = true;
-    const lists = { recent: feed.reviews || [], top: (feed.lbStats && feed.lbStats.top) || [] };
-    const show = (which) => {
-      try { localStorage.setItem('lbSort', which); } catch {}
-      for (const b of document.querySelectorAll('#lbSort button')) b.setAttribute('aria-pressed', String(b.dataset.sort === which));
-      drawReviews(lists[which].length ? lists[which] : lists.recent);
+    const pog = cfg.games || {};
+    const g = feed.games || null;
+    const fs = feed.lbStats;
+    const num = (x) => Number(x).toLocaleString('de-DE');
+    const kinds = {
+      films: {
+        lists: { recent: feed.reviews || [], top: (fs && fs.top) || [] },
+        link: lb.user ? `https://letterboxd.com/${encodeURIComponent(lb.user)}/` : '',
+        linkText: 'Mein Letterboxd',
+        site: 'Letterboxd',
+        tiles: () => {
+          if (!fs || !fs.total) return [];
+          const t = [[`Filme ${fs.year}`, fs.yearComplete ? fs.yearCount : `${fs.yearCount}+`]];
+          if (fs.monthComplete) t.push(['Diesen Monat', fs.monthCount]);
+          if (fs.avg) t.push(['Ø Bewertung', `${String(fs.avg).replace('.', ',')} ★`]);
+          if (fs.likes) t.push(['Mit Herz', `${fs.likes} ♥`]);
+          return t;
+        }
+      },
+      games: {
+        lists: { recent: (g && g.recent) || [], top: (g && g.top) || [] },
+        link: pog.user ? `https://pileof.games/u/${encodeURIComponent(pog.user)}` : '',
+        linkText: 'Mein Pile of Games',
+        site: 'Pile of Games',
+        tiles: () => {
+          const st = g && g.stats;
+          if (!st) return [];
+          const t = [['Games', num(st.games)]];
+          if (st.hours) t.push(['Gespielt', `${num(st.hours)} Std.`]);
+          if (st.avg) t.push(['Ø Bewertung', `${String(st.avg).replace('.', ',')} ★`]);
+          if (st.likes) t.push(['Mit Herz', `${st.likes} ♥`]);
+          return t;
+        }
+      }
     };
-    const seg = $('lbSort');
-    if (lists.top.length) {
-      seg.hidden = false;
-      seg.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.sort); });
-      let saved = 'recent';
-      try { saved = localStorage.getItem('lbSort') || 'recent'; } catch {}
-      show(lists[saved] ? saved : 'recent');
-    } else drawReviews(lists.recent);
+    const saved = (k, def) => { try { return localStorage.getItem(k) || def; } catch { return def; } };
+    const store = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+    let kind = saved('rvKind', 'films');
+    let sort = saved('lbSort', 'recent');
+    if (!kinds[kind].lists.recent.length) kind = 'films';
+
+    const draw = () => {
+      const k = kinds[kind];
+      for (const b of document.querySelectorAll('#rvKind button')) b.setAttribute('aria-pressed', String(b.dataset.kind === kind));
+      const hasTop = k.lists.top.length > 0;
+      $('lbSort').hidden = !hasTop;
+      if (!hasTop) sort = 'recent';
+      for (const b of document.querySelectorAll('#lbSort button')) b.setAttribute('aria-pressed', String(b.dataset.sort === sort));
+      const link = $('lbLink');
+      link.hidden = !k.link;
+      link.href = k.link || '#';
+      $('lbLinkText').textContent = k.linkText;
+      $('lbDots').hidden = kind !== 'films';
+      const tiles = k.tiles();
+      const el = $('lbStats');
+      el.innerHTML = tiles.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+      el.hidden = !tiles.length;
+      drawReviews(k.lists[sort].length ? k.lists[sort] : k.lists.recent, k.site);
+    };
+    // Umschalter Filme/Games nur, wenn es Games gibt
+    if (kinds.games.lists.recent.length) {
+      $('rvKind').hidden = false;
+      $('rvKind').addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        kind = b.dataset.kind; store('rvKind', kind); draw();
+      });
+    }
+    $('lbSort').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      sort = b.dataset.sort; store('lbSort', sort); draw();
+    });
+    draw();
   }
 
-  function drawReviews(list) {
+  function drawReviews(list, site) {
     if (!list.length) {
       $('reviews').innerHTML = '<p class="empty">Die neuesten Reviews erscheinen hier, sobald das Update-Skript das erste Mal gelaufen ist.</p>';
       return;
@@ -367,9 +409,9 @@
         </div>
         <div class="rv-body">
           <h3>${esc(r.title)} <span class="year">${esc(r.year)}</span></h3>
-          <p class="meta">${stars(r.rating)}${r.liked ? '<span class="heart" aria-label="Gefällt mir">♥</span>' : ''}${r.rewatch ? '<span class="pill">Rewatch</span>' : ''}<span class="when">${esc(ago(r.watched))}</span></p>
+          <p class="meta">${stars(r.rating)}${r.liked ? '<span class="heart" aria-label="Gefällt mir">♥</span>' : ''}${r.rewatch ? '<span class="pill">Rewatch</span>' : ''}${r.done ? '<span class="pill">Durchgespielt</span>' : ''}<span class="when">${esc(ago(r.watched))}</span></p>
           ${r.spoiler
-            ? `<p class="spoiler">Enthält Spoiler – auf Letterboxd lesen</p>`
+            ? `<p class="spoiler">Enthält Spoiler – auf ${esc(site)} lesen</p>`
             : r.text ? `<p class="rv-text">${esc(r.text)}</p>` : ''}
         </div>
       </a>`).join('');
@@ -454,7 +496,6 @@
     renderHeader(cfg);
     renderUploads(cfg, feed);
     renderReviews(cfg, feed);
-    renderStats(feed);
     renderPlan(cfg);
     renderBusiness(cfg);
     discordCount(cfg);
