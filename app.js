@@ -97,20 +97,44 @@
       </a>`;
     };
     const igUser = handleOf((cfg.channels || []).find((c) => c.platform === 'instagram')?.url || '').replace('@', '');
-    const last = stories[stories.length - 1];
+    const many = stories.length > 1;
     const stack = stories.length ? `
-      <button class="up story-stack" type="button" id="storyOpen" style="--c:${plat('instagram').color}" aria-label="Instagram-Stories ansehen">
+      <div class="up story-stack" style="--c:${plat('instagram').color}">
         <div class="thumb">
-          ${last.img ? `<img src="${esc(safeUrl(last.img))}" alt="" loading="lazy" onerror="this.remove()">` : ''}
-          <span class="tag">${svg('instagram')}Insta Stories</span>
-          ${cfg.avatar ? `<span class="ring"><img src="${esc(safeUrl(cfg.avatar))}" alt=""></span>` : ''}
-          <span class="count">${stories.length} ${stories.length === 1 ? 'Story' : 'Stories'}</span>
+          <img id="stackImg" src="" alt="" loading="lazy">
+          <button type="button" class="stack-open" id="storyOpen" aria-label="Story im Großformat ansehen"></button>
+          <span class="tag">${svg('instagram')}Instagram</span>
+          ${many ? `<button type="button" class="stack-nav prev" aria-label="Vorherige Story">‹</button>
+          <button type="button" class="stack-nav next" aria-label="Nächste Story">›</button>` : ''}
+          <span class="count" id="stackCount"></span>
         </div>
         <h3>Meine Stories${demo ? ' (Platzhalter)' : ''}</h3>
-        <p>${esc(agoShort(last.date))}</p>
-      </button>` : '';
+        <p id="stackTime"></p>
+      </div>` : '';
     $('uploads').innerHTML = `<div class="grid-up">${stack}${items.map(card).join('')}</div>`;
-    if (stories.length) $('storyOpen').addEventListener('click', () => openStories(stories, { demo, user: igUser, avatar: cfg.avatar }));
+    if (!stories.length) return;
+
+    // Im Stapel mit den Pfeilen durchblättern, Klick aufs Bild öffnet den Viewer an dieser Stelle
+    let cur = stories.length - 1; // neueste zuerst sichtbar
+    const paint = () => {
+      const s = stories[cur];
+      $('stackImg').src = s.img ? safeUrl(s.img) : '';
+      $('stackCount').textContent = many ? `${cur + 1} / ${stories.length}` : '1 Story';
+      $('stackTime').textContent = agoShort(s.date);
+    };
+    const card0 = document.querySelector('.story-stack');
+    card0.querySelector('.prev')?.addEventListener('click', () => { cur = (cur - 1 + stories.length) % stories.length; paint(); });
+    card0.querySelector('.next')?.addEventListener('click', () => { cur = (cur + 1) % stories.length; paint(); });
+    // Wischen auf dem Handy
+    let x0 = null;
+    card0.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    card0.addEventListener('touchend', (e) => {
+      if (x0 === null || !many) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { cur = (cur + (dx < 0 ? 1 : -1) + stories.length) % stories.length; paint(); }
+    });
+    $('storyOpen').addEventListener('click', () => openStories(stories, { demo, user: igUser, avatar: cfg.avatar, start: cur }));
+    paint();
   }
 
   // "vor 3 Std." für Stories
@@ -120,7 +144,7 @@
   };
 
   // Story-Viewer wie auf Instagram: Balken oben, tippen links/rechts, Pfeiltasten, Esc
-  function openStories(list, { demo, user, avatar }) {
+  function openStories(list, { demo, user, avatar, start: first = 0 }) {
     const DUR = 5000;
     const box = document.createElement('div');
     box.className = 'sv';
@@ -139,6 +163,8 @@
         <div class="sv-media" id="svMedia"></div>
         <button type="button" class="sv-nav prev" aria-label="Vorherige Story"></button>
         <button type="button" class="sv-nav next" aria-label="Nächste Story"></button>
+        <button type="button" class="sv-arrow prev" aria-label="Vorherige Story">‹</button>
+        <button type="button" class="sv-arrow next" aria-label="Nächste Story">›</button>
       </div>`;
     document.body.appendChild(box);
     document.body.style.overflow = 'hidden';
@@ -175,13 +201,13 @@
       else if (e.key === 'ArrowRight') show(i + 1);
       else if (e.key === 'ArrowLeft') show(i - 1);
     };
-    box.querySelector('.prev').addEventListener('click', () => show(i - 1));
-    box.querySelector('.next').addEventListener('click', () => show(i + 1));
+    box.querySelectorAll('.prev').forEach((b) => b.addEventListener('click', () => show(i - 1)));
+    box.querySelectorAll('.next').forEach((b) => b.addEventListener('click', () => show(i + 1)));
     box.querySelector('.sv-x').addEventListener('click', close);
     box.addEventListener('click', (e) => { if (e.target === box) close(); });
     document.addEventListener('keydown', onKey);
     box.querySelector('.sv-x').focus();
-    show(0);
+    show(first);
   }
 
   function renderStats(feed) {

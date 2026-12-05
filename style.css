@@ -194,9 +194,6 @@ h1{font-size:clamp(44px,8vw,84px);color:var(--bulb);text-shadow:0 0 24px #ffb84d
 .story-stack::before,.story-stack::after{content:"";position:absolute;left:8%;right:8%;top:-6px;height:12px;border-radius:12px 12px 0 0;
   background:#f56ba455;z-index:-1}
 .story-stack::after{left:16%;right:16%;top:-11px;background:#f56ba42a}
-.story-stack .ring{position:absolute;left:10px;bottom:10px;width:44px;height:44px;border-radius:50%;padding:2px;
-  background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)}
-.story-stack .ring img{width:100%;height:100%;border-radius:50%;border:2px solid var(--card);object-fit:cover}
 .story-stack .count{position:absolute;right:10px;bottom:12px;padding:3px 9px;border-radius:99px;background:#000000b0;font-size:12px;font-weight:600}
 .grid-up{padding-top:12px}
 
@@ -218,3 +215,15 @@ h1{font-size:clamp(44px,8vw,84px);color:var(--bulb);text-shadow:0 0 24px #ffb84d
 .sv-nav{position:absolute;top:70px;bottom:0;width:35%;border:0;background:none;cursor:pointer;z-index:2}
 .sv-nav.prev{left:0}.sv-nav.next{right:0;width:65%}
 .sv-x:focus-visible,.sv-nav:focus-visible,.story-stack:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
+
+.story-stack .thumb img{width:100%;height:100%;object-fit:cover}
+.stack-open{position:absolute;inset:0;border:0;background:none;cursor:pointer;z-index:1}
+.stack-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:34px;height:34px;border-radius:50%;border:0;
+  background:#000000a0;color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.stack-nav.prev{left:8px}.stack-nav.next{right:8px}
+.stack-nav:hover{background:#000000d0}
+.story-stack .tag,.story-stack .count{z-index:2;pointer-events:none}
+.sv-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:42px;height:42px;border-radius:50%;border:0;
+  background:#ffffffd9;color:#111;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
+.sv-arrow.prev{left:10px}.sv-arrow.next{right:10px}
+.stack-nav:focus-visible,.sv-arrow:focus-visible,.stack-open:focus-visible{outline:2px solid #ffd98a;outline-offset:2px}
