@@ -390,7 +390,7 @@
     if (!tw.channel) { $('twitch').hidden = true; return; }
     // Test: ?twitchtest=lofigirl zeigt einen anderen Kanal (nur für dich, ändert nichts an der Seite)
     const test = new URLSearchParams(location.search).get('twitchtest');
-    if (test && /^w{3,25}$/.test(test)) tw.channel = test;
+    if (test && /^[A-Za-z0-9_]{3,25}$/.test(test)) tw.channel = test;
     $('schedule').textContent = tw.schedule || 'Folg mir auf Twitch, dann verpasst du keinen Stream. Sobald ich live bin, siehst du den Stream direkt hier.';
     $('twitchLink').href = `https://www.twitch.tv/${encodeURIComponent(tw.channel)}`;
     const badge = $('liveBadge');
