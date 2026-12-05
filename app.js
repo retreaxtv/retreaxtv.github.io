@@ -445,7 +445,7 @@
         </div>
         <div class="rv-body">
           <h3>${esc(r.title)} <span class="year">${esc(r.year)}</span></h3>
-          <p class="meta">${stars(r.rating)}${r.liked ? '<span class="heart" aria-label="Gefällt mir">♥</span>' : ''}${r.rewatch ? '<span class="pill">Rewatch</span>' : ''}${r.done ? '<span class="pill">Durchgespielt</span>' : ''}<span class="when">${esc(ago(r.watched))}</span></p>
+          <p class="meta">${stars(r.rating)}${r.liked ? '<span class="heart" aria-label="Gefällt mir">♥</span>' : ''}${r.rewatch ? '<span class="pill">Rewatch</span>' : ''}${r.done ? '<span class="pill">Durchgespielt</span>' : ''}${site === 'Pile of Games' ? '' : `<span class="when">${esc(ago(r.watched))}</span>`}</p>
           ${r.spoiler
             ? `<p class="spoiler">Enthält Spoiler – auf ${esc(site)} lesen</p>`
             : r.text ? `<p class="rv-text">${esc(r.text)}</p>` : ''}
