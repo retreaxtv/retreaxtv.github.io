@@ -79,13 +79,34 @@ async function instagram(cfg) {
   if (!token) { console.log('  (kein IG_TOKEN gesetzt, Instagram wird übersprungen)'); return []; }
   const count = cfg.instagram?.count || 3;
   const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
-  const res = await fetch(`https://graph.instagram.com/me/media?fields=${fields}&limit=${count}&access_token=${encodeURIComponent(token)}`);
-  const json = await res.json();
-  if (!res.ok || json.error) {
-    const hint = token.startsWith('EAA') ? ' – das ist ein Facebook-Schlüssel (beginnt mit EAA), gebraucht wird der Instagram-Schlüssel (beginnt mit IG)'
-      : !token.startsWith('IG') ? ' – ein Instagram-Schlüssel beginnt normalerweise mit IG' : '';
-    throw new Error((json.error?.message || `HTTP ${res.status}`) + ` [Länge ${token.length}]` + hint);
+  const t = encodeURIComponent(token);
+  const call = async (url) => {
+    const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'access_token=' + t);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.error) throw new Error(j.error?.message || `HTTP ${r.status}`);
+    return j;
+  };
+  // Meta gibt je nach Einrichtung zwei Arten von Schlüsseln aus:
+  //  IG…  (Instagram-Login)  -> graph.instagram.com
+  //  EAA… (Facebook-/Unified-Login) -> graph.facebook.com, Instagram-Konto direkt oder über die verknüpfte Facebook-Seite
+  const FB = 'https://graph.facebook.com/v21.0';
+  const tries = token.startsWith('EAA') ? [
+    ['Facebook-API, Instagram-Konto direkt', () => call(`${FB}/me/media?fields=${fields}&limit=${count}`)],
+    ['Facebook-API über verknüpfte Seite', async () => {
+      const pages = await call(`${FB}/me/accounts?fields=instagram_business_account`);
+      const ig = (pages.data || []).map((p) => p.instagram_business_account?.id).find(Boolean);
+      if (!ig) throw new Error('kein Instagram-Konto mit einer Facebook-Seite verknüpft');
+      return call(`${FB}/${ig}/media?fields=${fields}&limit=${count}`);
+    }]
+  ] : [
+    ['Instagram-API', () => call(`https://graph.instagram.com/me/media?fields=${fields}&limit=${count}`)]
+  ];
+  let json = null; const errors = [];
+  for (const [label, fn] of tries) {
+    try { json = await fn(); console.log(`  Instagram über: ${label}`); break; }
+    catch (e) { errors.push(`${label}: ${e.message}`); }
   }
+  if (!json) throw new Error(errors.join(' | ') + ` [Schlüssel beginnt mit ${token.slice(0, 3)}…, Länge ${token.length}]`);
   await mkdir(THUMBS, { recursive: true });
   const out = [];
   for (const m of (json.data || []).slice(0, count)) {
