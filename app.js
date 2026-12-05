@@ -441,9 +441,10 @@
     badge.style.cursor = 'pointer';
   }
 
-  // Schneefall über der ganzen Seite. Bei "Animationen aus" im System stehen die Flocken still.
+  // Schneefall über der ganzen Seite. Bei "Animationen aus" im System gibt es keine Flocken.
   function snow() {
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const still = false;
     const c = document.createElement('canvas');
     c.className = 'snow';
     c.setAttribute('aria-hidden', 'true');
