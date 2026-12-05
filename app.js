@@ -202,6 +202,7 @@
       img.src = safeUrl(feed.twitchOffline);
       img.onerror = () => img.remove();
       $('offline').prepend(img);
+      document.querySelector('.off-state')?.remove(); // Banner zeigt den Offline-Status schon
     }
     if (!tw.channel) { $('twitch').hidden = true; return; }
     $('schedule').textContent = tw.schedule || 'Folg mir auf Twitch, dann verpasst du keinen Stream. Sobald ich live bin, siehst du den Stream direkt hier.';
