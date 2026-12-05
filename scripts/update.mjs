@@ -32,7 +32,8 @@ async function youtube(cfg) {
   if (!id) return [];
   const xml = await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`);
   const entries = xml.split('<entry>').slice(1);
-  return entries.slice(0, yt.count || 3).map((e) => {
+  // Nur lange Videos: Shorts laufen schon über TikTok und Instagram
+  return entries.map((e) => {
     const vid = (e.match(/<yt:videoId>([^<]+)/) || [])[1];
     const url = (e.match(/<link rel="alternate" href="([^"]+)/) || [])[1] || `https://www.youtube.com/watch?v=${vid}`;
     const short = url.includes('/shorts/');
@@ -44,7 +45,7 @@ async function youtube(cfg) {
       thumb: `https://i.ytimg.com/vi/${vid}/${short ? 'oar2' : 'hqdefault'}.jpg`,
       date: (e.match(/<published>([^<]+)/) || [])[1] || null
     };
-  });
+  }).filter((v) => !v.short).slice(0, yt.count || 3);
 }
 
 // Neueste TikToks über die offizielle Display-API. Den Zugangsschlüssel (TT_ACCESS_TOKEN)
