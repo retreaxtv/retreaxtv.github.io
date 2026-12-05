@@ -3,6 +3,19 @@
  "complete": true,
  "entries": [
   {
+   "id": "letterboxd-watch-1617218311",
+   "title": "Chronicle",
+   "year": "2012",
+   "rating": 3.5,
+   "liked": false,
+   "watched": "2026-12-05",
+   "rewatch": false,
+   "url": "https://letterboxd.com/retreax/film/chronicle/",
+   "poster": "https://a.ltrbxd.com/resized/sm/upload/85/vy/rs/s4/dMULLYV1wxEdG6P3uziGqdo6uFl-0-600-0-900-crop.jpg?v=7e5bf356e6",
+   "text": "",
+   "spoiler": false
+  },
+  {
    "title": "The Hunger Games: The Ballad of Songbirds & Snakes",
    "year": "2023",
    "watched": "2026-12-04",
