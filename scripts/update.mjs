@@ -366,9 +366,10 @@ async function twitchExtras(cfg) {
   if (!user) throw new Error('Twitch-Kanal nicht gefunden');
   const uid = user.id;
 
-  // Clips: die meistgesehenen aller Zeiten
-  const clipsRaw = (await api(`clips?broadcaster_id=${uid}&first=50`)).data || [];
-  const top = clipsRaw.sort((a, b) => b.view_count - a.view_count).slice(0, cfg.twitch?.clips || 3);
+  // Clips: die 3 neuesten, aber nur aus den letzten 14 Tagen (nach einer längeren Pause fällt der Bereich weg)
+  const since = new Date(Date.now() - (cfg.twitch?.clipDays || 14) * 864e5).toISOString();
+  const clipsRaw = (await api(`clips?broadcaster_id=${uid}&started_at=${encodeURIComponent(since)}&first=100`)).data || [];
+  const top = clipsRaw.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)).slice(0, cfg.twitch?.clips || 3);
   await mkdir(THUMBS, { recursive: true });
   const clips = [];
   for (const c of top) {

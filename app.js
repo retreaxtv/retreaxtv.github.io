@@ -307,7 +307,8 @@
   function renderTwitchInfo(cfg, feed) {
     const t = feed.twitch || {};
     const n = (x) => Number(x).toLocaleString('de-DE');
-    const clips = t.clips || [];
+    // Clips nur zeigen, wenn sie aus den letzten 14 Tagen stammen (Seite kann älter als das letzte Update sein)
+    const clips = (t.clips || []).filter((c) => Date.now() - Date.parse(c.date) < ((cfg.twitch && cfg.twitch.clipDays) || 14) * 864e5);
     if (clips.length) {
       const dur = (s) => { s = Math.round(s || 0); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
       $('clipRow').innerHTML = clips.map((c) => `
@@ -318,7 +319,7 @@
             ${c.duration ? `<span class="clip-dur">${dur(c.duration)}</span>` : ''}
           </div>
           <b>${esc(c.title)}</b>
-          <small>${n(c.views)} Aufrufe</small>
+          <small>${esc(ago(c.date))} · ${n(c.views)} Aufrufe</small>
         </a>`).join('');
       $('clips').hidden = false;
     }
