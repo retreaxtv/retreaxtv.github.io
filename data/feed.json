@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T14:01:25.666Z",
+  "updated": "2026-12-05T14:33:06.364Z",
   "youtube": [
     {
       "title": "Astrid sprengt halb Berk in die Luft! #kindheit #httyd #ohnezahn # #drachenzähmenleichtgemacht",
@@ -47,7 +47,29 @@
       "date": "2026-10-30T13:00:45.000Z"
     }
   ],
-  "tiktok": [],
+  "tiktok": [
+    {
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/@retreax/video/7703963218984717600?utm_campaign=tt4d_open_api&utm_source=sbaww2nglacy2wjjnq",
+      "title": "Astrid & co. sprengen ausversehen halb Berk in die Luft 💥 #httyd #howtotrainyourdragon #drachenzähmenleich…",
+      "thumb": "data/thumbs/tiktok-7703963218984717600.jpg",
+      "date": "2026-11-03T15:12:02.000Z"
+    },
+    {
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/@retreax/video/7702794600792083744?utm_campaign=tt4d_open_api&utm_source=sbaww2nglacy2wjjnq",
+      "title": "Fightclub Anspielung in Drachenzähmen leicht gemacht! 🐉 #httyd #howtotrainyourdragon #drachenzähmenleichtg…",
+      "thumb": "data/thumbs/tiktok-7702794600792083744.jpg",
+      "date": "2026-10-31T11:37:10.000Z"
+    },
+    {
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/@retreax/video/7702443770268159264?utm_campaign=tt4d_open_api&utm_source=sbaww2nglacy2wjjnq",
+      "title": "Hicks gegen Captain America, wer hat das bessere Schild? 🛡️ #httyd #drachenzähmenleichtgemacht #captainame…",
+      "thumb": "data/thumbs/tiktok-7702443770268159264.jpg",
+      "date": "2026-10-30T12:55:47.000Z"
+    }
+  ],
   "reviews": [
     {
       "title": "The Hunger Games: The Ballad of Songbirds & Snakes",
