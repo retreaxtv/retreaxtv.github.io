@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T16:27:56.971Z",
+  "updated": "2026-12-05T22:56:28.341Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -235,5 +235,162 @@
     ]
   },
   "avatar": "data/thumbs/avatar.jpg",
-  "twitchOffline": "data/thumbs/twitch-offline-479301f5-536.png"
+  "twitchOffline": "data/thumbs/twitch-offline-479301f5-536.png",
+  "games": {
+    "recent": [
+      {
+        "title": "Sonic Adventure 2",
+        "year": "2001",
+        "rating": 4.5,
+        "liked": false,
+        "done": true,
+        "watched": "2026-12-05",
+        "url": "https://pileof.games/games/sonic-adventure-2",
+        "text": "Für die damalige Zeit ein absolutes Brett an Spiel. Gameplay ist super, heutzutage etwas clunky, also in die Jahre gekommen. Aber der absolute Peak ist der Chao Garden. Da hab ich als Kind die meiste Zeit verbracht und die Chaos großzuziehen war einfach nur geil",
+        "spoiler": false,
+        "poster": "data/thumbs/game-cobqpd.jpg"
+      },
+      {
+        "title": "Bloodborne",
+        "year": "2015",
+        "rating": 4.5,
+        "liked": false,
+        "done": true,
+        "watched": "2026-12-05",
+        "url": "https://pileof.games/games/bloodborne",
+        "text": "Das Souls-Game mit der besten Ästhetik und besten Atmosphäre. Extrem geiles Gameplay Design. Top 3 Souls Games",
+        "spoiler": false,
+        "poster": "data/thumbs/game-cob99l.jpg"
+      },
+      {
+        "title": "Grounded",
+        "year": "2022",
+        "rating": 4,
+        "liked": false,
+        "done": true,
+        "watched": "2026-12-05",
+        "url": "https://pileof.games/games/grounded",
+        "text": "Sehr geiles Survival-Game. Leider hab ich nicht viele verschiedene gespielt außer hauptsächlich noch Minecraft aber Grounded hat mir wirklich Spaß gemacht. Ich finde die Story echt interessant, dass man im Garten geschrumpft wurde und alles was \"klein\" ist auf einmal \"groß\" ist und man wieder versucht zu wachsen. Als ich spazieren war hab ich tatsächlich \"Löwenzähne\" also die Blumen, mit anderen Augen gesehen. Die Platin am Ende ist etwas zäh gewesen und hat mir fast einen Crashout beschert.",
+        "spoiler": false,
+        "poster": "data/thumbs/game-co5d1l.jpg"
+      },
+      {
+        "title": "Super Mario Galaxy 2",
+        "year": "2010",
+        "rating": 5,
+        "liked": false,
+        "done": true,
+        "watched": "2026-12-05",
+        "url": "https://pileof.games/games/super-mario-galaxy-2",
+        "text": "Der meiner Meinung nach beste 3D-Plattformer den es gibt und sogar ein bisschen besser als der erste Teil. Hier kommt die Atmosphäre anders rüber als im ersten Teil. Im ersten Teil hat es sich wirklich so angefühlt als wäre man deep in Space, im zweiten Teil ist das nicht mehr so, was meiner Meinung nach aber gar nicht schlimm ist. Ich liebe die verschiedenen Galaxien samt all ihrer Musik-Themes. Das Level-Design ist hier nochmal ein Level besser als im Vorgänger, wir haben vieles nochmal ausgearbeiteter, wie z.B. auch mehr Power-Ups für Mario, sowie Yoshi, der im ersten Teil noch gar nicht vorkam. Das einzige Downgrade hier ist leider der Hub. DIeser ist nämlich mit dem Mario-Kopf als Raumschiff ein dickes Downgrade im Vergleich zu Rosalinas Sternenwarte. Ich liebe auch das \"Post-Game\" mit den grünen Sternen, was dafür sorgt, dass man nochmal ganz andere Stellen in den Galaxien sieht, deutlich besser als das ganze Spiel nochmal mit Luigi durchspielen zu müssen wie im ersten Teil um an den 121. Stern zu kommen. Das allerletzte Level ist auch eines der schwierigsten Herausforderungen aus dem ganzen Mario Franchises und bringt nochmal die ganzen Level-Design Elemente zum Vorschein und ist der meiner Meinung nach perfekte Abschluss! ⭐",
+        "spoiler": false,
+        "poster": "data/thumbs/game-co21tl.jpg"
+      },
+      {
+        "title": "Super Mario Galaxy",
+        "year": "2007",
+        "rating": 5,
+        "liked": false,
+        "done": true,
+        "watched": "2026-12-05",
+        "url": "https://pileof.games/games/super-mario-galaxy",
+        "text": "Unglaubliche Experience. Das Gameplay, gepaart mit der Atmosphäre hat meine Kindheit absolut geprägt und wird für immer eins meiner absoluten Lieblingsgames sein.",
+        "spoiler": false,
+        "poster": "data/thumbs/game-co21ro.jpg"
+      },
+      {
+        "title": "Sekiro: Shadows Die Twice - Game of the Year Edition",
+        "year": "2020",
+        "rating": 5,
+        "liked": false,
+        "done": true,
+        "watched": "2026-12-05",
+        "url": "https://pileof.games/games/sekiro-shadows-die-twice-game-of-the-year-edition",
+        "text": "Das Spiel mit dem wahrscheinlich besten Combat-System. Einziges Souls Game was ich bis dahin platiniert habe.",
+        "spoiler": false,
+        "poster": "data/thumbs/game-co67k9.jpg"
+      }
+    ],
+    "top": [
+      {
+        "title": "Super Mario Galaxy 2",
+        "year": "2010",
+        "rating": 5,
+        "liked": false,
+        "done": true,
+        "watched": "2026-12-05",
+        "url": "https://pileof.games/games/super-mario-galaxy-2",
+        "text": "Der meiner Meinung nach beste 3D-Plattformer den es gibt und sogar ein bisschen besser als der erste Teil. Hier kommt die Atmosphäre anders rüber als im ersten Teil. Im ersten Teil hat es sich wirklich so angefühlt als wäre man deep in Space, im zweiten Teil ist das nicht mehr so, was meiner Meinung nach aber gar nicht schlimm ist. Ich liebe die verschiedenen Galaxien samt all ihrer Musik-Themes. Das Level-Design ist hier nochmal ein Level besser als im Vorgänger, wir haben vieles nochmal ausgearbeiteter, wie z.B. auch mehr Power-Ups für Mario, sowie Yoshi, der im ersten Teil noch gar nicht vorkam. Das einzige Downgrade hier ist leider der Hub. DIeser ist nämlich mit dem Mario-Kopf als Raumschiff ein dickes Downgrade im Vergleich zu Rosalinas Sternenwarte. Ich liebe auch das \"Post-Game\" mit den grünen Sternen, was dafür sorgt, dass man nochmal ganz andere Stellen in den Galaxien sieht, deutlich besser als das ganze Spiel nochmal mit Luigi durchspielen zu müssen wie im ersten Teil um an den 121. Stern zu kommen. Das allerletzte Level ist auch eines der schwierigsten Herausforderungen aus dem ganzen Mario Franchises und bringt nochmal die ganzen Level-Design Elemente zum Vorschein und ist der meiner Meinung nach perfekte Abschluss! ⭐",
+        "spoiler": false,
+        "poster": "data/thumbs/game-co21tl.jpg"
+      },
+      {
+        "title": "Super Mario Galaxy",
+        "year": "2007",
+        "rating": 5,
+        "liked": false,
+        "done": true,
+        "watched": "2026-12-05",
+        "url": "https://pileof.games/games/super-mario-galaxy",
+        "text": "Unglaubliche Experience. Das Gameplay, gepaart mit der Atmosphäre hat meine Kindheit absolut geprägt und wird für immer eins meiner absoluten Lieblingsgames sein.",
+        "spoiler": false,
+        "poster": "data/thumbs/game-co21ro.jpg"
+      },
+      {
+        "title": "Sekiro: Shadows Die Twice - Game of the Year Edition",
+        "year": "2020",
+        "rating": 5,
+        "liked": false,
+        "done": true,
+        "watched": "2026-12-05",
+        "url": "https://pileof.games/games/sekiro-shadows-die-twice-game-of-the-year-edition",
+        "text": "Das Spiel mit dem wahrscheinlich besten Combat-System. Einziges Souls Game was ich bis dahin platiniert habe.",
+        "spoiler": false,
+        "poster": "data/thumbs/game-co67k9.jpg"
+      },
+      {
+        "title": "Cyberpunk 2077",
+        "year": "2020",
+        "rating": 5,
+        "liked": true,
+        "done": true,
+        "watched": "2026-12-05",
+        "url": "https://pileof.games/games/cyberpunk-2077",
+        "text": "",
+        "spoiler": false,
+        "poster": "data/thumbs/game-coaih8.jpg"
+      },
+      {
+        "title": "Elden Ring",
+        "year": "2022",
+        "rating": 5,
+        "liked": true,
+        "done": true,
+        "watched": "2026-12-05",
+        "url": "https://pileof.games/games/elden-ring",
+        "text": "",
+        "spoiler": false,
+        "poster": "data/thumbs/game-co4jni.jpg"
+      },
+      {
+        "title": "Sonic Adventure 2",
+        "year": "2001",
+        "rating": 4.5,
+        "liked": false,
+        "done": true,
+        "watched": "2026-12-05",
+        "url": "https://pileof.games/games/sonic-adventure-2",
+        "text": "Für die damalige Zeit ein absolutes Brett an Spiel. Gameplay ist super, heutzutage etwas clunky, also in die Jahre gekommen. Aber der absolute Peak ist der Chao Garden. Da hab ich als Kind die meiste Zeit verbracht und die Chaos großzuziehen war einfach nur geil",
+        "spoiler": false,
+        "poster": "data/thumbs/game-cobqpd.jpg"
+      }
+    ],
+    "stats": {
+      "entries": 27,
+      "hours": 2539,
+      "games": 14,
+      "avg": 4.5,
+      "likes": 4
+    }
+  }
 }
