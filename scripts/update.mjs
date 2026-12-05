@@ -418,6 +418,7 @@ async function games(cfg) {
   const count = cfg.games?.count || 6;
   return {
     recent: clean.slice(0, count),
+    all: clean,
     top: [...rated].sort((a, b) => b.rating - a.rating || Date.parse(b.watched) - Date.parse(a.watched)).slice(0, count),
     stats: {
       entries: num(/([\d,.]+) entries/),

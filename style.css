@@ -275,3 +275,13 @@ body.cinema .cinema-btn{background:#000000c0;border-color:#ffffff40;color:#fff}
 .rv-tools .seg{margin:0}
 .seg.kind button[aria-pressed="true"]{background:var(--bulb);color:#3a1a2a}
 .pog-icon{width:22px;height:22px;border-radius:5px;flex:none}
+
+/* Suchfeld bei den Reviews */
+.rv-search{margin-left:auto;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border-radius:12px;
+  background:var(--card);border:1px solid var(--line);color:var(--soft);flex:0 1 260px}
+.rv-search:focus-within{border-color:var(--bulb)}
+.rv-search svg{width:18px;height:18px;flex:none}
+.rv-search input{flex:1;min-width:0;border:0;background:none;color:var(--ink);font:500 15px Inter,system-ui,sans-serif;outline:none;padding:10px 0}
+.rv-search input::placeholder{color:var(--soft)}
+@media (max-width:600px){.rv-search{margin-left:0;flex:1 1 100%}}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

@@ -330,6 +330,12 @@
     const kinds = {
       films: {
         lists: { recent: feed.reviews || [], top: (fs && fs.top) || [] },
+        // Alle Filme fürs Suchen: komplettes Letterboxd-Tagebuch, wird erst bei der ersten Suche geladen
+        all: async () => {
+          const d = await getJSON('data/letterboxd-diary.json', { entries: [] });
+          return (d.entries || []).map((e) => ({ ...e, url: e.url || e.boxd }));
+        },
+        placeholder: 'Film suchen…',
         link: lb.user ? `https://letterboxd.com/${encodeURIComponent(lb.user)}/` : '',
         linkText: 'Mein Letterboxd',
         site: 'Letterboxd',
@@ -344,6 +350,9 @@
       },
       games: {
         lists: { recent: (g && g.recent) || [], top: (g && g.top) || [] },
+        all: async () => (g && g.all) || [...((g && g.recent) || []), ...((g && g.top) || [])]
+          .filter((x, i, arr) => arr.findIndex((y) => y.url === x.url) === i),
+        placeholder: 'Game suchen…',
         link: pog.user ? `https://pileof.games/u/${encodeURIComponent(pog.user)}` : '',
         linkText: 'Mein Pile of Games',
         site: 'Pile of Games',
@@ -383,8 +392,32 @@
       const el = $('lbStats');
       el.innerHTML = tiles.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
       el.hidden = !tiles.length;
+      $('rvSearch').placeholder = k.placeholder;
+      const q = $('rvSearch').value.trim().toLocaleLowerCase('de');
+      if (q) return search(q);
       drawReviews(k.lists[sort].length ? k.lists[sort] : k.lists.recent, k.site);
     };
+    // Suche über alle Einträge der gewählten Art (Titel), neueste zuerst
+    const cache = {};
+    const search = async (q) => {
+      const k = kinds[kind];
+      const mine = kind;
+      if (!cache[mine]) cache[mine] = await k.all();
+      if (mine !== kind || $('rvSearch').value.trim().toLocaleLowerCase('de') !== q) return;
+      const seen = new Set();
+      const hits = cache[mine]
+        .filter((r) => String(r.title || '').toLocaleLowerCase('de').includes(q))
+        .sort((a, b) => (Date.parse(b.watched) || 0) - (Date.parse(a.watched) || 0))
+        .filter((r) => { const key = r.title + '|' + r.year; if (seen.has(key)) return false; seen.add(key); return true; })
+        .slice(0, 30);
+      if (!hits.length) {
+        $('reviews').innerHTML = `<p class="empty">Keine Treffer für „${esc($('rvSearch').value.trim())}“.</p>`;
+        return;
+      }
+      drawReviews(hits, k.site);
+    };
+    $('rvSearch').addEventListener('input', draw);
+    $('rvSearch').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.target.value = ''; draw(); } });
     // Umschalter Filme/Games nur, wenn es Games gibt
     if (kinds.games.lists.recent.length) {
       $('rvKind').hidden = false;
