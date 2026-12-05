@@ -1,8 +1,12 @@
 name: Instagram-Schlüssel verlängern
 
-# Der Instagram-Schlüssel gilt 60 Tage. Dieser Ablauf verlängert ihn jeden Montag
-# und speichert den neuen Schlüssel wieder als Secret IG_TOKEN.
-# Braucht zusätzlich das Secret GH_PAT (Fine-grained Token mit "Secrets: Read and write" für dieses Repo).
+# Hält den Instagram-Schlüssel (Secret IG_TOKEN) gültig. Läuft jeden Montag.
+# Braucht:
+#   GH_PAT            Fine-grained Token mit "Secrets: Read and write" für dieses Repo
+#   META_APP_ID       App-ID der Meta-App        (nur für Schlüssel, die mit EAA beginnen)
+#   META_APP_SECRET   App-Geheimcode der Meta-App (nur für Schlüssel, die mit EAA beginnen)
+# Schlägt das Verlängern fehl, schickt GitHub dir eine E-Mail. Dann in der Meta-App
+# einen neuen Schlüssel erzeugen und als IG_TOKEN speichern.
 
 on:
   schedule:
@@ -17,19 +21,40 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           GH_TOKEN: ${{ secrets.GH_PAT }}
+          APP_ID: ${{ secrets.META_APP_ID }}
+          APP_SECRET: ${{ secrets.META_APP_SECRET }}
         run: |
+          set -euo pipefail
+          IG_TOKEN=$(printf '%s' "$IG_TOKEN" | tr -d '[:space:]"')
           if [ -z "$IG_TOKEN" ] || [ -z "$GH_TOKEN" ]; then
-            echo "::error::Secret IG_TOKEN oder GH_PAT fehlt."
-            exit 1
+            echo "::error::Secret IG_TOKEN oder GH_PAT fehlt."; exit 1
           fi
-          RESP=$(curl -s "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$IG_TOKEN")
+
+          if [[ "$IG_TOKEN" == EAA* ]]; then
+            if [ -z "$APP_ID" ] || [ -z "$APP_SECRET" ]; then
+              echo "::error::Für diesen Schlüssel werden die Secrets META_APP_ID und META_APP_SECRET gebraucht."; exit 1
+            fi
+            # Ablaufdatum anzeigen
+            INFO=$(curl -s "https://graph.facebook.com/v21.0/debug_token?input_token=$IG_TOKEN&access_token=$APP_ID%7C$APP_SECRET")
+            EXP=$(echo "$INFO" | jq -r '.data.expires_at // empty')
+            if [ "$EXP" = "0" ]; then
+              echo "Der Schlüssel läuft nie ab – nichts zu tun."; exit 0
+            elif [ -n "$EXP" ]; then
+              echo "Schlüssel gültig bis: $(date -u -d @"$EXP" '+%d.%m.%Y')"
+            fi
+            RESP=$(curl -s "https://graph.facebook.com/v21.0/oauth/access_token?grant_type=fb_exchange_token&client_id=$APP_ID&client_secret=$APP_SECRET&fb_exchange_token=$IG_TOKEN")
+          else
+            RESP=$(curl -s "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$IG_TOKEN")
+          fi
+
           NEW=$(echo "$RESP" | jq -r '.access_token // empty')
           if [ -z "$NEW" ]; then
-            echo "::error::Verlängern fehlgeschlagen: $(echo "$RESP" | jq -c '.error // .')"
+            echo "::error::Verlängern fehlgeschlagen: $(echo "$RESP" | jq -c '.error.message // .')"
             echo "Falls der Schlüssel abgelaufen ist: in der Meta-App neu erzeugen und als Secret IG_TOKEN speichern."
             exit 1
           fi
           echo "::add-mask::$NEW"
           gh secret set IG_TOKEN --repo "$GITHUB_REPOSITORY" --body "$NEW"
-          DAYS=$(( $(echo "$RESP" | jq -r '.expires_in') / 86400 ))
-          echo "Instagram-Schlüssel verlängert, gültig für weitere $DAYS Tage."
+          SECS=$(echo "$RESP" | jq -r '.expires_in // empty')
+          if [ -n "$SECS" ]; then echo "Instagram-Schlüssel verlängert, gültig für weitere $(( SECS / 86400 )) Tage."
+          else echo "Instagram-Schlüssel verlängert."; fi
