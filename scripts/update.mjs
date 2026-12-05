@@ -93,9 +93,14 @@ async function instagram(cfg) {
   const tries = token.startsWith('EAA') ? [
     ['Facebook-API, Instagram-Konto direkt', () => call(`${FB}/me/media?fields=${fields}&limit=${count}`)],
     ['Facebook-API über verknüpfte Seite', async () => {
-      const pages = await call(`${FB}/me/accounts?fields=instagram_business_account`);
-      const ig = (pages.data || []).map((p) => p.instagram_business_account?.id).find(Boolean);
-      if (!ig) throw new Error('kein Instagram-Konto mit einer Facebook-Seite verknüpft');
+      const pages = await call(`${FB}/me/accounts?fields=name,instagram_business_account,connected_instagram_account`);
+      const ig = (pages.data || []).map((p) => p.instagram_business_account?.id || p.connected_instagram_account?.id).find(Boolean);
+      if (!ig) {
+        // Diagnose ohne Schlüssel: Berechtigungen und Anzahl der Seiten
+        let perms = '?';
+        try { perms = ((await call(`${FB}/me/permissions`)).data || []).filter((p) => p.status === 'granted').map((p) => p.permission).join(', ') || 'keine'; } catch {}
+        throw new Error(`kein Instagram-Konto mit einer Facebook-Seite verknüpft (Seiten gefunden: ${(pages.data || []).length}; Berechtigungen: ${perms})`);
+      }
       return call(`${FB}/${ig}/media?fields=${fields}&limit=${count}`);
     }]
   ] : [
