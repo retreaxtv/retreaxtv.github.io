@@ -142,17 +142,20 @@ const DIARY = join(ROOT, 'data', 'letterboxd-diary.json');
 async function letterboxdStats(entries) {
   let diary = { entries: [] };
   try { diary = JSON.parse(await readFile(DIARY, 'utf8')); } catch {}
-  const known = new Map(diary.entries.map((e) => [e.id, e]));
+  // Schlüssel: Titel + Jahr + Datum, damit Einträge aus Feed und Export nicht doppelt zählen
+  const key = (e) => `${e.title}|${e.year}|${e.watched}`;
+  const known = new Map(diary.entries.map((e) => [key(e), e]));
   for (const e of entries) {
-    if (!e.id || !e.watched) continue;
-    const prev = known.get(e.id) || {};
-    known.set(e.id, { ...prev, id: e.id, title: e.title, year: e.year, rating: e.rating, liked: e.liked, watched: e.watched,
-      rewatch: e.rewatch, url: e.url, poster: e.poster || prev.poster || '', text: e.text || '', spoiler: e.spoiler });
+    if (!e.watched) continue;
+    const prev = known.get(key(e)) || {};
+    known.set(key(e), { ...prev, id: e.id, title: e.title, year: e.year, rating: e.rating, liked: e.liked, watched: e.watched,
+      rewatch: e.rewatch, url: e.url, poster: e.poster || prev.poster || '', text: e.text || prev.text || '', spoiler: e.spoiler });
   }
   const all = [...known.values()].sort((a, b) => b.watched.localeCompare(a.watched));
-  // Ab wann sind die Daten lückenlos? Ab dem ältesten Eintrag, den das Skript je gesehen hat.
+  // Ab wann sind die Daten lückenlos? Nach einem Letterboxd-Export von Anfang an (complete),
+  // sonst ab dem ältesten Eintrag, den das Skript je gesehen hat.
   const since = diary.since && diary.since < (all.at(-1)?.watched || '9') ? diary.since : (all.at(-1)?.watched || null);
-  await writeFile(DIARY, JSON.stringify({ since, entries: all }, null, 1) + '\n');
+  await writeFile(DIARY, JSON.stringify({ since, complete: !!diary.complete, entries: all }, null, 1) + '\n');
 
   const now = new Date();
   const y = String(now.getFullYear());
@@ -162,9 +165,9 @@ async function letterboxdStats(entries) {
     since,
     year: y,
     yearCount: all.filter((e) => e.watched.startsWith(y)).length,
-    yearComplete: !!since && since <= `${y}-01-01`,
+    yearComplete: !!diary.complete || (!!since && since <= `${y}-01-01`),
     monthCount: all.filter((e) => e.watched.startsWith(m)).length,
-    monthComplete: !!since && since <= `${m}-01`,
+    monthComplete: !!diary.complete || (!!since && since <= `${m}-01`),
     total: all.length,
     avg: rated.length ? Math.round((rated.reduce((s, e) => s + e.rating, 0) / rated.length) * 10) / 10 : null,
     likes: all.filter((e) => e.liked).length,
