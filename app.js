@@ -407,6 +407,8 @@
       const setLive = (live) => {
         box.classList.toggle('is-live', live);
         badge.hidden = !live;
+        $('cinemaBtn').hidden = !live;
+        if (!live) setCinema(false);
         // Twitch-Chat nur laden, wenn ich live bin
         let chat = $('twitchChat');
         if (live && !chat) {
@@ -423,6 +425,19 @@
     };
     document.head.appendChild(s);
     badge.addEventListener('click', () => $('twitch').scrollIntoView());
+
+    // Kino-Modus: Stream und Chat füllen den ganzen Bildschirm, Esc beendet
+    const btn = $('cinemaBtn');
+    function setCinema(on) {
+      document.body.classList.toggle('cinema', on);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = on ? 'Kino-Modus beenden' : 'Kino-Modus';
+      if (!on && document.activeElement === document.body) btn.focus();
+    }
+    btn.addEventListener('click', () => setCinema(!document.body.classList.contains('cinema')));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.body.classList.contains('cinema')) setCinema(false);
+    });
     badge.style.cursor = 'pointer';
   }
 
