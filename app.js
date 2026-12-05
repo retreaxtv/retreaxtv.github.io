@@ -434,9 +434,16 @@
       btn.textContent = on ? 'Kino-Modus beenden' : 'Kino-Modus';
       if (!on && document.activeElement === document.body) btn.focus();
     }
-    btn.addEventListener('click', () => setCinema(!document.body.classList.contains('cinema')));
+    btn.addEventListener('click', () => { setCinema(!document.body.classList.contains('cinema')); openMenu(false); });
+    // Zahnrad klappt das Menü auf und zu
+    const gear = $('gearBtn'), menu = $('gearMenu');
+    function openMenu(on) { menu.hidden = !on; gear.setAttribute('aria-expanded', String(on)); }
+    gear.addEventListener('click', (e) => { e.stopPropagation(); openMenu(menu.hidden); });
+    document.addEventListener('click', (e) => { if (!menu.hidden && !$('liveTools').contains(e.target)) openMenu(false); });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && document.body.classList.contains('cinema')) setCinema(false);
+      if (e.key !== 'Escape') return;
+      if (!menu.hidden) { openMenu(false); gear.focus(); }
+      else if (document.body.classList.contains('cinema')) setCinema(false);
     });
     badge.style.cursor = 'pointer';
   }
