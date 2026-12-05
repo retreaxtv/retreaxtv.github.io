@@ -405,6 +405,16 @@
       const setLive = (live) => {
         box.classList.toggle('is-live', live);
         badge.hidden = !live;
+        // Twitch-Chat nur laden, wenn ich live bin
+        let chat = $('twitchChat');
+        if (live && !chat) {
+          chat = document.createElement('iframe');
+          chat.id = 'twitchChat';
+          chat.className = 'chat';
+          chat.title = 'Twitch-Chat';
+          chat.src = `https://www.twitch.tv/embed/${encodeURIComponent(tw.channel)}/chat?parent=${encodeURIComponent(location.hostname)}&darkpopout`;
+          box.appendChild(chat);
+        } else if (!live && chat) chat.remove();
       };
       player.addEventListener(Twitch.Player.ONLINE, () => setLive(true));
       player.addEventListener(Twitch.Player.OFFLINE, () => setLive(false));
