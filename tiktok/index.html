@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TikTok verbinden</title>
+<link rel="icon" href="../data/thumbs/avatar.jpg" type="image/jpeg">
+<style>
+  :root{--bg:#170e1c;--card:#2a1934;--line:#3d2649;--ink:#f6eee6;--soft:#c8b8c9;--acc:#25f4ee;--pink:#fe2c55;color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:24px}
+  main{width:min(560px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+  h1{margin:0 0 8px;font-size:26px}
+  p{color:var(--soft);margin:0 0 16px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:12px;border:0;
+    background:var(--pink);color:#fff;font:600 16px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+  .btn.alt{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  code{display:block;padding:12px;border-radius:10px;background:#0f0a13;border:1px solid var(--line);overflow-wrap:anywhere;font-size:14px;margin:0 0 12px;color:var(--acc)}
+  .row{display:flex;flex-wrap:wrap;gap:10px}
+  .err{color:#ff8a8a}
+  a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main id="app">
+  <h1>TikTok verbinden</h1>
+  <p>Lade…</p>
+</main>
+<script>
+{
+  const app = document.getElementById('app');
+  const q = new URLSearchParams(location.search);
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const redirect = location.origin + location.pathname;
+
+  if (q.get('error')) {
+    app.innerHTML = `<h1>Abgebrochen</h1><p class="err">TikTok meldet: ${esc(q.get('error_description') || q.get('error'))}</p>
+      <a class="btn alt" href="${esc(redirect)}">Nochmal versuchen</a>`;
+  } else if (q.get('code')) {
+    const stateOk = q.get('state') && q.get('state') === sessionStorage.getItem('tt_state');
+    app.innerHTML = `<h1>Fast geschafft</h1>
+      <p>Kopiere diesen Code und füge ihn auf GitHub beim Ablauf <b>„TikTok verbinden“</b> ein. Er ist nur wenige Minuten gültig und nur einmal verwendbar.</p>
+      ${stateOk ? '' : '<p class="err">Hinweis: Die Anmeldung wurde nicht von dieser Seite gestartet. Nutze den Code nur, wenn du sie selbst gestartet hast.</p>'}
+      <code id="code">${esc(q.get('code'))}</code>
+      <div class="row">
+        <button class="btn" id="copy" type="button">Code kopieren</button>
+        <a class="btn alt" href="https://github.com/retreaxtv/retreaxtv.github.io/actions/workflows/tiktok-connect.yml" target="_blank" rel="noopener">Zu GitHub</a>
+      </div>`;
+    document.getElementById('copy').addEventListener('click', async (e) => {
+      try { await navigator.clipboard.writeText(q.get('code')); e.target.textContent = 'Kopiert'; }
+      catch { e.target.textContent = 'Bitte von Hand kopieren'; }
+    });
+    // Code aus der Adresszeile entfernen
+    history.replaceState(null, '', redirect);
+  } else {
+    fetch('../config.json', { cache: 'no-cache' }).then((r) => r.json()).then((cfg) => {
+      const key = cfg.tiktok && cfg.tiktok.clientKey;
+      if (!key) { app.innerHTML = '<h1>TikTok verbinden</h1><p class="err">In config.json fehlt noch tiktok.clientKey.</p>'; return; }
+      const state = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      sessionStorage.setItem('tt_state', state);
+      const url = 'https://www.tiktok.com/v2/auth/authorize/?' + new URLSearchParams({
+        client_key: key, scope: 'user.info.basic,video.list', response_type: 'code', redirect_uri: redirect, state
+      });
+      app.innerHTML = `<h1>TikTok verbinden</h1>
+        <p>Damit die Webseite deine neuesten TikToks anzeigen kann, melde dich bei TikTok an und erlaube den Zugriff. Danach bekommst du hier einen Code.</p>
+        <a class="btn" href="${esc(url)}">Mit TikTok anmelden</a>`;
+    }).catch(() => { app.innerHTML = '<h1>TikTok verbinden</h1><p class="err">config.json konnte nicht geladen werden.</p>'; });
+  }
+}
+</script>
+</body>
+</html>

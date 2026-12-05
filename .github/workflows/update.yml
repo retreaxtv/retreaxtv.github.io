@@ -22,6 +22,37 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: TikTok-Zugang erneuern
+        # Der TikTok-Zugangsschlüssel gilt nur 24 Stunden. Hier wird mit dem Langzeit-Schlüssel
+        # ein neuer geholt; liefert TikTok dabei einen neuen Langzeit-Schlüssel, wird er gespeichert.
+        env:
+          REFRESH: ${{ secrets.TT_REFRESH_TOKEN }}
+          KEY: ${{ secrets.TT_CLIENT_KEY }}
+          SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -z "$REFRESH" ] || [ -z "$KEY" ] || [ -z "$SECRET" ]; then
+            echo "TikTok noch nicht verbunden, wird übersprungen."; exit 0
+          fi
+          RESP=$(curl -s -X POST "https://open.tiktokapis.com/v2/oauth/token/" \
+            -H "Content-Type: application/x-www-form-urlencoded" \
+            --data-urlencode "client_key=$KEY" \
+            --data-urlencode "client_secret=$SECRET" \
+            --data-urlencode "grant_type=refresh_token" \
+            --data-urlencode "refresh_token=$REFRESH")
+          ACCESS=$(echo "$RESP" | jq -r '.access_token // empty')
+          NEWREF=$(echo "$RESP" | jq -r '.refresh_token // empty')
+          if [ -z "$ACCESS" ]; then
+            echo "::warning::TikTok-Zugang konnte nicht erneuert werden: $(echo "$RESP" | jq -c '{error, error_description}'). Falls das bleibt: TikTok neu verbinden."
+            exit 0
+          fi
+          echo "::add-mask::$ACCESS"
+          echo "TT_ACCESS_TOKEN=$ACCESS" >> "$GITHUB_ENV"
+          if [ -n "$NEWREF" ] && [ "$NEWREF" != "$REFRESH" ] && [ -n "$GH_TOKEN" ]; then
+            echo "::add-mask::$NEWREF"
+            gh secret set TT_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" --body "$NEWREF" && echo "Neuer Langzeit-Schlüssel gespeichert."
+          fi
+          echo "TikTok-Zugang erneuert."
       - run: node scripts/update.mjs
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}

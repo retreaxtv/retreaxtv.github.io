@@ -57,6 +57,7 @@
     const items = [
       ...(feed.youtube || []).map((v) => ({ ...v, platform: 'youtube' })),
       ...(feed.instagram || []),
+      ...(feed.tiktok || []),
       ...(feed.posts || [])
     ].sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
 

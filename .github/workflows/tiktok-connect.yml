@@ -1,0 +1,51 @@
+name: TikTok verbinden
+
+# Einmalig: tauscht den Code von https://retreaxtv.github.io/tiktok/ gegen einen
+# Langzeit-Schlüssel und speichert ihn als Secret TT_REFRESH_TOKEN.
+# Braucht die Secrets TT_CLIENT_KEY, TT_CLIENT_SECRET und GH_PAT.
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Code von der Seite /tiktok/"
+        required: true
+      redirect:
+        description: "Weiterleitungs-URL (nur ändern, wenn du eine andere Adresse benutzt hast)"
+        required: true
+        default: "https://retreaxtv.github.io/tiktok/"
+
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code eintauschen
+        env:
+          CODE: ${{ inputs.code }}
+          REDIRECT: ${{ inputs.redirect }}
+          KEY: ${{ secrets.TT_CLIENT_KEY }}
+          SECRET: ${{ secrets.TT_CLIENT_SECRET }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEY" ] || [ -z "$SECRET" ] || [ -z "$GH_TOKEN" ]; then
+            echo "::error::Secret TT_CLIENT_KEY, TT_CLIENT_SECRET oder GH_PAT fehlt."; exit 1
+          fi
+          CODE=$(printf '%s' "$CODE" | tr -d '[:space:]')
+          RESP=$(curl -s -X POST "https://open.tiktokapis.com/v2/oauth/token/" \
+            -H "Content-Type: application/x-www-form-urlencoded" \
+            --data-urlencode "client_key=$KEY" \
+            --data-urlencode "client_secret=$SECRET" \
+            --data-urlencode "code=$CODE" \
+            --data-urlencode "grant_type=authorization_code" \
+            --data-urlencode "redirect_uri=$REDIRECT")
+          REFRESH=$(echo "$RESP" | jq -r '.refresh_token // empty')
+          if [ -z "$REFRESH" ]; then
+            echo "::error::TikTok hat keinen Schlüssel geliefert: $(echo "$RESP" | jq -c '{error, error_description}')"
+            echo "Häufige Ursachen: Code älter als ein paar Minuten oder schon benutzt, falsche Weiterleitungs-URL, Konto nicht als Sandbox-Tester eingetragen."
+            exit 1
+          fi
+          echo "::add-mask::$REFRESH"
+          gh secret set TT_REFRESH_TOKEN --repo "$GITHUB_REPOSITORY" --body "$REFRESH"
+          echo "Verbunden. Erlaubte Bereiche: $(echo "$RESP" | jq -r '.scope')"
+          echo "Langzeit-Schlüssel gültig für $(( $(echo "$RESP" | jq -r '.refresh_expires_in') / 86400 )) Tage, wird bei jedem Abruf erneuert."

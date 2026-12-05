@@ -47,6 +47,42 @@ async function youtube(cfg) {
   });
 }
 
+// Neueste TikToks über die offizielle Display-API. Den Zugangsschlüssel (TT_ACCESS_TOKEN)
+// holt der Workflow vorher frisch, weil er nur 24 Stunden gilt.
+async function tiktok(cfg) {
+  const token = (process.env.TT_ACCESS_TOKEN || '').trim();
+  if (!token) { console.log('  (TikTok nicht verbunden, wird übersprungen)'); return []; }
+  const count = cfg.tiktok?.count || 3;
+  const fields = 'id,title,video_description,cover_image_url,share_url,create_time';
+  const r = await fetch(`https://open.tiktokapis.com/v2/video/list/?fields=${fields}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ max_count: count })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || (j.error && j.error.code && j.error.code !== 'ok')) throw new Error(`${j.error?.code || r.status}: ${j.error?.message || ''}`);
+  await mkdir(THUMBS, { recursive: true });
+  const out = [];
+  for (const v of (j.data?.videos || []).slice(0, count)) {
+    let thumb = '';
+    if (v.cover_image_url) {
+      // TikTok-Bildlinks laufen ab, darum wird das Bild gespeichert
+      const name = `tiktok-${v.id}.jpg`;
+      try { await writeFile(join(THUMBS, name), await get(v.cover_image_url, 'buffer')); thumb = `data/thumbs/${name}`; }
+      catch (e) { warn('TikTok-Bild: ' + e.message); }
+    }
+    const text = (v.title || v.video_description || '').split('\n')[0].trim();
+    out.push({
+      platform: 'tiktok',
+      url: v.share_url || `https://www.tiktok.com/@${cfg.tiktok?.handle || ''}/video/${v.id}`,
+      title: text.length > 110 ? text.slice(0, 107) + '…' : (text || 'Neues TikTok'),
+      thumb,
+      date: v.create_time ? new Date(v.create_time * 1000).toISOString() : null
+    });
+  }
+  return out;
+}
+
 async function posts(cfg) {
   const out = [];
   for (const p of cfg.posts || []) {
@@ -244,6 +280,7 @@ const feed = {
   youtube: await safe('YouTube', () => youtube(cfg), old.youtube || []),
   posts: await safe('Posts', () => posts(cfg), old.posts || []),
   instagram: await safe('Instagram', () => instagram(cfg), old.instagram || []),
+  tiktok: await safe('TikTok', () => tiktok(cfg), old.tiktok || []),
   reviews: [],
   lbStats: old.lbStats || null,
   avatar: (await safe('Profilbild', () => avatar(cfg), old.avatar ? [old.avatar] : []))[0] || ''
