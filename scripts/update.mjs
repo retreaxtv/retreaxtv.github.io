@@ -157,10 +157,21 @@ async function instagram(cfg) {
   await mkdir(THUMBS, { recursive: true });
   const out = [];
   // Nur Beiträge vom Profil-Raster (Bilder, Karussells), keine Reels
+  const isFeed = (m) => m.media_product_type ? m.media_product_type === 'FEED' : m.media_type !== 'VIDEO';
+  const all = [...(json.data || [])];
+  // Weiterblättern, bis genug Bild-Beiträge gefunden sind (höchstens 20 Seiten à 50 Posts)
+  let next = json.paging?.next;
+  for (let page = 1; next && page < 20 && all.filter(isFeed).length < count; page++) {
+    const r = await fetch(next);
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.error) { warn('Instagram weiterblättern: ' + (j.error?.message || `HTTP ${r.status}`)); break; }
+    all.push(...(j.data || []));
+    next = j.paging?.next;
+  }
   const kinds = {};
-  for (const m of json.data || []) { const k = `${m.media_product_type || '?'}/${m.media_type}`; kinds[k] = (kinds[k] || 0) + 1; }
-  console.log(`  Instagram: ${(json.data || []).length} Posts geladen – ${JSON.stringify(kinds)}`);
-  const feedPosts = (json.data || []).filter((m) => m.media_product_type ? m.media_product_type === 'FEED' : m.media_type !== 'VIDEO');
+  for (const m of all) { const k = `${m.media_product_type || '?'}/${m.media_type}`; kinds[k] = (kinds[k] || 0) + 1; }
+  console.log(`  Instagram: ${all.length} Posts durchsucht – ${JSON.stringify(kinds)}`);
+  const feedPosts = all.filter(isFeed);
   for (const m of feedPosts.slice(0, count)) {
     let thumb = '';
     const src = m.media_type === 'VIDEO' ? (m.thumbnail_url || '') : (m.media_url || m.thumbnail_url || '');
