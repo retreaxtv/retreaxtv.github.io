@@ -74,13 +74,18 @@ async function posts(cfg) {
 // Neueste Instagram-Posts über die offizielle Instagram-API.
 // Braucht den Zugangsschlüssel in der Umgebungsvariable IG_TOKEN (auf GitHub als Secret).
 async function instagram(cfg) {
-  const token = process.env.IG_TOKEN;
+  // Leerzeichen, Zeilenumbrüche oder Anführungszeichen vom Kopieren entfernen
+  const token = (process.env.IG_TOKEN || '').trim().replace(/^["']|["']$/g, '');
   if (!token) { console.log('  (kein IG_TOKEN gesetzt, Instagram wird übersprungen)'); return []; }
   const count = cfg.instagram?.count || 3;
   const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
   const res = await fetch(`https://graph.instagram.com/me/media?fields=${fields}&limit=${count}&access_token=${encodeURIComponent(token)}`);
   const json = await res.json();
-  if (!res.ok || json.error) throw new Error(json.error?.message || `HTTP ${res.status}`);
+  if (!res.ok || json.error) {
+    const hint = token.startsWith('EAA') ? ' – das ist ein Facebook-Schlüssel (beginnt mit EAA), gebraucht wird der Instagram-Schlüssel (beginnt mit IG)'
+      : !token.startsWith('IG') ? ' – ein Instagram-Schlüssel beginnt normalerweise mit IG' : '';
+    throw new Error((json.error?.message || `HTTP ${res.status}`) + ` [Länge ${token.length}]` + hint);
+  }
   await mkdir(THUMBS, { recursive: true });
   const out = [];
   for (const m of (json.data || []).slice(0, count)) {
