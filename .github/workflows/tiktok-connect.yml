@@ -1,6 +1,6 @@
 name: TikTok verbinden
 
-# Einmalig: tauscht den Code von https://retreaxtv.github.io/tiktok/ gegen einen
+# Einmalig: tauscht den Code von https://retreax.de/tiktok/ gegen einen
 # Langzeit-Schlüssel und speichert ihn als Secret TT_REFRESH_TOKEN.
 # Braucht die Secrets TT_CLIENT_KEY, TT_CLIENT_SECRET und GH_PAT.
 
@@ -13,7 +13,7 @@ on:
       redirect:
         description: "Weiterleitungs-URL (nur ändern, wenn du eine andere Adresse benutzt hast)"
         required: true
-        default: "https://retreaxtv.github.io/tiktok/"
+        default: "https://retreax.de/tiktok/"
 
 jobs:
   connect:
