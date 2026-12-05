@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T14:44:42.520Z",
+  "updated": "2026-12-05T14:53:19.248Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -212,5 +212,6 @@
       }
     ]
   },
-  "avatar": "data/thumbs/avatar.jpg"
+  "avatar": "data/thumbs/avatar.jpg",
+  "twitchOffline": "data/thumbs/twitch-offline-479301f5-536.png"
 }
