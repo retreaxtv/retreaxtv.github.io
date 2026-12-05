@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T14:01:16.602Z",
+  "updated": "2026-12-05T14:01:25.666Z",
   "youtube": [
     {
       "title": "Astrid sprengt halb Berk in die Luft! #kindheit #httyd #ohnezahn # #drachenzähmenleichtgemacht",
@@ -24,7 +24,29 @@
     }
   ],
   "posts": [],
-  "instagram": [],
+  "instagram": [
+    {
+      "platform": "instagram",
+      "url": "https://www.instagram.com/reel/DfSLWMRoQZu/",
+      "title": "Astrid & co. sprengen ausversehen halb Berk in die Luft 💥 #httyd #howtotrainyourdragon #drachenzähmenleich…",
+      "thumb": "data/thumbs/ig-18120553847008373.jpg",
+      "date": "2026-11-03T15:14:27.000Z"
+    },
+    {
+      "platform": "instagram",
+      "url": "https://www.instagram.com/reel/DfKEU-oIaHu/",
+      "title": "Fightclub Anspielung in Drachenzähmen leicht gemacht! 🐉 #httyd #howtotrainyourdragon #drachenzähmenleichtg…",
+      "thumb": "data/thumbs/ig-18120501803074095.jpg",
+      "date": "2026-10-31T11:39:47.000Z"
+    },
+    {
+      "platform": "instagram",
+      "url": "https://www.instagram.com/reel/DfHoye5IaJ1/",
+      "title": "Hicks gegen Captain America, wer hat das bessere Schild? 🛡️ #httyd #drachenzähmenleichtgemacht #captainame…",
+      "thumb": "data/thumbs/ig-18133124053743664.jpg",
+      "date": "2026-10-30T13:00:45.000Z"
+    }
+  ],
   "tiktok": [],
   "reviews": [
     {
