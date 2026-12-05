@@ -71,7 +71,7 @@
     let demo = false;
     if (!stories.length && cfg.instagram && cfg.instagram.storyDemo) {
       const pics = [...(feed.instagram || []), ...(feed.tiktok || [])].map((v) => v.thumb).filter(Boolean).slice(0, 4);
-      stories = pics.map((img, i) => ({ img, video: i === 2, src: i === 2 ? 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4' : '', url: '', date: new Date(Date.now() - (pics.length - i) * 2.5 * 36e5).toISOString() }));
+      stories = pics.map((img, i) => ({ img, video: i === 2, src: i === 2 ? 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4' : '', url: '', date: new Date(Date.now() - (pics.length - i) * 2.5 * 36e5).toISOString() }));
       demo = stories.length > 0;
     }
     if (stories.length) items.splice(5); // Stapel + 5 Uploads = 6 Karten
@@ -162,7 +162,7 @@
           ${demo ? '<em>Platzhalter</em>' : ''}
           <span class="sv-vol" id="svVol" hidden>
             <button type="button" class="sv-mute" id="svMute" aria-label="Ton einschalten">🔇</button>
-            <input type="range" id="svVolume" min="0" max="1" step="0.05" value="0.8" aria-label="Lautstärke">
+            <input type="range" id="svVolume" min="0" max="1" step="0.05" value="0" aria-label="Lautstärke">
           </span>
           <button type="button" class="sv-x" aria-label="Schließen">✕</button>
         </div>
@@ -176,7 +176,7 @@
     document.body.style.overflow = 'hidden';
     const bars = [...box.querySelectorAll('.sv-bars i')];
     let i = 0, timer = 0, start = 0, raf = 0, muted = true, vid = null;
-    let volume = Number(localStorage.getItem('storyVolume') || 0.8);
+    let volume = 0; // startet immer stumm, Regler ganz links
     const muteBtn = box.querySelector('#svMute');
     const volWrap = box.querySelector('#svVol');
     const slider = box.querySelector('#svVolume');
@@ -195,7 +195,6 @@
     slider.addEventListener('input', () => {
       volume = Number(slider.value);
       muted = volume === 0;
-      localStorage.setItem('storyVolume', volume);
       applySound();
     });
     // Klicks auf den Regler sollen die Story nicht weiterschalten
