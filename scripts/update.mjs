@@ -145,7 +145,9 @@ async function letterboxdStats(entries) {
   const known = new Map(diary.entries.map((e) => [e.id, e]));
   for (const e of entries) {
     if (!e.id || !e.watched) continue;
-    known.set(e.id, { id: e.id, title: e.title, year: e.year, rating: e.rating, liked: e.liked, watched: e.watched });
+    const prev = known.get(e.id) || {};
+    known.set(e.id, { ...prev, id: e.id, title: e.title, year: e.year, rating: e.rating, liked: e.liked, watched: e.watched,
+      rewatch: e.rewatch, url: e.url, poster: e.poster || prev.poster || '', text: e.text || '', spoiler: e.spoiler });
   }
   const all = [...known.values()].sort((a, b) => b.watched.localeCompare(a.watched));
   // Ab wann sind die Daten lückenlos? Ab dem ältesten Eintrag, den das Skript je gesehen hat.
@@ -165,7 +167,15 @@ async function letterboxdStats(entries) {
     monthComplete: !!since && since <= `${m}-01`,
     total: all.length,
     avg: rated.length ? Math.round((rated.reduce((s, e) => s + e.rating, 0) / rated.length) * 10) / 10 : null,
-    likes: all.filter((e) => e.liked).length
+    likes: all.filter((e) => e.liked).length,
+    // Bestbewertet: höchste Sterne, bei Gleichstand die neueren zuerst; jeder Film nur einmal
+    top: (() => {
+      const seen = new Set();
+      return [...rated].sort((a, b) => b.rating - a.rating || b.watched.localeCompare(a.watched))
+        .filter((e) => { const k = e.title + e.year; if (seen.has(k)) return false; seen.add(k); return true; })
+        .slice(0, 6)
+        .map(({ id, ...e }) => e);
+    })()
   };
 }
 

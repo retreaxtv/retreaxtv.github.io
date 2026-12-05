@@ -88,9 +88,9 @@
     if (!s || !s.total) return;
     const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
     const tiles = [];
-    if (s.yearComplete) tiles.push([`Filme ${s.year}`, s.yearCount]);
+    // Ohne vollständige Daten fürs Jahr (Feed reicht nicht bis 1. Januar) steht ein "+" dahinter
+    tiles.push([`Filme ${s.year}`, s.yearComplete ? s.yearCount : `${s.yearCount}+`]);
     if (s.monthComplete) tiles.push(['Diesen Monat', s.monthCount]);
-    if (!s.yearComplete) tiles.push([`Gesehen seit ${fmtDate(s.since)}`, s.total]);
     if (s.avg) tiles.push(['Ø Bewertung', `${String(s.avg).replace('.', ',')} ★`]);
     if (s.likes) tiles.push(['Mit Herz', `${s.likes} ♥`]);
     const el = $('lbStats');
@@ -108,7 +108,7 @@
       const n = (x) => Number(x).toLocaleString('de-DE');
       if (!d.approximate_member_count) return;
       const el = $('dcCount');
-      el.textContent = `${n(d.approximate_member_count)} Mitglieder · ${n(d.approximate_presence_count || 0)} online`;
+      el.innerHTML = `${n(d.approximate_member_count)} Mitglieder<span class="on-dot" aria-hidden="true"></span>${n(d.approximate_presence_count || 0)} online`;
       el.hidden = false;
     } catch {}
   }
@@ -153,7 +153,23 @@
     const lb = cfg.letterboxd || {};
     const link = $('lbLink');
     if (lb.user) link.href = `https://letterboxd.com/${encodeURIComponent(lb.user)}/`; else link.hidden = true;
-    const list = feed.reviews || [];
+    const lists = { recent: feed.reviews || [], top: (feed.lbStats && feed.lbStats.top) || [] };
+    const show = (which) => {
+      try { localStorage.setItem('lbSort', which); } catch {}
+      for (const b of document.querySelectorAll('#lbSort button')) b.setAttribute('aria-pressed', String(b.dataset.sort === which));
+      drawReviews(lists[which].length ? lists[which] : lists.recent);
+    };
+    const seg = $('lbSort');
+    if (lists.top.length) {
+      seg.hidden = false;
+      seg.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.sort); });
+      let saved = 'recent';
+      try { saved = localStorage.getItem('lbSort') || 'recent'; } catch {}
+      show(lists[saved] ? saved : 'recent');
+    } else drawReviews(lists.recent);
+  }
+
+  function drawReviews(list) {
     if (!list.length) {
       $('reviews').innerHTML = '<p class="empty">Die neuesten Reviews erscheinen hier, sobald das Update-Skript das erste Mal gelaufen ist.</p>';
       return;

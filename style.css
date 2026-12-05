@@ -126,7 +126,7 @@ h1{font-size:clamp(44px,8vw,84px);color:var(--bulb);text-shadow:0 0 24px #ffb84d
 /* discord count */
 .dc-text{display:flex;flex-direction:column;line-height:1.2}
 .dc-text small{font-weight:500;font-size:13px;opacity:.9;margin-top:3px}
-.discord small::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ba55d;margin-right:6px;vertical-align:1px}
+.on-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ba55d;margin:0 6px 0 12px;vertical-align:1px;box-shadow:0 0 0 2px #3ba55d40}
 
 /* stream plan */
 .plan{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
@@ -143,6 +143,12 @@ h1{font-size:clamp(44px,8vw,84px);color:var(--bulb);text-shadow:0 0 24px #ffb84d
 .stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .stats dt{font-size:13px;color:var(--soft)}
 .stats dd{margin:2px 0 0;font:800 30px/1.1 "Big Shoulders Display",sans-serif;color:var(--ink)}
+
+/* sort toggle */
+.seg{display:inline-flex;gap:4px;padding:4px;margin:0 0 16px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.seg button{min-height:40px;padding:8px 16px;border:0;border-radius:9px;background:transparent;color:var(--soft);font:600 15px Inter,sans-serif;cursor:pointer}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:#00e054;color:#0d2a17}
 
 /* business */
 .biz{background:#100a14;padding-block:clamp(24px,3vw,40px)}
