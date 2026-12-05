@@ -360,9 +360,11 @@
     };
     const saved = (k, def) => { try { return localStorage.getItem(k) || def; } catch { return def; } };
     const store = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
-    let kind = saved('rvKind', 'films');
-    let sort = saved('lbSort', 'recent');
-    if (!kinds[kind].lists.recent.length) kind = 'films';
+    // Beim ersten Besuch: Filme / Zuletzt. Danach das, was zuletzt angesehen wurde.
+    let kind = saved('reviewKind', 'films');
+    let sort = saved('reviewSort', 'recent');
+    if (!kinds[kind] || !kinds[kind].lists.recent.length) kind = 'films';
+    if (sort !== 'recent' && sort !== 'top') sort = 'recent';
 
     const draw = () => {
       const k = kinds[kind];
@@ -387,12 +389,12 @@
       $('rvKind').hidden = false;
       $('rvKind').addEventListener('click', (e) => {
         const b = e.target.closest('button'); if (!b) return;
-        kind = b.dataset.kind; store('rvKind', kind); draw();
+        kind = b.dataset.kind; store('reviewKind', kind); draw();
       });
     }
     $('lbSort').addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b) return;
-      sort = b.dataset.sort; store('lbSort', sort); draw();
+      sort = b.dataset.sort; store('reviewSort', sort); draw();
     });
     draw();
   }
