@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T23:40:39.417Z",
+  "updated": "2026-12-05T23:49:54.453Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -237,32 +237,7 @@
   "avatar": "data/thumbs/avatar.jpg",
   "twitchOffline": "data/thumbs/twitch-offline-479301f5-536.png",
   "twitch": {
-    "clips": [
-      {
-        "title": "sehr politisch hier",
-        "url": "https://www.twitch.tv/retreaxtv/clip/TrappedSassyCocoaSmoocherZ-ShdS2KthjZBEiJu3",
-        "thumb": "data/thumbs/clip-TrappedSassyCocoaSmoocherZ-ShdS2KthjZBEiJu3.jpg",
-        "views": 177,
-        "date": "2025-01-31T19:53:45Z",
-        "duration": 20.9
-      },
-      {
-        "title": "BOMBARDINO CROCODILO STATEMENT",
-        "url": "https://www.twitch.tv/retreaxtv/clip/HilariousAgitatedReubenBrokeBack-_LVRMFPyPjn5F36y",
-        "thumb": "data/thumbs/clip-HilariousAgitatedReubenBrokeBack-_LVRMFPyPjn5F36y.jpg",
-        "views": 153,
-        "date": "2025-03-18T17:53:09Z",
-        "duration": 33.6
-      },
-      {
-        "title": "LurktreaxTV",
-        "url": "https://www.twitch.tv/retreaxtv/clip/BovineViscousHedgehogPrimeMe-RJ6HwxxTprg1OthM",
-        "thumb": "data/thumbs/clip-BovineViscousHedgehogPrimeMe-RJ6HwxxTprg1OthM.jpg",
-        "views": 150,
-        "date": "2025-08-29T17:00:58Z",
-        "duration": 9.2
-      }
-    ],
+    "clips": [],
     "last": {
       "date": null,
       "duration": "",
