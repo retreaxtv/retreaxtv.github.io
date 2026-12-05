@@ -65,7 +65,18 @@
       .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0))
       .slice(0, 6);
 
-    if (!items.length) {
+    // Aktive Instagram-Stories (höchstens 24 Stunden alt). Mit "storyDemo" in config.json
+    // erscheinen Platzhalter, solange keine echte Story aktiv ist.
+    let stories = (feed.stories || []).filter((s) => s.date && Date.now() - Date.parse(s.date) < 864e5);
+    let demo = false;
+    if (!stories.length && cfg.instagram && cfg.instagram.storyDemo) {
+      const pics = [...(feed.instagram || []), ...(feed.tiktok || [])].map((v) => v.thumb).filter(Boolean).slice(0, 4);
+      stories = pics.map((img, i) => ({ img, video: i === 2, url: '', date: new Date(Date.now() - (pics.length - i) * 2.5 * 36e5).toISOString() }));
+      demo = stories.length > 0;
+    }
+    if (stories.length) items.splice(5); // Stapel + 5 Uploads = 6 Karten
+
+    if (!items.length && !stories.length) {
       $('uploads').innerHTML = '<p class="empty">Die neuesten Uploads erscheinen hier, sobald das Update-Skript das erste Mal gelaufen ist.</p>';
       return;
     }
@@ -85,7 +96,92 @@
         <p>${esc(ago(v.date) || plat(v.platform).name)}</p>
       </a>`;
     };
-    $('uploads').innerHTML = `<div class="grid-up">${items.map(card).join('')}</div>`;
+    const igUser = handleOf((cfg.channels || []).find((c) => c.platform === 'instagram')?.url || '').replace('@', '');
+    const last = stories[stories.length - 1];
+    const stack = stories.length ? `
+      <button class="up story-stack" type="button" id="storyOpen" style="--c:${plat('instagram').color}" aria-label="Instagram-Stories ansehen">
+        <div class="thumb">
+          ${last.img ? `<img src="${esc(safeUrl(last.img))}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+          <span class="tag">${svg('instagram')}Insta Stories</span>
+          ${cfg.avatar ? `<span class="ring"><img src="${esc(safeUrl(cfg.avatar))}" alt=""></span>` : ''}
+          <span class="count">${stories.length} ${stories.length === 1 ? 'Story' : 'Stories'}</span>
+        </div>
+        <h3>Meine Stories${demo ? ' (Platzhalter)' : ''}</h3>
+        <p>${esc(agoShort(last.date))}</p>
+      </button>` : '';
+    $('uploads').innerHTML = `<div class="grid-up">${stack}${items.map(card).join('')}</div>`;
+    if (stories.length) $('storyOpen').addEventListener('click', () => openStories(stories, { demo, user: igUser, avatar: cfg.avatar }));
+  }
+
+  // "vor 3 Std." für Stories
+  const agoShort = (iso) => {
+    const m = Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 6e4));
+    return m < 60 ? `vor ${m} Min.` : `vor ${Math.round(m / 60)} Std.`;
+  };
+
+  // Story-Viewer wie auf Instagram: Balken oben, tippen links/rechts, Pfeiltasten, Esc
+  function openStories(list, { demo, user, avatar }) {
+    const DUR = 5000;
+    const box = document.createElement('div');
+    box.className = 'sv';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Instagram-Stories');
+    box.innerHTML = `
+      <div class="sv-card">
+        <div class="sv-bars">${list.map(() => '<span><i></i></span>').join('')}</div>
+        <div class="sv-head">
+          ${avatar ? `<img src="${esc(safeUrl(avatar))}" alt="">` : ''}
+          <b>${esc(user || 'Instagram')}</b><small id="svTime"></small>
+          ${demo ? '<em>Platzhalter</em>' : ''}
+          <button type="button" class="sv-x" aria-label="Schließen">✕</button>
+        </div>
+        <div class="sv-media" id="svMedia"></div>
+        <button type="button" class="sv-nav prev" aria-label="Vorherige Story"></button>
+        <button type="button" class="sv-nav next" aria-label="Nächste Story"></button>
+      </div>`;
+    document.body.appendChild(box);
+    document.body.style.overflow = 'hidden';
+    const bars = [...box.querySelectorAll('.sv-bars i')];
+    let i = 0, timer = 0, start = 0, raf = 0;
+
+    const close = () => {
+      clearTimeout(timer); cancelAnimationFrame(raf);
+      box.remove(); document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKey);
+      $('storyOpen')?.focus();
+    };
+    const tick = () => {
+      bars[i].style.width = Math.min(100, (Date.now() - start) / DUR * 100) + '%';
+      raf = requestAnimationFrame(tick);
+    };
+    const show = (n) => {
+      if (n < 0) n = 0;
+      if (n >= list.length) return close();
+      i = n;
+      clearTimeout(timer); cancelAnimationFrame(raf);
+      bars.forEach((b, k) => { b.style.width = k < i ? '100%' : '0%'; });
+      const s = list[i];
+      const link = s.url || `https://www.instagram.com/stories/${encodeURIComponent(user)}/`;
+      $('svTime').textContent = agoShort(s.date);
+      $('svMedia').innerHTML = `
+        ${s.img ? `<img src="${esc(safeUrl(s.img))}" alt="Story ${i + 1} von ${list.length}">` : ''}
+        ${s.video ? `<a class="sv-video" href="${esc(safeUrl(link))}" target="_blank" rel="noopener">▶ Video auf Instagram ansehen</a>` : ''}`;
+      start = Date.now(); tick();
+      timer = setTimeout(() => show(i + 1), DUR);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') show(i + 1);
+      else if (e.key === 'ArrowLeft') show(i - 1);
+    };
+    box.querySelector('.prev').addEventListener('click', () => show(i - 1));
+    box.querySelector('.next').addEventListener('click', () => show(i + 1));
+    box.querySelector('.sv-x').addEventListener('click', close);
+    box.addEventListener('click', (e) => { if (e.target === box) close(); });
+    document.addEventListener('keydown', onKey);
+    box.querySelector('.sv-x').focus();
+    show(0);
   }
 
   function renderStats(feed) {

@@ -271,6 +271,37 @@ async function letterboxdStats(entries) {
   };
 }
 
+// Aktive Instagram-Stories (nur die letzten 24 Stunden). Bilder werden gespeichert,
+// von Video-Stories nur das Vorschaubild (Videos würden das Repo zu stark aufblähen).
+async function stories(cfg) {
+  const token = (process.env.IG_TOKEN || '').trim().replace(/^["']|["']$/g, '');
+  if (!token) return [];
+  const fields = 'id,media_type,media_url,thumbnail_url,permalink,timestamp';
+  const igId = cfg.instagram?.userId;
+  const url = token.startsWith('EAA')
+    ? `https://graph.facebook.com/v21.0/${igId || 'me'}/stories?fields=${fields}`
+    : `https://graph.instagram.com/me/stories?fields=${fields}`;
+  const r = await fetch(url + '&access_token=' + encodeURIComponent(token));
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error(j.error?.message || `HTTP ${r.status}`);
+  await mkdir(THUMBS, { recursive: true });
+  const out = [];
+  // Älteste zuerst, wie auf Instagram
+  const list = (j.data || []).sort((a, b) => Date.parse(a.timestamp) - Date.parse(b.timestamp));
+  for (const s of list) {
+    const video = s.media_type === 'VIDEO';
+    const src = video ? s.thumbnail_url : s.media_url;
+    let img = '';
+    if (src) {
+      const name = `story-${s.id}.jpg`;
+      try { await writeFile(join(THUMBS, name), await get(src, 'buffer')); img = `data/thumbs/${name}`; }
+      catch (e) { warn('Story-Bild: ' + e.message); }
+    }
+    out.push({ video, img, url: s.permalink || '', date: s.timestamp ? new Date(s.timestamp).toISOString() : null });
+  }
+  return out;
+}
+
 // Profilbild vom YouTube-Kanal (für den Kreis oben), falls in config.json keins gesetzt ist
 async function avatar(cfg) {
   if (cfg.avatar || !cfg.youtube?.handle) return [];
@@ -324,6 +355,8 @@ const feed = {
   youtube: await safe('YouTube', () => youtube(cfg), old.youtube || []),
   posts: await safe('Posts', () => posts(cfg), old.posts || []),
   instagram: await safe('Instagram', () => instagram(cfg), old.instagram || []),
+  // Stories: bei einem Fehler nur noch nicht abgelaufene alte behalten
+  stories: await safe('Instagram-Stories', () => stories(cfg), (old.stories || []).filter((s) => Date.now() - Date.parse(s.date) < 864e5)),
   tiktok: await safe('TikTok', () => tiktok(cfg), old.tiktok || []),
   reviews: [],
   lbStats: old.lbStats || null,
@@ -344,7 +377,7 @@ const feed = {
 try {
   const used = JSON.stringify(feed);
   for (const f of await readdir(THUMBS)) {
-    if (/^(ig|tiktok|twitch-offline)-/.test(f) && !used.includes(`data/thumbs/${f}`)) await unlink(join(THUMBS, f));
+    if (/^(ig|tiktok|twitch-offline|story)-/.test(f) && !used.includes(`data/thumbs/${f}`)) await unlink(join(THUMBS, f));
   }
 } catch {}
 
