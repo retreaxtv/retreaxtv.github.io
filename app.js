@@ -407,7 +407,7 @@
       const setLive = (live) => {
         box.classList.toggle('is-live', live);
         badge.hidden = !live;
-        $('cinemaBtn').hidden = !live;
+        $('liveTools').hidden = !live;
         if (!live) setCinema(false);
         // Twitch-Chat nur laden, wenn ich live bin
         let chat = $('twitchChat');
