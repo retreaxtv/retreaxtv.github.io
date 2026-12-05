@@ -74,6 +74,7 @@
       stories = pics.map((img, i) => ({ img, video: i === 2, src: i === 2 ? 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/friday.mp4' : '', url: '', date: new Date(Date.now() - (pics.length - i) * 2.5 * 36e5).toISOString() }));
       demo = stories.length > 0;
     }
+    stories.sort((a, b) => Date.parse(a.date) - Date.parse(b.date)); // älteste = 1
     if (stories.length) items.splice(5); // Stapel + 5 Uploads = 6 Karten
 
     if (!items.length && !stories.length) {
@@ -116,7 +117,7 @@
     if (!stories.length) return;
 
     // Im Stapel mit den Pfeilen durchblättern, Klick aufs Bild öffnet den Viewer an dieser Stelle
-    let cur = stories.length - 1; // neueste zuerst sichtbar
+    let cur = 0; // älteste Story zuerst, wie auf Instagram
     const paint = () => {
       const s = stories[cur];
       $('stackImg').src = s.img ? safeUrl(s.img) : '';
