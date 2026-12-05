@@ -7,7 +7,8 @@
   "twitch": {
     "channel": "RetreaxTV",
     "schedule": "",
-    "plan": []
+    "plan": [],
+    "clipDays": 7
   },
   "channels": [
     {
