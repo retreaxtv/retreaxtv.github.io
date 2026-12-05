@@ -160,7 +160,10 @@
           ${avatar ? `<img src="${esc(safeUrl(avatar))}" alt="">` : ''}
           <b>${esc(user || 'Instagram')}</b><small id="svTime"></small>
           ${demo ? '<em>Platzhalter</em>' : ''}
-          <button type="button" class="sv-mute" id="svMute" aria-label="Ton einschalten" hidden>🔇</button>
+          <span class="sv-vol" id="svVol" hidden>
+            <button type="button" class="sv-mute" id="svMute" aria-label="Ton einschalten">🔇</button>
+            <input type="range" id="svVolume" min="0" max="1" step="0.05" value="0.8" aria-label="Lautstärke">
+          </span>
           <button type="button" class="sv-x" aria-label="Schließen">✕</button>
         </div>
         <div class="sv-media" id="svMedia"></div>
@@ -173,13 +176,31 @@
     document.body.style.overflow = 'hidden';
     const bars = [...box.querySelectorAll('.sv-bars i')];
     let i = 0, timer = 0, start = 0, raf = 0, muted = true, vid = null;
+    let volume = Number(localStorage.getItem('storyVolume') || 0.8);
     const muteBtn = box.querySelector('#svMute');
+    const volWrap = box.querySelector('#svVol');
+    const slider = box.querySelector('#svVolume');
+    slider.value = volume;
+    const applySound = () => {
+      if (vid) { vid.muted = muted; vid.volume = volume; }
+      muteBtn.textContent = muted || !volume ? '🔇' : volume < 0.5 ? '🔉' : '🔊';
+      muteBtn.setAttribute('aria-label', muted ? 'Ton einschalten' : 'Ton ausschalten');
+      slider.style.setProperty('--v', (muted ? 0 : volume) * 100 + '%');
+    };
     muteBtn.addEventListener('click', () => {
       muted = !muted;
-      if (vid) vid.muted = muted;
-      muteBtn.textContent = muted ? '🔇' : '🔊';
-      muteBtn.setAttribute('aria-label', muted ? 'Ton einschalten' : 'Ton ausschalten');
+      if (!muted && !volume) { volume = 0.5; slider.value = volume; }
+      applySound();
     });
+    slider.addEventListener('input', () => {
+      volume = Number(slider.value);
+      muted = volume === 0;
+      localStorage.setItem('storyVolume', volume);
+      applySound();
+    });
+    // Klicks auf den Regler sollen die Story nicht weiterschalten
+    volWrap.addEventListener('click', (e) => e.stopPropagation());
+    applySound();
 
     const close = () => {
       clearTimeout(timer); cancelAnimationFrame(raf);
@@ -206,20 +227,21 @@
       $('svTime').textContent = agoShort(s.date);
       const fallback = `<a class="sv-video" href="${esc(safeUrl(link))}" target="_blank" rel="noopener">▶ Video auf Instagram ansehen</a>`;
       const poster = s.img ? `<img src="${esc(safeUrl(s.img))}" alt="Story ${i + 1} von ${list.length}">` : '';
-      muteBtn.hidden = !(s.video && s.src);
+      volWrap.hidden = !(s.video && s.src);
       start = Date.now();
       if (s.video && s.src) {
         // Video direkt von Instagram abspielen, ohne Ton bis man den Lautsprecher antippt
         $('svMedia').innerHTML = `<video playsinline autoplay preload="auto" ${s.img ? `poster="${esc(safeUrl(s.img))}"` : ''}></video>`;
         vid = $('svMedia').querySelector('video');
         vid.muted = muted;
+        vid.volume = volume;
         vid.src = safeUrl(s.src);
         const me = vid;
         vid.addEventListener('ended', () => { if (vid === me) show(i + 1); });
         vid.addEventListener('error', () => {
           if (vid !== me) return;
           // Abspielen blockiert oder Link abgelaufen: Vorschaubild mit Link zeigen
-          vid = null; muteBtn.hidden = true;
+          vid = null; volWrap.hidden = true;
           $('svMedia').innerHTML = poster + fallback;
           start = Date.now();
           timer = setTimeout(() => show(i + 1), DUR);
