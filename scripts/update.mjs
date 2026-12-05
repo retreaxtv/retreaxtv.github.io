@@ -115,7 +115,7 @@ async function instagram(cfg) {
   const token = (process.env.IG_TOKEN || '').trim().replace(/^["']|["']$/g, '');
   if (!token) { console.log('  (kein IG_TOKEN gesetzt, Instagram wird übersprungen)'); return []; }
   const count = cfg.instagram?.count || 3;
-  const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
+  const fields = 'id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp';
   const t = encodeURIComponent(token);
   const call = async (url) => {
     const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'access_token=' + t);
@@ -130,10 +130,10 @@ async function instagram(cfg) {
   const igId = cfg.instagram?.userId;
   const tries = token.startsWith('EAA') ? [
     ...(igId ? [
-      ['Facebook-API mit Instagram-Konto-ID', () => call(`${FB}/${igId}/media?fields=${fields}&limit=${count}`)],
-      ['Instagram-API mit Instagram-Konto-ID', () => call(`https://graph.instagram.com/${igId}/media?fields=${fields}&limit=${count}`)]
+      ['Facebook-API mit Instagram-Konto-ID', () => call(`${FB}/${igId}/media?fields=${fields}&limit=50`)],
+      ['Instagram-API mit Instagram-Konto-ID', () => call(`https://graph.instagram.com/${igId}/media?fields=${fields}&limit=50`)]
     ] : []),
-    ['Facebook-API, Instagram-Konto direkt', () => call(`${FB}/me/media?fields=${fields}&limit=${count}`)],
+    ['Facebook-API, Instagram-Konto direkt', () => call(`${FB}/me/media?fields=${fields}&limit=50`)],
     ['Facebook-API über verknüpfte Seite', async () => {
       const pages = await call(`${FB}/me/accounts?fields=name,instagram_business_account,connected_instagram_account`);
       const ig = (pages.data || []).map((p) => p.instagram_business_account?.id || p.connected_instagram_account?.id).find(Boolean);
@@ -143,10 +143,10 @@ async function instagram(cfg) {
         try { perms = ((await call(`${FB}/me/permissions`)).data || []).filter((p) => p.status === 'granted').map((p) => p.permission).join(', ') || 'keine'; } catch {}
         throw new Error(`kein Instagram-Konto mit einer Facebook-Seite verknüpft (Seiten gefunden: ${(pages.data || []).length}; Berechtigungen: ${perms})`);
       }
-      return call(`${FB}/${ig}/media?fields=${fields}&limit=${count}`);
+      return call(`${FB}/${ig}/media?fields=${fields}&limit=50`);
     }]
   ] : [
-    ['Instagram-API', () => call(`https://graph.instagram.com/me/media?fields=${fields}&limit=${count}`)]
+    ['Instagram-API', () => call(`https://graph.instagram.com/me/media?fields=${fields}&limit=50`)]
   ];
   let json = null; const errors = [];
   for (const [label, fn] of tries) {
@@ -156,7 +156,9 @@ async function instagram(cfg) {
   if (!json) throw new Error(errors.join(' | ') + ` [Schlüssel beginnt mit ${token.slice(0, 3)}…, Länge ${token.length}]`);
   await mkdir(THUMBS, { recursive: true });
   const out = [];
-  for (const m of (json.data || []).slice(0, count)) {
+  // Nur Beiträge vom Profil-Raster (Bilder, Karussells), keine Reels
+  const feedPosts = (json.data || []).filter((m) => m.media_product_type ? m.media_product_type === 'FEED' : m.media_type !== 'VIDEO');
+  for (const m of feedPosts.slice(0, count)) {
     let thumb = '';
     const src = m.media_type === 'VIDEO' ? (m.thumbnail_url || '') : (m.media_url || m.thumbnail_url || '');
     if (src) {

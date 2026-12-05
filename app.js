@@ -65,10 +65,10 @@
       $('uploads').innerHTML = '<p class="empty">Die neuesten Uploads erscheinen hier, sobald das Update-Skript das erste Mal gelaufen ist.</p>';
       return;
     }
-    // Hochformat: Shorts, Reels, TikToks. Querformat: normale YouTube-Videos.
-    const isTall = (v) => v.short || v.platform === 'tiktok' || v.platform === 'instagram';
+    // Format je Plattform: YouTube quer (16:9), TikTok hoch (9:16), Instagram-Beiträge 4:5
+    const shape = (v) => v.platform === 'instagram' ? ' tall post' : (v.short || v.platform === 'tiktok') ? ' tall' : '';
     const card = (v) => `
-      <a class="up${isTall(v) ? ' tall' : ''}" href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener" style="--c:${plat(v.platform).color}">
+      <a class="up${shape(v)}" href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener" style="--c:${plat(v.platform).color}">
         <div class="thumb">
           ${v.thumb ? `<img src="${esc(safeUrl(v.thumb))}" alt="" loading="lazy" onerror="this.remove()">` : ''}
           <span class="tag">${svg(v.platform)}${esc(v.short ? 'Short' : plat(v.platform).name)}</span>
@@ -76,12 +76,14 @@
         <h3>${esc(v.title || 'Neuer Beitrag')}</h3>
         <p>${esc(ago(v.date) || plat(v.platform).name)}</p>
       </a>`;
-    const wide = items.filter((v) => !isTall(v));
-    const tall = items.filter(isTall);
-    const both = wide.length && tall.length;
-    $('uploads').innerHTML =
-      (wide.length ? `${both ? '<h3 class="sub">Videos</h3>' : ''}<div class="grid-wide">${wide.map(card).join('')}</div>` : '') +
-      (tall.length ? `${both ? '<h3 class="sub">Shorts, Reels und TikToks</h3>' : ''}<div class="grid-tall">${tall.map(card).join('')}</div>` : '');
+    const groups = [
+      ['YouTube', 'grid-wide', items.filter((v) => !shape(v))],
+      ['TikTok', 'grid-tall', items.filter((v) => shape(v) === ' tall')],
+      ['Instagram', 'grid-tall', items.filter((v) => v.platform === 'instagram')]
+    ].filter((g) => g[2].length);
+    const many = groups.length > 1;
+    $('uploads').innerHTML = groups.map(([name, grid, list]) =>
+      `${many ? `<h3 class="sub">${name}</h3>` : ''}<div class="${grid}">${list.map(card).join('')}</div>`).join('');
   }
 
   function renderStats(feed) {

@@ -79,6 +79,7 @@ h1{font-size:clamp(44px,8vw,84px);color:var(--bulb);text-shadow:0 0 24px #ffb84d
 .grid-tall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:16px}
 .sub{margin:6px 0 -4px;font-size:15px;font-weight:600;color:var(--soft)}
 .up.tall .thumb{aspect-ratio:9/16}
+.up.post .thumb{aspect-ratio:4/5}
 .up.tall h3{font-size:15px;margin:10px 12px 4px}
 .up.tall p{margin:0 12px 12px}
 .up{display:flex;flex-direction:column;background:var(--card);border-radius:14px;overflow:hidden;text-decoration:none;
