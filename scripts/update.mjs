@@ -343,6 +343,59 @@ async function twitchBanner(cfg) {
   return [`data/thumbs/${name}`];
 }
 
+// Twitch-Extras über die Helix-API: beliebteste Clips, letzter Stream, nächster geplanter Stream
+async function twitchExtras(cfg) {
+  const id = (process.env.TWITCH_CLIENT_ID || '').trim();
+  const secret = (process.env.TWITCH_CLIENT_SECRET || '').trim();
+  if (!id || !secret || !cfg.twitch?.channel) return null;
+  const tr = await fetch('https://id.twitch.tv/oauth2/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ client_id: id, client_secret: secret, grant_type: 'client_credentials' })
+  });
+  const tj = await tr.json().catch(() => ({}));
+  if (!tj.access_token) throw new Error('Twitch-Anmeldung: ' + (tj.message || `HTTP ${tr.status}`));
+  const api = async (path, okMissing = false) => {
+    const r = await fetch('https://api.twitch.tv/helix/' + path, { headers: { 'Client-Id': id, Authorization: `Bearer ${tj.access_token}` } });
+    if (okMissing && r.status === 404) return { data: null };
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(`${path.split('?')[0]}: ${j.message || r.status}`);
+    return j;
+  };
+  const user = (await api(`users?login=${encodeURIComponent(cfg.twitch.channel.toLowerCase())}`)).data?.[0];
+  if (!user) throw new Error('Twitch-Kanal nicht gefunden');
+  const uid = user.id;
+
+  // Clips: die meistgesehenen aller Zeiten
+  const clipsRaw = (await api(`clips?broadcaster_id=${uid}&first=50`)).data || [];
+  const top = clipsRaw.sort((a, b) => b.view_count - a.view_count).slice(0, cfg.twitch?.clips || 3);
+  await mkdir(THUMBS, { recursive: true });
+  const clips = [];
+  for (const c of top) {
+    let thumb = '';
+    if (c.thumbnail_url) {
+      const name = `clip-${String(c.id).replace(/[^\w-]/g, '').slice(0, 60)}.jpg`;
+      try { await writeFile(join(THUMBS, name), await get(c.thumbnail_url, 'buffer')); thumb = `data/thumbs/${name}`; }
+      catch (e) { warn('Clip-Bild: ' + e.message); }
+    }
+    clips.push({ title: c.title, url: c.url, thumb, views: c.view_count, date: c.created_at, duration: c.duration });
+  }
+
+  // Letzter Stream: Datum aus dem neuesten VOD (falls VODs gespeichert werden), Spiel aus den Kanal-Infos
+  const channel = (await api(`channels?broadcaster_id=${uid}`)).data?.[0] || {};
+  const vod = (await api(`videos?user_id=${uid}&type=archive&first=1`)).data?.[0];
+  const last = vod || channel.game_name
+    ? { date: vod?.created_at || null, duration: vod?.duration || '', title: vod?.title || channel.title || '', game: channel.game_name || '' }
+    : null;
+
+  // Nächster Stream aus dem Twitch-Streamplan (falls eingerichtet)
+  const sched = (await api(`schedule?broadcaster_id=${uid}&first=10`, true)).data;
+  const seg = (sched?.segments || []).find((s) => !s.canceled_until && Date.parse(s.end_time || s.start_time) > Date.now());
+  const next = seg ? { start: seg.start_time, end: seg.end_time || null, title: seg.title || '', game: seg.category?.name || '' } : null;
+
+  return { clips, last, next };
+}
+
 // Pile of Games (pileof.games): neueste Einträge, Reviews und Statistik vom öffentlichen Profil.
 // Die Seite liefert ihre Daten als Next.js-Schnipsel ("self.__next_f.push"), die hier ausgelesen werden.
 function nextData(html) {
@@ -463,6 +516,12 @@ const feed = {
   } else feed.reviews = old.reviews || [];
 }
 
+// Twitch-Clips, letzter und nächster Stream
+try {
+  const t = await twitchExtras(cfg);
+  if (t) { feed.twitch = t; console.log('✓ Twitch-Clips: ' + t.clips.length + (t.last ? ', letzter Stream bekannt' : '') + (t.next ? ', nächster Stream geplant' : '')); }
+} catch (e) { warn('Twitch-Extras: ' + e.message + ' (alter Stand bleibt)'); if (old.twitch) feed.twitch = old.twitch; }
+
 // Games von Pile of Games
 try {
   const g = await games(cfg);
@@ -473,7 +532,7 @@ try {
 try {
   const used = JSON.stringify(feed);
   for (const f of await readdir(THUMBS)) {
-    if (/^(ig|tiktok|twitch-offline|story|game)-/.test(f) && !used.includes(`data/thumbs/${f}`)) await unlink(join(THUMBS, f));
+    if (/^(ig|tiktok|twitch-offline|story|game|clip)-/.test(f) && !used.includes(`data/thumbs/${f}`)) await unlink(join(THUMBS, f));
   }
 } catch {}
 

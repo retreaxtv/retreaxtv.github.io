@@ -20,6 +20,8 @@
     try { const u = new URL(url); const seg = u.pathname.split('/').filter(Boolean)[0] || u.hostname; return seg.startsWith('@') ? seg : '@' + seg; }
     catch { return ''; }
   };
+  // "Neu"-Schild für alles, was jünger als 2 Tage ist
+  const isNew = (iso) => { const t = Date.parse(iso); return !isNaN(t) && Date.now() - t < 2 * 864e5; };
   const ago = (iso) => {
     if (!iso) return '';
     const d = new Date(iso); if (isNaN(d)) return '';
@@ -92,6 +94,7 @@
           ${src && wide ? `<img class="bg" src="${src}" alt="" loading="lazy" aria-hidden="true">` : ''}
           ${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ''}
           <span class="tag">${svg(v.platform)}${esc(plat(v.platform).name)}</span>
+          ${isNew(v.date) ? '<span class="new">Neu</span>' : ''}
         </div>
         <h3>${esc(v.title || 'Neuer Beitrag')}</h3>
         <p>${esc(ago(v.date) || plat(v.platform).name)}</p>
@@ -300,6 +303,74 @@
     el.hidden = false;
   }
 
+  // Twitch offline: beliebteste Clips, letzter Stream, Countdown zum nächsten Stream
+  function renderTwitchInfo(cfg, feed) {
+    const t = feed.twitch || {};
+    const n = (x) => Number(x).toLocaleString('de-DE');
+    const clips = t.clips || [];
+    if (clips.length) {
+      const dur = (s) => { s = Math.round(s || 0); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+      $('clipRow').innerHTML = clips.map((c) => `
+        <a class="clip" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener">
+          <div class="clip-thumb">
+            ${c.thumb ? `<img src="${esc(safeUrl(c.thumb))}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+            <span class="clip-play" aria-hidden="true">▶</span>
+            ${c.duration ? `<span class="clip-dur">${dur(c.duration)}</span>` : ''}
+          </div>
+          <b>${esc(c.title)}</b>
+          <small>${n(c.views)} Aufrufe</small>
+        </a>`).join('');
+      $('clips').hidden = false;
+    }
+    // Zuletzt live
+    if (t.last && (t.last.date || t.last.game)) {
+      const bits = [];
+      if (t.last.date) bits.push(ago(t.last.date));
+      if (t.last.game) bits.push(t.last.game);
+      $('twLast').innerHTML = `<span>Zuletzt live:</span> ${esc(bits.join(' · '))}`;
+      $('twLast').hidden = false;
+    }
+    // Nächster Stream: aus dem Twitch-Streamplan, sonst aus "plan" in config.json
+    const nextFromPlan = () => {
+      const plan = (cfg.twitch && cfg.twitch.plan) || [];
+      const DAYS = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+      let best = null;
+      for (const p of plan) {
+        const d = DAYS.indexOf(String(p.day).slice(0, 2));
+        const [hh, mm] = String(p.from || '').split(':').map(Number);
+        if (d < 0 || isNaN(hh)) continue;
+        for (let add = 0; add < 8; add++) {
+          const x = new Date(); x.setDate(x.getDate() + add); x.setHours(hh, mm || 0, 0, 0);
+          if (x.getDay() !== d) continue;
+          let end = null;
+          const [eh, em] = String(p.to || '').split(':').map(Number);
+          if (!isNaN(eh)) { end = new Date(x); end.setHours(eh, em || 0, 0, 0); if (end <= x) end.setDate(end.getDate() + 1); }
+          if ((end || x) > new Date() && (!best || x < best.start)) best = { start: x, end, game: p.note || '' };
+          break;
+        }
+      }
+      return best;
+    };
+    const next = t.next && Date.parse(t.next.end || t.next.start) > Date.now()
+      ? { start: new Date(t.next.start), end: t.next.end ? new Date(t.next.end) : null, game: t.next.game || t.next.title || '' }
+      : nextFromPlan();
+    if (next) {
+      const when = next.start.toLocaleString('de-DE', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+      const tick = () => {
+        const ms = next.start - Date.now();
+        let txt;
+        if (ms <= 0) txt = 'Der Stream sollte jetzt starten';
+        else {
+          const m = Math.ceil(ms / 6e4), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mi = m % 60;
+          txt = 'Nächster Stream in ' + [d && `${d} T.`, h && `${h} Std.`, !d && `${mi} Min.`].filter(Boolean).join(' ');
+        }
+        $('twNext').innerHTML = `<b>${esc(txt)}</b> <span>· ${esc(when)}${next.game ? ' · ' + esc(next.game) : ''}</span>`;
+      };
+      tick(); setInterval(tick, 30000);
+      $('twNext').hidden = false;
+    }
+  }
+
   function renderBusiness(cfg) {
     const mail = cfg.business;
     if (!mail || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return;
@@ -444,7 +515,7 @@
           ${r.poster ? `<img src="${esc(safeUrl(r.poster))}" alt="" loading="lazy" onerror="this.remove()">` : esc(r.title)}
         </div>
         <div class="rv-body">
-          <h3>${esc(r.title)} <span class="year">${esc(r.year)}</span></h3>
+          <h3>${esc(r.title)} <span class="year">${esc(r.year)}</span>${site !== 'Pile of Games' && isNew(r.watched) ? ' <span class="new inline">Neu</span>' : ''}</h3>
           <p class="meta">${stars(r.rating)}${r.liked ? '<span class="heart" aria-label="Gefällt mir">♥</span>' : ''}${r.rewatch ? '<span class="pill">Rewatch</span>' : ''}${r.done ? '<span class="pill">Durchgespielt</span>' : ''}${r.hours ? `<span class="pill hours">${Number(r.hours).toLocaleString('de-DE')} Std.</span>` : ''}${site === 'Pile of Games' ? '' : `<span class="when">${esc(ago(r.watched))}</span>`}</p>
           ${r.spoiler
             ? `<p class="spoiler">Enthält Spoiler – auf ${esc(site)} lesen</p>`
@@ -534,6 +605,15 @@
     renderReviews(cfg, feed);
     renderPlan(cfg);
     renderBusiness(cfg);
+    renderTwitchInfo(cfg, feed);
+    // Besucherzähler ohne Cookies (GoatCounter), nur wenn in config.json ein Code eingetragen ist
+    if (/^[a-z0-9-]{2,50}$/.test(cfg.goatcounter || '')) {
+      const gc = document.createElement('script');
+      gc.async = true;
+      gc.src = 'https://gc.zgo.at/count.js';
+      gc.dataset.goatcounter = `https://${cfg.goatcounter}.goatcounter.com/count`;
+      document.body.appendChild(gc);
+    }
     discordCount(cfg);
     setupTwitch(cfg, feed);
     if (feed.updated) {

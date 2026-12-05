@@ -51,8 +51,16 @@
         <div class="player" id="player"></div>
         <div class="offline" id="offline">
           <p class="off-state">Gerade offline</p>
-          <p id="schedule"></p>
+          <div class="off-text">
+            <p id="schedule"></p>
+            <p class="tw-next" id="twNext" hidden></p>
+            <p class="tw-last" id="twLast" hidden></p>
+          </div>
           <a class="btn" id="twitchLink" href="#">Kanal folgen</a>
+          <div class="clips" id="clips" hidden>
+            <h3>Beliebteste Clips</h3>
+            <div class="clip-row" id="clipRow"></div>
+          </div>
         </div>
       </div>
       <div class="live-tools" id="liveTools" hidden>

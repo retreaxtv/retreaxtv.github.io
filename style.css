@@ -77,7 +77,24 @@ h1{font-size:clamp(44px,8vw,84px);color:var(--bulb);text-shadow:0 0 24px #ffb84d
 .offline p{margin:0}
 .off-banner{display:block;width:min(100%,420px);aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
 .off-state{font:800 28px "Big Shoulders Display",sans-serif;color:var(--soft)}
-#schedule{flex:1 1 220px;color:var(--soft)}
+.off-text{flex:1 1 220px;display:grid;gap:8px}
+#schedule{color:var(--soft)}
+.tw-next b{color:var(--bulb)}
+.tw-next span,.tw-last{color:var(--soft);font-size:15px}
+.tw-last span{color:var(--ink);font-weight:600}
+.clips{flex:1 1 100%;margin-top:8px}
+.clips h3{margin:0 0 12px;font-size:16px;font-weight:600;color:var(--soft)}
+.clip-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:700px){.clip-row{grid-template-columns:1fr}}
+.clip{display:grid;gap:4px;text-decoration:none;color:var(--ink)}
+.clip-thumb{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0e0a12;border:1px solid var(--line);transition:border-color .15s}
+.clip:hover .clip-thumb{border-color:#9146ff}
+.clip-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.clip-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#000000a0;display:grid;place-items:center;padding-left:3px;font-size:16px;opacity:.85}
+.clip-dur{position:absolute;right:8px;bottom:8px;padding:2px 7px;border-radius:6px;background:#000000c0;font-size:12px;font-weight:600}
+.clip b{font-size:15px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px}
+.clip small{color:var(--soft);font-size:13px}
+.clip:focus-visible{outline:2px solid #ffd98a;outline-offset:3px;border-radius:10px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:10px;background:#9146ff;color:#fff;text-decoration:none;font-weight:600}
 
 /* uploads */
@@ -286,3 +303,7 @@ body.cinema .cinema-btn{background:#000000c0;border-color:#ffffff40;color:#fff}
 @media (max-width:600px){.rv-search{margin-left:0;flex:1 1 100%}}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pill.hours{border-color:#ffd98a66;color:var(--bulb)}
+
+/* Neu-Schild */
+.new{position:absolute;right:10px;top:10px;padding:3px 9px;border-radius:99px;background:var(--bulb);color:#3a1a2a;font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;box-shadow:0 2px 8px #0006}
+.new.inline{position:static;display:inline-block;vertical-align:middle;margin-left:6px;font-family:Inter,system-ui,sans-serif;box-shadow:none}
