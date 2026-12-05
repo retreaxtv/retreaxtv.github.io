@@ -71,7 +71,7 @@
     let demo = false;
     if (!stories.length && cfg.instagram && cfg.instagram.storyDemo) {
       const pics = [...(feed.instagram || []), ...(feed.tiktok || [])].map((v) => v.thumb).filter(Boolean).slice(0, 4);
-      stories = pics.map((img, i) => ({ img, video: i === 2, url: '', date: new Date(Date.now() - (pics.length - i) * 2.5 * 36e5).toISOString() }));
+      stories = pics.map((img, i) => ({ img, video: i === 2, src: i === 2 ? 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4' : '', url: '', date: new Date(Date.now() - (pics.length - i) * 2.5 * 36e5).toISOString() }));
       demo = stories.length > 0;
     }
     if (stories.length) items.splice(5); // Stapel + 5 Uploads = 6 Karten
@@ -107,6 +107,7 @@
           ${many ? `<button type="button" class="stack-nav prev" aria-label="Vorherige Story">‹</button>
           <button type="button" class="stack-nav next" aria-label="Nächste Story">›</button>` : ''}
           <span class="count" id="stackCount"></span>
+          <span class="play" id="stackPlay" hidden aria-hidden="true">▶</span>
         </div>
         <h3>Meine Stories${demo ? ' (Platzhalter)' : ''}</h3>
         <p id="stackTime"></p>
@@ -121,6 +122,7 @@
       $('stackImg').src = s.img ? safeUrl(s.img) : '';
       $('stackCount').textContent = many ? `${cur + 1} / ${stories.length}` : '1 Story';
       $('stackTime').textContent = agoShort(s.date);
+      $('stackPlay').hidden = !s.video;
     };
     const card0 = document.querySelector('.story-stack');
     card0.querySelector('.prev')?.addEventListener('click', () => { cur = (cur - 1 + stories.length) % stories.length; paint(); });
@@ -158,6 +160,7 @@
           ${avatar ? `<img src="${esc(safeUrl(avatar))}" alt="">` : ''}
           <b>${esc(user || 'Instagram')}</b><small id="svTime"></small>
           ${demo ? '<em>Platzhalter</em>' : ''}
+          <button type="button" class="sv-mute" id="svMute" aria-label="Ton einschalten" hidden>🔇</button>
           <button type="button" class="sv-x" aria-label="Schließen">✕</button>
         </div>
         <div class="sv-media" id="svMedia"></div>
@@ -169,16 +172,26 @@
     document.body.appendChild(box);
     document.body.style.overflow = 'hidden';
     const bars = [...box.querySelectorAll('.sv-bars i')];
-    let i = 0, timer = 0, start = 0, raf = 0;
+    let i = 0, timer = 0, start = 0, raf = 0, muted = true, vid = null;
+    const muteBtn = box.querySelector('#svMute');
+    muteBtn.addEventListener('click', () => {
+      muted = !muted;
+      if (vid) vid.muted = muted;
+      muteBtn.textContent = muted ? '🔇' : '🔊';
+      muteBtn.setAttribute('aria-label', muted ? 'Ton einschalten' : 'Ton ausschalten');
+    });
 
     const close = () => {
       clearTimeout(timer); cancelAnimationFrame(raf);
+      if (vid) vid.pause();
       box.remove(); document.body.style.overflow = '';
       document.removeEventListener('keydown', onKey);
       $('storyOpen')?.focus();
     };
+    // Fortschritt: bei Videos nach Abspielzeit, bei Bildern nach 5 Sekunden
     const tick = () => {
-      bars[i].style.width = Math.min(100, (Date.now() - start) / DUR * 100) + '%';
+      const p = vid && vid.duration ? vid.currentTime / vid.duration : (Date.now() - start) / DUR;
+      bars[i].style.width = Math.min(100, p * 100) + '%';
       raf = requestAnimationFrame(tick);
     };
     const show = (n) => {
@@ -186,15 +199,39 @@
       if (n >= list.length) return close();
       i = n;
       clearTimeout(timer); cancelAnimationFrame(raf);
+      if (vid) { vid.pause(); vid = null; }
       bars.forEach((b, k) => { b.style.width = k < i ? '100%' : '0%'; });
       const s = list[i];
       const link = s.url || `https://www.instagram.com/stories/${encodeURIComponent(user)}/`;
       $('svTime').textContent = agoShort(s.date);
-      $('svMedia').innerHTML = `
-        ${s.img ? `<img src="${esc(safeUrl(s.img))}" alt="Story ${i + 1} von ${list.length}">` : ''}
-        ${s.video ? `<a class="sv-video" href="${esc(safeUrl(link))}" target="_blank" rel="noopener">▶ Video auf Instagram ansehen</a>` : ''}`;
-      start = Date.now(); tick();
-      timer = setTimeout(() => show(i + 1), DUR);
+      const fallback = `<a class="sv-video" href="${esc(safeUrl(link))}" target="_blank" rel="noopener">▶ Video auf Instagram ansehen</a>`;
+      const poster = s.img ? `<img src="${esc(safeUrl(s.img))}" alt="Story ${i + 1} von ${list.length}">` : '';
+      muteBtn.hidden = !(s.video && s.src);
+      start = Date.now();
+      if (s.video && s.src) {
+        // Video direkt von Instagram abspielen, ohne Ton bis man den Lautsprecher antippt
+        $('svMedia').innerHTML = `<video playsinline autoplay preload="auto" ${s.img ? `poster="${esc(safeUrl(s.img))}"` : ''}></video>`;
+        vid = $('svMedia').querySelector('video');
+        vid.muted = muted;
+        vid.src = safeUrl(s.src);
+        const me = vid;
+        vid.addEventListener('ended', () => { if (vid === me) show(i + 1); });
+        vid.addEventListener('error', () => {
+          if (vid !== me) return;
+          // Abspielen blockiert oder Link abgelaufen: Vorschaubild mit Link zeigen
+          vid = null; muteBtn.hidden = true;
+          $('svMedia').innerHTML = poster + fallback;
+          start = Date.now();
+          timer = setTimeout(() => show(i + 1), DUR);
+        });
+        vid.play().catch(() => {});
+        // Sicherheitsnetz, falls das Video nie startet
+        timer = setTimeout(() => { if (vid === me && !me.currentTime) me.dispatchEvent(new Event('error')); }, 8000);
+      } else {
+        $('svMedia').innerHTML = poster + (s.video ? fallback : '');
+        timer = setTimeout(() => show(i + 1), DUR);
+      }
+      tick();
     };
     const onKey = (e) => {
       if (e.key === 'Escape') close();

@@ -297,7 +297,8 @@ async function stories(cfg) {
       try { await writeFile(join(THUMBS, name), await get(src, 'buffer')); img = `data/thumbs/${name}`; }
       catch (e) { warn('Story-Bild: ' + e.message); }
     }
-    out.push({ video, img, url: s.permalink || '', date: s.timestamp ? new Date(s.timestamp).toISOString() : null });
+    // Videos nicht speichern, sondern direkt von Instagram abspielen (Link wird bei jedem Update erneuert)
+    out.push({ video, img, src: video ? (s.media_url || '') : '', url: s.permalink || '', date: s.timestamp ? new Date(s.timestamp).toISOString() : null });
   }
   return out;
 }
