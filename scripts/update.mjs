@@ -90,7 +90,12 @@ async function instagram(cfg) {
   //  IG…  (Instagram-Login)  -> graph.instagram.com
   //  EAA… (Facebook-/Unified-Login) -> graph.facebook.com, Instagram-Konto direkt oder über die verknüpfte Facebook-Seite
   const FB = 'https://graph.facebook.com/v21.0';
+  const igId = cfg.instagram?.userId;
   const tries = token.startsWith('EAA') ? [
+    ...(igId ? [
+      ['Facebook-API mit Instagram-Konto-ID', () => call(`${FB}/${igId}/media?fields=${fields}&limit=${count}`)],
+      ['Instagram-API mit Instagram-Konto-ID', () => call(`https://graph.instagram.com/${igId}/media?fields=${fields}&limit=${count}`)]
+    ] : []),
     ['Facebook-API, Instagram-Konto direkt', () => call(`${FB}/me/media?fields=${fields}&limit=${count}`)],
     ['Facebook-API über verknüpfte Seite', async () => {
       const pages = await call(`${FB}/me/accounts?fields=name,instagram_business_account,connected_instagram_account`);
