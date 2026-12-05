@@ -489,6 +489,12 @@
     }
     if (!cfg.avatar && feed.avatar) cfg.avatar = feed.avatar;
     renderHeader(cfg);
+    // Eigenes Banner-Bild oben (config.json: "banner": "data/banner.jpg")
+    if (cfg.banner) {
+      const hero = document.querySelector('.hero');
+      hero.style.setProperty('--banner', `url("${safeUrl(cfg.banner)}")`);
+      hero.classList.add('has-banner');
+    }
     if (cfg.winter) { document.body.classList.add('winter'); snow(); }
     renderUploads(cfg, feed);
     renderReviews(cfg, feed);
