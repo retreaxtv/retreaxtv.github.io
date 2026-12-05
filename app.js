@@ -20,8 +20,8 @@
     try { const u = new URL(url); const seg = u.pathname.split('/').filter(Boolean)[0] || u.hostname; return seg.startsWith('@') ? seg : '@' + seg; }
     catch { return ''; }
   };
-  // "Neu"-Schild für alles, was jünger als 2 Tage ist
-  const isNew = (iso) => { const t = Date.parse(iso); return !isNaN(t) && Date.now() - t < 2 * 864e5; };
+  // "Neu"-Schild für alles aus den letzten 4 Tagen
+  const isNew = (iso) => { const t = Date.parse(iso); return !isNaN(t) && Date.now() - t < 4 * 864e5; };
   const ago = (iso) => {
     if (!iso) return '';
     const d = new Date(iso); if (isNaN(d)) return '';
