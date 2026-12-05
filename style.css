@@ -269,3 +269,16 @@ body.cinema .cinema-btn{background:#000000c0;border-color:#ffffff40;color:#fff}
   body.cinema .player{height:auto;aspect-ratio:16/9}
   body.cinema .chat{height:100%}
 }
+
+/* Winter-Look (an/aus mit "winter": true in config.json) */
+.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+body.winter .hero{position:relative}
+body.winter .hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:28px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 28' preserveAspectRatio='none'%3E%3Cpath fill='%23e8eeff' d='M0 18c20-10 34-12 52-6s30 10 50 2 38-14 60-6 34 12 50 6 22-10 28-8v22H0z'/%3E%3C/svg%3E") 0 100%/240px 28px repeat-x;
+  filter:drop-shadow(0 -2px 6px #ffffff30)}
+/* Lichterkette: abwechselnd warmweiß und eisblau */
+body.winter .marquee::before{
+  background:radial-gradient(circle,#fff4d6 0 2.6px,transparent 3.4px) 0 0/22px 22px,
+             radial-gradient(circle,#9fd0ff 0 2.6px,transparent 3.4px) 11px 11px/22px 22px;
+  filter:drop-shadow(0 0 4px #b9dcff)}
+body.winter .marquee{box-shadow:0 30px 60px -20px #000a,inset 0 1px 0 #ffffff14,0 0 40px -10px #6fa8ff40}

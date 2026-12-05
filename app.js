@@ -441,6 +441,42 @@
     badge.style.cursor = 'pointer';
   }
 
+  // Schneefall über der ganzen Seite. Bei "Animationen aus" im System stehen die Flocken still.
+  function snow() {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const c = document.createElement('canvas');
+    c.className = 'snow';
+    c.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(c);
+    const ctx = c.getContext('2d');
+    let w, h, flakes = [];
+    const make = (top) => ({ x: Math.random() * w, y: top ? -10 : Math.random() * h, r: 0.8 + Math.random() * 2.6,
+      vy: 0.3 + Math.random() * 0.9, vx: -0.3 + Math.random() * 0.6, a: 0.35 + Math.random() * 0.55, p: Math.random() * 6.28 });
+    const size = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(140, w * h / 12000));
+      while (flakes.length < n) flakes.push(make(false));
+      flakes.length = n;
+    };
+    size(); addEventListener('resize', () => { size(); if (still) step(); });
+    let running = false;
+    const step = () => {
+      running = !document.hidden;
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.p += 0.01; f.y += f.vy * (0.6 + f.r / 3); f.x += f.vx + Math.sin(f.p) * 0.3;
+        if (f.y > h + 5 || f.x < -5 || f.x > w + 5) Object.assign(f, make(true));
+        ctx.globalAlpha = f.a; ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+      }
+      if (!document.hidden && !still) requestAnimationFrame(step);
+    };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && !running && !still) requestAnimationFrame(step); });
+    requestAnimationFrame(step);
+  }
+
   (async () => {
     const [cfg, feed] = await Promise.all([
       getJSON('config.json', null),
@@ -452,6 +488,7 @@
     }
     if (!cfg.avatar && feed.avatar) cfg.avatar = feed.avatar;
     renderHeader(cfg);
+    if (cfg.winter) { document.body.classList.add('winter'); snow(); }
     renderUploads(cfg, feed);
     renderReviews(cfg, feed);
     renderStats(feed);
