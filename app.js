@@ -351,7 +351,7 @@
           const st = g && g.stats;
           if (!st) return [];
           const t = [['Games', num(st.games)]];
-          if (st.hours) t.push(['Gespielt', `≈ ${num(st.hours)} Std.`]);
+          if (st.hours) t.push(['Gespielt', `~ ${num(st.hours)} Std.`]);
           if (st.avg) t.push(['Ø Bewertung', `${String(st.avg).replace('.', ',')} ★`]);
           if (st.likes) t.push(['Mit Herz', `${st.likes} ♥`]);
           return t;
@@ -378,6 +378,7 @@
       link.href = k.link || '#';
       $('lbLinkText').textContent = k.linkText;
       $('lbDots').hidden = kind !== 'films';
+      $('pogIcon').hidden = kind !== 'games';
       const tiles = k.tiles();
       const el = $('lbStats');
       el.innerHTML = tiles.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');

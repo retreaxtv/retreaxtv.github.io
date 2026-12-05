@@ -274,3 +274,4 @@ body.cinema .cinema-btn{background:#000000c0;border-color:#ffffff40;color:#fff}
 .rv-tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:16px}
 .rv-tools .seg{margin:0}
 .seg.kind button[aria-pressed="true"]{background:var(--bulb);color:#3a1a2a}
+.pog-icon{width:22px;height:22px;border-radius:5px;flex:none}
