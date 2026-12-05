@@ -6,7 +6,8 @@
   "discord": "https://discord.gg/MZEYyyygZq",
   "twitch": {
     "channel": "RetreaxTV",
-    "schedule": ""
+    "schedule": "",
+    "plan": []
   },
   "channels": [
     { "platform": "youtube", "url": "https://www.youtube.com/@xRetreax" },
@@ -25,6 +26,7 @@
   "posts": [],
   "letterboxd": {
     "user": "retreax",
-    "count": 4
-  }
+    "count": 6
+  },
+  "business": "retreaxbusi@gmail.com"
 }

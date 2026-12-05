@@ -64,15 +64,83 @@
       $('uploads').innerHTML = '<p class="empty">Die neuesten Uploads erscheinen hier, sobald das Update-Skript das erste Mal gelaufen ist.</p>';
       return;
     }
-    $('uploads').innerHTML = items.map((v) => `
-      <a class="up" href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener" style="--c:${plat(v.platform).color}">
+    // Hochformat: Shorts, Reels, TikToks. Querformat: normale YouTube-Videos.
+    const isTall = (v) => v.short || v.platform === 'tiktok' || v.platform === 'instagram';
+    const card = (v) => `
+      <a class="up${isTall(v) ? ' tall' : ''}" href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener" style="--c:${plat(v.platform).color}">
         <div class="thumb">
           ${v.thumb ? `<img src="${esc(safeUrl(v.thumb))}" alt="" loading="lazy" onerror="this.remove()">` : ''}
-          <span class="tag">${svg(v.platform)}${esc(plat(v.platform).name)}</span>
+          <span class="tag">${svg(v.platform)}${esc(v.short ? 'Short' : plat(v.platform).name)}</span>
         </div>
         <h3>${esc(v.title || 'Neuer Beitrag')}</h3>
         <p>${esc(ago(v.date) || plat(v.platform).name)}</p>
-      </a>`).join('');
+      </a>`;
+    const wide = items.filter((v) => !isTall(v));
+    const tall = items.filter(isTall);
+    const both = wide.length && tall.length;
+    $('uploads').innerHTML =
+      (wide.length ? `${both ? '<h3 class="sub">Videos</h3>' : ''}<div class="grid-wide">${wide.map(card).join('')}</div>` : '') +
+      (tall.length ? `${both ? '<h3 class="sub">Shorts, Reels und TikToks</h3>' : ''}<div class="grid-tall">${tall.map(card).join('')}</div>` : '');
+  }
+
+  function renderStats(feed) {
+    const s = feed.lbStats;
+    if (!s || !s.total) return;
+    const fmtDate = (d) => new Date(d + 'T12:00:00').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+    const tiles = [];
+    if (s.yearComplete) tiles.push([`Filme ${s.year}`, s.yearCount]);
+    if (s.monthComplete) tiles.push(['Diesen Monat', s.monthCount]);
+    if (!s.yearComplete) tiles.push([`Gesehen seit ${fmtDate(s.since)}`, s.total]);
+    if (s.avg) tiles.push(['Ø Bewertung', `${String(s.avg).replace('.', ',')} ★`]);
+    if (s.likes) tiles.push(['Mit Herz', `${s.likes} ♥`]);
+    const el = $('lbStats');
+    el.innerHTML = tiles.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+    el.hidden = false;
+  }
+
+  async function discordCount(cfg) {
+    const code = (cfg.discord || '').match(/(?:discord\.gg|discord(?:app)?\.com\/invite)\/([\w-]+)/)?.[1];
+    if (!code) return;
+    try {
+      const r = await fetch(`https://discord.com/api/v10/invites/${encodeURIComponent(code)}?with_counts=true`);
+      if (!r.ok) return;
+      const d = await r.json();
+      const n = (x) => Number(x).toLocaleString('de-DE');
+      if (!d.approximate_member_count) return;
+      const el = $('dcCount');
+      el.textContent = `${n(d.approximate_member_count)} Mitglieder · ${n(d.approximate_presence_count || 0)} online`;
+      el.hidden = false;
+    } catch {}
+  }
+
+  function renderPlan(cfg) {
+    const plan = (cfg.twitch && cfg.twitch.plan) || [];
+    if (!plan.length) return;
+    const DAYS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+    const today = DAYS[(new Date().getDay() + 6) % 7];
+    const byDay = new Map(plan.map((p) => [String(p.day).slice(0, 2), p]));
+    const el = $('plan');
+    el.innerHTML = DAYS.map((d) => {
+      const p = byDay.get(d);
+      const time = p ? [p.from, p.to].filter(Boolean).join('–') : '';
+      return `<li class="${p ? 'on' : ''}${d === today ? ' today' : ''}"${d === today ? ' aria-current="date"' : ''}>
+        <b>${d}</b><span>${p ? esc(time || 'Stream') : '–'}</span>${p && p.note ? `<small>${esc(p.note)}</small>` : ''}</li>`;
+    }).join('');
+    el.hidden = false;
+  }
+
+  function renderBusiness(cfg) {
+    const mail = cfg.business;
+    if (!mail || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return;
+    $('bizMail').textContent = mail;
+    $('bizLink').href = 'mailto:' + mail;
+    const btn = $('bizCopy');
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(mail); btn.textContent = 'Kopiert'; }
+      catch { btn.textContent = 'Kopieren nicht möglich'; }
+      setTimeout(() => { btn.textContent = 'Adresse kopieren'; }, 2000);
+    });
+    $('business').hidden = false;
   }
 
   const stars = (r) => {
@@ -91,7 +159,7 @@
       return;
     }
     $('reviews').innerHTML = list.map((r, i) => `
-      <a class="review" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">
+      <a class="review${r.text || r.spoiler ? '' : ' notext'}" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">
         <div class="pimg" style="background:${POSTER_COLORS[i % POSTER_COLORS.length]}">
           ${r.poster ? `<img src="${esc(safeUrl(r.poster))}" alt="" loading="lazy" onerror="this.remove()">` : esc(r.title)}
         </div>
@@ -100,7 +168,7 @@
           <p class="meta">${stars(r.rating)}${r.liked ? '<span class="heart" aria-label="Gefällt mir">♥</span>' : ''}${r.rewatch ? '<span class="pill">Rewatch</span>' : ''}<span class="when">${esc(ago(r.watched))}</span></p>
           ${r.spoiler
             ? `<p class="spoiler">Enthält Spoiler – auf Letterboxd lesen</p>`
-            : `<p class="rv-text">${esc(r.text)}</p>`}
+            : r.text ? `<p class="rv-text">${esc(r.text)}</p>` : ''}
         </div>
       </a>`).join('');
   }
@@ -147,6 +215,10 @@
     renderHeader(cfg);
     renderUploads(cfg, feed);
     renderReviews(cfg, feed);
+    renderStats(feed);
+    renderPlan(cfg);
+    renderBusiness(cfg);
+    discordCount(cfg);
     setupTwitch(cfg);
     if (feed.updated) {
       $('updated').textContent = 'Zuletzt aktualisiert: ' + new Date(feed.updated).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' });

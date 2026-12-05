@@ -17,7 +17,7 @@ const get = async (url, as = 'text') => {
   if (!r.ok) throw new Error(`${r.status} bei ${url}`);
   return as === 'json' ? r.json() : as === 'buffer' ? Buffer.from(await r.arrayBuffer()) : r.text();
 };
-const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const decode = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 const warn = (msg) => console.warn('  ! ' + msg);
 
 async function youtube(cfg) {
@@ -34,10 +34,14 @@ async function youtube(cfg) {
   const entries = xml.split('<entry>').slice(1);
   return entries.slice(0, yt.count || 3).map((e) => {
     const vid = (e.match(/<yt:videoId>([^<]+)/) || [])[1];
+    const url = (e.match(/<link rel="alternate" href="([^"]+)/) || [])[1] || `https://www.youtube.com/watch?v=${vid}`;
+    const short = url.includes('/shorts/');
     return {
       title: decode((e.match(/<title>([^<]*)/) || [])[1] || ''),
-      url: (e.match(/<link rel="alternate" href="([^"]+)/) || [])[1] || `https://www.youtube.com/watch?v=${vid}`,
-      thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
+      url,
+      short,
+      // Shorts haben ein eigenes Hochformat-Thumbnail (oar2), normale Videos das Querformat
+      thumb: `https://i.ytimg.com/vi/${vid}/${short ? 'oar2' : 'hqdefault'}.jpg`,
       date: (e.match(/<published>([^<]+)/) || [])[1] || null
     };
   });
@@ -105,7 +109,7 @@ async function reviews(cfg) {
   const lb = cfg.letterboxd || {};
   if (!lb.user) return [];
   const xml = await get(`https://letterboxd.com/${encodeURIComponent(lb.user)}/rss/`);
-  const tag = (s, t) => decode((s.match(new RegExp(`<${t}>([^<]*)</${t}>`)) || [])[1] || '');
+  const tag = (s, t) => decode((s.match(new RegExp(`<${t}(?:\\s[^>]*)?>([^<]*)</${t}>`)) || [])[1] || '');
   const out = [];
   for (const it of xml.split('<item>').slice(1)) {
     const link = tag(it, 'link');
@@ -118,8 +122,8 @@ async function reviews(cfg) {
       .filter(Boolean);
     const spoiler = paras.some((p) => /may contain spoilers/i.test(p));
     const text = paras.filter((p) => !/may contain spoilers/i.test(p) && !/^Watched on /.test(p)).join('\n\n');
-    if (!text) continue;
     out.push({
+      id: tag(it, 'guid'),
       title: tag(it, 'letterboxd:filmTitle'),
       year: tag(it, 'letterboxd:filmYear'),
       rating: parseFloat(tag(it, 'letterboxd:memberRating')) || null,
@@ -128,9 +132,41 @@ async function reviews(cfg) {
       watched: tag(it, 'letterboxd:watchedDate') || null,
       url: link, poster, text, spoiler
     });
-    if (out.length >= (lb.count || 4)) break;
   }
   return out;
+}
+
+// Letterboxd-Statistik. Der Feed enthält nur die letzten ~50 Einträge, darum merkt sich das Skript
+// jeden Eintrag in data/letterboxd-diary.json. So wird die Statistik mit der Zeit vollständig.
+const DIARY = join(ROOT, 'data', 'letterboxd-diary.json');
+async function letterboxdStats(entries) {
+  let diary = { entries: [] };
+  try { diary = JSON.parse(await readFile(DIARY, 'utf8')); } catch {}
+  const known = new Map(diary.entries.map((e) => [e.id, e]));
+  for (const e of entries) {
+    if (!e.id || !e.watched) continue;
+    known.set(e.id, { id: e.id, title: e.title, year: e.year, rating: e.rating, liked: e.liked, watched: e.watched });
+  }
+  const all = [...known.values()].sort((a, b) => b.watched.localeCompare(a.watched));
+  // Ab wann sind die Daten lückenlos? Ab dem ältesten Eintrag, den das Skript je gesehen hat.
+  const since = diary.since && diary.since < (all.at(-1)?.watched || '9') ? diary.since : (all.at(-1)?.watched || null);
+  await writeFile(DIARY, JSON.stringify({ since, entries: all }, null, 1) + '\n');
+
+  const now = new Date();
+  const y = String(now.getFullYear());
+  const m = `${y}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const rated = all.filter((e) => e.rating);
+  return {
+    since,
+    year: y,
+    yearCount: all.filter((e) => e.watched.startsWith(y)).length,
+    yearComplete: !!since && since <= `${y}-01-01`,
+    monthCount: all.filter((e) => e.watched.startsWith(m)).length,
+    monthComplete: !!since && since <= `${m}-01`,
+    total: all.length,
+    avg: rated.length ? Math.round((rated.reduce((s, e) => s + e.rating, 0) / rated.length) * 10) / 10 : null,
+    likes: all.filter((e) => e.liked).length
+  };
 }
 
 // Profilbild vom YouTube-Kanal (für den Kreis oben), falls in config.json keins gesetzt ist
@@ -159,9 +195,19 @@ const feed = {
   youtube: await safe('YouTube', () => youtube(cfg), old.youtube || []),
   posts: await safe('Posts', () => posts(cfg), old.posts || []),
   instagram: await safe('Instagram', () => instagram(cfg), old.instagram || []),
-  reviews: await safe('Reviews', () => reviews(cfg), old.reviews || []),
+  reviews: [],
+  lbStats: old.lbStats || null,
   avatar: (await safe('Profilbild', () => avatar(cfg), old.avatar ? [old.avatar] : []))[0] || ''
 };
+
+// Letterboxd: neueste Einträge (mit oder ohne Text) und Statistik aus demselben Feed
+{
+  const entries = await safe('Letterboxd', () => reviews(cfg), null);
+  if (entries) {
+    feed.reviews = entries.slice(0, cfg.letterboxd?.count || 6).map(({ id, ...r }) => r);
+    try { feed.lbStats = await letterboxdStats(entries); } catch (e) { warn('Letterboxd-Statistik: ' + e.message); }
+  } else feed.reviews = old.reviews || [];
+}
 
 // Alte gespeicherte Bilder löschen, die nicht mehr gebraucht werden
 try {

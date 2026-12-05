@@ -3,8 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meine Kanäle</title>
-<meta name="description" content="Alle meine Kanäle, neuesten Uploads und Lieblingsfilme an einem Ort.">
+<title>Retreax · Kanäle</title>
+<meta name="description" content="Retreax: YouTube, Twitch, TikTok, Instagram, Discord und Filmreviews an einem Ort.">
+<meta name="theme-color" content="#170e1c">
+<link rel="icon" href="data/thumbs/avatar.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="data/thumbs/avatar.jpg">
+<!-- Vorschaukarte für Discord, WhatsApp, X & Co. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Retreax">
+<meta property="og:title" content="Retreax · Videos, Streams und Filmreviews">
+<meta property="og:description" content="Alle meine Kanäle, neuesten Uploads, Live-Streams und Letterboxd-Reviews an einem Ort. Komm auf meinen Discord!">
+<meta property="og:url" content="https://retreaxtv.github.io/">
+<meta property="og:image" content="https://retreaxtv.github.io/data/thumbs/avatar.jpg">
+<meta property="og:image:alt" content="Profilbild von Retreax">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Retreax · Videos, Streams und Filmreviews">
+<meta name="twitter:description" content="Alle meine Kanäle, neuesten Uploads, Live-Streams und Letterboxd-Reviews an einem Ort.">
+<meta name="twitter:image" content="https://retreaxtv.github.io/data/thumbs/avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -22,7 +37,7 @@
     </div>
     <a class="discord" id="discord" href="#">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.4-5.2-.7-9.8-3.6-13.7ZM8.5 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
-      Komm auf meinen Discord
+      <span class="dc-text">Komm auf meinen Discord<small id="dcCount" hidden></small></span>
     </a>
   </div>
   <nav class="channels" id="channels" aria-label="Meine Kanäle"></nav>
@@ -40,6 +55,7 @@
           <a class="btn" id="twitchLink" href="#">Kanal folgen</a>
         </div>
       </div>
+      <ol class="plan" id="plan" aria-label="Streamplan" hidden></ol>
     </div>
   </section>
 
@@ -58,10 +74,24 @@
           <span class="lb-dots" aria-hidden="true"><i></i><i></i><i></i></span>Mein Letterboxd
         </a>
       </div>
+      <dl class="stats" id="lbStats" hidden></dl>
       <div class="reviews" id="reviews"></div>
     </div>
   </section>
 </main>
+
+<section class="band biz" id="business" aria-labelledby="bizTitle" hidden>
+  <div class="wrap biz-box">
+    <div>
+      <h2 id="bizTitle">Business-Anfragen</h2>
+      <p>Kooperationen, Sponsoring oder Projekte? Schreib mir an <b id="bizMail"></b></p>
+    </div>
+    <div class="biz-actions">
+      <a class="btn biz-btn" id="bizLink" href="#">E-Mail schreiben</a>
+      <button class="btn ghost" id="bizCopy" type="button">Adresse kopieren</button>
+    </div>
+  </div>
+</section>
 
 <footer class="band foot">
   <p id="updated"></p>
