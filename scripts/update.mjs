@@ -157,6 +157,9 @@ async function instagram(cfg) {
   await mkdir(THUMBS, { recursive: true });
   const out = [];
   // Nur Beiträge vom Profil-Raster (Bilder, Karussells), keine Reels
+  const kinds = {};
+  for (const m of json.data || []) { const k = `${m.media_product_type || '?'}/${m.media_type}`; kinds[k] = (kinds[k] || 0) + 1; }
+  console.log(`  Instagram: ${(json.data || []).length} Posts geladen – ${JSON.stringify(kinds)}`);
   const feedPosts = (json.data || []).filter((m) => m.media_product_type ? m.media_product_type === 'FEED' : m.media_type !== 'VIDEO');
   for (const m of feedPosts.slice(0, count)) {
     let thumb = '';
