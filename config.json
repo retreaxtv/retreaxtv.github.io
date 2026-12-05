@@ -10,24 +10,39 @@
     "plan": []
   },
   "channels": [
-    { "platform": "youtube", "url": "https://www.youtube.com/@xRetreax" },
-    { "platform": "twitch", "url": "https://www.twitch.tv/RetreaxTV" },
-    { "platform": "tiktok", "url": "https://www.tiktok.com/@retreax" },
-    { "platform": "instagram", "url": "https://www.instagram.com/retreaxd" },
-    { "platform": "letterboxd", "url": "https://letterboxd.com/retreax/" }
+    {
+      "platform": "youtube",
+      "url": "https://www.youtube.com/@xRetreax"
+    },
+    {
+      "platform": "twitch",
+      "url": "https://www.twitch.tv/RetreaxTV"
+    },
+    {
+      "platform": "tiktok",
+      "url": "https://www.tiktok.com/@retreax"
+    },
+    {
+      "platform": "instagram",
+      "url": "https://www.instagram.com/retreaxd"
+    },
+    {
+      "platform": "letterboxd",
+      "url": "https://letterboxd.com/retreax/"
+    }
   ],
   "youtube": {
     "handle": "@xRetreax",
-    "count": 3
+    "count": 6
   },
   "instagram": {
-    "count": 4,
+    "count": 6,
     "userId": "17841465929218807"
   },
   "tiktok": {
     "clientKey": "sbaww2nglacy2wjjnq",
     "handle": "retreax",
-    "count": 3
+    "count": 6
   },
   "posts": [],
   "letterboxd": {

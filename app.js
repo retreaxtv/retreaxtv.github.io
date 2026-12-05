@@ -59,31 +59,33 @@
       ...(feed.instagram || []),
       ...(feed.tiktok || []),
       ...(feed.posts || [])
-    ].sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
+    ]
+      // TikToks, Instagram-Beiträge und lange YouTube-Videos; keine Shorts (Reels filtert schon das Update-Skript)
+      .filter((v) => !v.short)
+      .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0))
+      .slice(0, 6);
 
     if (!items.length) {
       $('uploads').innerHTML = '<p class="empty">Die neuesten Uploads erscheinen hier, sobald das Update-Skript das erste Mal gelaufen ist.</p>';
       return;
     }
-    // Format je Plattform: YouTube quer (16:9), TikTok hoch (9:16), Instagram-Beiträge 4:5
-    const shape = (v) => v.platform === 'instagram' ? ' tall post' : (v.short || v.platform === 'tiktok') ? ' tall' : '';
-    const card = (v) => `
-      <a class="up${shape(v)}" href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener" style="--c:${plat(v.platform).color}">
-        <div class="thumb">
-          ${v.thumb ? `<img src="${esc(safeUrl(v.thumb))}" alt="" loading="lazy" onerror="this.remove()">` : ''}
-          <span class="tag">${svg(v.platform)}${esc(v.short ? 'Short' : plat(v.platform).name)}</span>
+    // Alle Karten gleich hoch (3:4). Querformat-Videos (YouTube) werden ganz gezeigt,
+    // mit dem unscharfen Bild als Hintergrund, Hochformate füllen die Karte.
+    const card = (v) => {
+      const src = v.thumb ? esc(safeUrl(v.thumb)) : '';
+      const wide = v.platform === 'youtube';
+      return `
+      <a class="up" href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener" style="--c:${plat(v.platform).color}">
+        <div class="thumb${wide ? ' fit' : ''}">
+          ${src && wide ? `<img class="bg" src="${src}" alt="" loading="lazy" aria-hidden="true">` : ''}
+          ${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+          <span class="tag">${svg(v.platform)}${esc(plat(v.platform).name)}</span>
         </div>
         <h3>${esc(v.title || 'Neuer Beitrag')}</h3>
         <p>${esc(ago(v.date) || plat(v.platform).name)}</p>
       </a>`;
-    const groups = [
-      ['YouTube', 'grid-wide', items.filter((v) => !shape(v))],
-      ['TikTok', 'grid-tall', items.filter((v) => shape(v) === ' tall')],
-      ['Instagram', 'grid-tall', items.filter((v) => v.platform === 'instagram')]
-    ].filter((g) => g[2].length);
-    const many = groups.length > 1;
-    $('uploads').innerHTML = groups.map(([name, grid, list]) =>
-      `${many ? `<h3 class="sub">${name}</h3>` : ''}<div class="${grid}">${list.map(card).join('')}</div>`).join('');
+    };
+    $('uploads').innerHTML = `<div class="grid-up">${items.map(card).join('')}</div>`;
   }
 
   function renderStats(feed) {
