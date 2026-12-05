@@ -285,3 +285,4 @@ body.cinema .cinema-btn{background:#000000c0;border-color:#ffffff40;color:#fff}
 .rv-search input::placeholder{color:var(--soft)}
 @media (max-width:600px){.rv-search{margin-left:0;flex:1 1 100%}}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pill.hours{border-color:#ffd98a66;color:var(--bulb)}

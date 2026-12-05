@@ -397,6 +397,8 @@ async function games(cfg) {
       rating: typeof e.rating === 'number' ? e.rating / 2 : null, // POG bewertet mit 1–10, die Seite zeigt Sterne bis 5
       liked: !!e.liked || diary.some((x) => x.game?.slug === g.slug && x.liked),
       done: diary.some((x) => x.game?.slug === g.slug && x.completed),
+      // Spielstunden: höchster eingetragener Gesamtwert aus allen Einträgen zum Spiel
+      hours: Math.max(0, ...diary.filter((x) => x.game?.slug === g.slug).map((x) => Number(x.hoursTotal ?? x.hoursPlayed) || 0)) || null,
       watched: e.loggedOn || null,
       url: `https://pileof.games/games/${g.slug}`,
       cover: g.coverImageId || '',
