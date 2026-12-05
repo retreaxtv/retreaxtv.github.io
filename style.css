@@ -262,7 +262,8 @@ body.cinema{overflow:hidden}
 body.cinema .twitch-box{position:fixed;inset:0;z-index:90;border-radius:0;border:0;background:#000;grid-template-columns:minmax(0,1fr) 340px}
 body.cinema .player{aspect-ratio:auto;height:100vh}
 body.cinema .chat{height:100vh}
-body.cinema .cinema-btn{position:fixed;z-index:91;top:12px;left:12px;margin:0;background:#000000c0;border-color:#ffffff40;color:#fff}
+body.cinema .live-tools{position:fixed;z-index:91;top:12px;left:12px;margin:0}
+body.cinema .cinema-btn{background:#000000c0;border-color:#ffffff40;color:#fff}
 @media (max-width:899px){
   body.cinema .twitch-box{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
   body.cinema .player{height:auto;aspect-ratio:16/9}
