@@ -1,0 +1,139 @@
+// Holt neueste YouTube-Videos, TikTok-Thumbnails, Letterboxd-Reviews und das Profilbild
+// und schreibt sie nach data/feed.json. Läuft per GitHub Action, geht aber auch lokal:
+//   node scripts/update.mjs            (nutzt config.json)
+//   node scripts/update.mjs andere.json
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const CONFIG = process.argv[2] || join(ROOT, 'config.json');
+const OUT = join(ROOT, 'data', 'feed.json');
+const THUMBS = join(ROOT, 'data', 'thumbs');
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
+
+const get = async (url, as = 'text') => {
+  const r = await fetch(url, { headers: { 'user-agent': UA, 'accept-language': 'de-DE,de;q=0.9,en;q=0.8' } });
+  if (!r.ok) throw new Error(`${r.status} bei ${url}`);
+  return as === 'json' ? r.json() : as === 'buffer' ? Buffer.from(await r.arrayBuffer()) : r.text();
+};
+const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const warn = (msg) => console.warn('  ! ' + msg);
+
+async function youtube(cfg) {
+  const yt = cfg.youtube || {};
+  let id = yt.channelId;
+  if (!id && yt.handle) {
+    const handle = yt.handle.startsWith('@') ? yt.handle : '@' + yt.handle;
+    const html = await get(`https://www.youtube.com/${handle}`);
+    id = (html.match(/"externalId":"(UC[\w-]{22})"/) || html.match(/channel\/(UC[\w-]{22})/) || [])[1];
+    if (!id) throw new Error('Kanal-ID für ' + handle + ' nicht gefunden');
+  }
+  if (!id) return [];
+  const xml = await get(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`);
+  const entries = xml.split('<entry>').slice(1);
+  return entries.slice(0, yt.count || 3).map((e) => {
+    const vid = (e.match(/<yt:videoId>([^<]+)/) || [])[1];
+    return {
+      title: decode((e.match(/<title>([^<]*)/) || [])[1] || ''),
+      url: (e.match(/<link rel="alternate" href="([^"]+)/) || [])[1] || `https://www.youtube.com/watch?v=${vid}`,
+      thumb: `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
+      date: (e.match(/<published>([^<]+)/) || [])[1] || null
+    };
+  });
+}
+
+async function posts(cfg) {
+  const out = [];
+  for (const p of cfg.posts || []) {
+    const item = { platform: p.platform, url: p.url, title: p.title || '', thumb: p.image || '', date: p.date || null };
+    if (p.platform === 'tiktok' && !p.image) {
+      try {
+        const o = await get(`https://www.tiktok.com/oembed?url=${encodeURIComponent(p.url)}`, 'json');
+        item.title ||= o.title || '';
+        if (o.thumbnail_url) {
+          // TikTok-Bildlinks laufen ab, darum wird das Bild gespeichert
+          const name = 'tiktok-' + (p.url.match(/video\/(\d+)/) || [, Date.now()])[1] + '.jpg';
+          await mkdir(THUMBS, { recursive: true });
+          await writeFile(join(THUMBS, name), await get(o.thumbnail_url, 'buffer'));
+          item.thumb = `data/thumbs/${name}`;
+        }
+        const idNum = (p.url.match(/video\/(\d+)/) || [])[1];
+        if (!item.date && idNum) item.date = new Date(Number(BigInt(idNum) >> 32n) * 1000).toISOString();
+      } catch (e) { warn('TikTok: ' + e.message); }
+    }
+    out.push(item);
+  }
+  return out;
+}
+
+// Neueste Letterboxd-Reviews (nur Einträge mit geschriebenem Text) aus dem RSS-Feed
+async function reviews(cfg) {
+  const lb = cfg.letterboxd || {};
+  if (!lb.user) return [];
+  const xml = await get(`https://letterboxd.com/${encodeURIComponent(lb.user)}/rss/`);
+  const tag = (s, t) => decode((s.match(new RegExp(`<${t}>([^<]*)</${t}>`)) || [])[1] || '');
+  const out = [];
+  for (const it of xml.split('<item>').slice(1)) {
+    const link = tag(it, 'link');
+    if (!/\/film\//.test(link)) continue; // Listen u. Ä. überspringen
+    const desc = (it.match(/<description><!\[CDATA\[([\s\S]*?)\]\]>/) || [])[1] || '';
+    const poster = (desc.match(/<img src="([^"]+)"/) || [])[1] || '';
+    const paras = [...desc.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => m[1])
+      .filter((p) => !/^\s*<img/.test(p))
+      .map((p) => decode(p.replace(/<br\s*\/?>/g, '\n').replace(/<[^>]+>/g, '')).trim())
+      .filter(Boolean);
+    const spoiler = paras.some((p) => /may contain spoilers/i.test(p));
+    const text = paras.filter((p) => !/may contain spoilers/i.test(p) && !/^Watched on /.test(p)).join('\n\n');
+    if (!text) continue;
+    out.push({
+      title: tag(it, 'letterboxd:filmTitle'),
+      year: tag(it, 'letterboxd:filmYear'),
+      rating: parseFloat(tag(it, 'letterboxd:memberRating')) || null,
+      liked: tag(it, 'letterboxd:memberLike') === 'Yes',
+      rewatch: tag(it, 'letterboxd:rewatch') === 'Yes',
+      watched: tag(it, 'letterboxd:watchedDate') || null,
+      url: link, poster, text, spoiler
+    });
+    if (out.length >= (lb.count || 4)) break;
+  }
+  return out;
+}
+
+// Profilbild vom YouTube-Kanal (für den Kreis oben), falls in config.json keins gesetzt ist
+async function avatar(cfg) {
+  if (cfg.avatar || !cfg.youtube?.handle) return [];
+  const handle = cfg.youtube.handle.startsWith('@') ? cfg.youtube.handle : '@' + cfg.youtube.handle;
+  const html = await get(`https://www.youtube.com/${handle}`);
+  const img = decode((html.match(/<meta property="og:image" content="([^"]+)/) || [])[1] || '');
+  if (!img) return [];
+  // Bild lokal speichern, damit es nicht von Googles Server nachgeladen werden muss
+  await mkdir(THUMBS, { recursive: true });
+  await writeFile(join(THUMBS, 'avatar.jpg'), await get(img.replace(/=s\d+-/, '=s240-'), 'buffer'));
+  return ['data/thumbs/avatar.jpg'];
+}
+
+const cfg = JSON.parse(await readFile(CONFIG, 'utf8'));
+let old = {};
+try { old = JSON.parse(await readFile(OUT, 'utf8')); } catch {}
+
+const safe = async (label, fn, fallback) => {
+  try { const r = await fn(); console.log(`✓ ${label}: ${r.length}`); return r; }
+  catch (e) { warn(`${label}: ${e.message} (alter Stand bleibt)`); return fallback; }
+};
+
+const feed = {
+  youtube: await safe('YouTube', () => youtube(cfg), old.youtube || []),
+  posts: await safe('Posts', () => posts(cfg), old.posts || []),
+  reviews: await safe('Reviews', () => reviews(cfg), old.reviews || []),
+  avatar: (await safe('Profilbild', () => avatar(cfg), old.avatar ? [old.avatar] : []))[0] || ''
+};
+
+// Nur neu schreiben, wenn sich inhaltlich etwas geändert hat (sonst unnötige Commits)
+const same = JSON.stringify({ ...old, updated: undefined }) === JSON.stringify({ ...feed, updated: undefined });
+if (same) { console.log('Keine Änderungen.'); }
+else {
+  await mkdir(dirname(OUT), { recursive: true });
+  await writeFile(OUT, JSON.stringify({ updated: new Date().toISOString(), ...feed }, null, 2) + '\n');
+  console.log('data/feed.json aktualisiert.');
+}

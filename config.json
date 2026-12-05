@@ -1,0 +1,27 @@
+{
+  "name": "Retreax",
+  "initials": "R",
+  "tagline": "Videos, Streams und ehrliche Filmreviews",
+  "avatar": "",
+  "discord": "https://discord.gg/MZEYyyygZq",
+  "twitch": {
+    "channel": "RetreaxTV",
+    "schedule": ""
+  },
+  "channels": [
+    { "platform": "youtube", "url": "https://www.youtube.com/@xRetreax" },
+    { "platform": "twitch", "url": "https://www.twitch.tv/RetreaxTV" },
+    { "platform": "tiktok", "url": "https://www.tiktok.com/@retreax" },
+    { "platform": "instagram", "url": "https://www.instagram.com/retreaxd" },
+    { "platform": "letterboxd", "url": "https://letterboxd.com/retreax/" }
+  ],
+  "youtube": {
+    "handle": "@xRetreax",
+    "count": 3
+  },
+  "posts": [],
+  "letterboxd": {
+    "user": "retreax",
+    "count": 4
+  }
+}

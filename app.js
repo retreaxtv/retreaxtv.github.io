@@ -1,0 +1,154 @@
+{
+  const PLATFORMS = {
+    youtube:   { name: 'YouTube',   color: '#ff3b3b', icon: '<path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/>' },
+    tiktok:    { name: 'TikTok',    color: '#25f4ee', icon: '<path fill="currentColor" d="M16.6 3c.4 2.3 1.9 3.9 4.4 4.1v3.1a7.6 7.6 0 0 1-4.3-1.4v6.3a6 6 0 1 1-6-6h.7v3.2a2.9 2.9 0 1 0 2.2 2.8V3h3Z"/>' },
+    instagram: { name: 'Instagram', color: '#f56ba4', icon: '<path fill="none" stroke="currentColor" stroke-width="2" d="M7 2.5h10A4.5 4.5 0 0 1 21.5 7v10a4.5 4.5 0 0 1-4.5 4.5H7A4.5 4.5 0 0 1 2.5 17V7A4.5 4.5 0 0 1 7 2.5Z"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/>' },
+    twitch:    { name: 'Twitch',    color: '#a970ff', icon: '<path fill="currentColor" d="M4 2 2.5 6v14h5v2.5h2.8L13 20h4l5-5V2H4Zm16 12-3 3h-4.5l-2.7 2.5V17H6V4h14v10Zm-3.5-7h-2v5h2V7Zm-5 0h-2v5h2V7Z"/>' },
+    x:         { name: 'X',         color: '#e7e7e7', icon: '<path fill="currentColor" d="M17.8 2.5h3.3l-7.2 8.2 8.5 10.8h-6.6l-5.2-6.7-6 6.7H1.3l7.7-8.8L.9 2.5h6.8l4.7 6.1 5.4-6.1Zm-1.2 17h1.8L7.3 4.3H5.4l11.2 15.2Z"/>' },
+    discord:   { name: 'Discord',   color: '#5865f2', icon: '<circle cx="12" cy="12" r="9" fill="currentColor"/>' },
+    letterboxd:{ name: 'Letterboxd',color: '#00e054', icon: '<circle cx="5" cy="12" r="4" fill="#ff8000"/><circle cx="12" cy="12" r="4" fill="#00e054"/><circle cx="19" cy="12" r="4" fill="#40bcf4"/>' },
+    other:     { name: 'Link',      color: '#ffd98a', icon: '<path fill="none" stroke="currentColor" stroke-width="2" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>' }
+  };
+  const POSTER_COLORS = ['#0c447c', '#3b6d11', '#993c1d', '#534ab7', '#72243e', '#0f6e56', '#854f0b', '#3c3489'];
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : (/^[\w./-]+$/.test(u || '') ? u : '#'));
+  const plat = (p) => PLATFORMS[p] || PLATFORMS.other;
+  const svg = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${plat(p).icon}</svg>`;
+  const handleOf = (url) => {
+    try { const u = new URL(url); const seg = u.pathname.split('/').filter(Boolean)[0] || u.hostname; return seg.startsWith('@') ? seg : '@' + seg; }
+    catch { return ''; }
+  };
+  const ago = (iso) => {
+    if (!iso) return '';
+    const d = new Date(iso); if (isNaN(d)) return '';
+    const days = Math.floor((Date.now() - d) / 864e5);
+    if (days <= 0) return 'heute';
+    if (days === 1) return 'gestern';
+    if (days < 7) return `vor ${days} Tagen`;
+    if (days < 14) return 'vor 1 Woche';
+    if (days < 60) return `vor ${Math.floor(days / 7)} Wochen`;
+    return d.toLocaleDateString('de-DE', { day: 'numeric', month: 'short', year: 'numeric' });
+  };
+
+  async function getJSON(path, fallback) {
+    try { const r = await fetch(path, { cache: 'no-cache' }); if (!r.ok) throw 0; return await r.json(); }
+    catch { return fallback; }
+  }
+
+  function renderHeader(cfg) {
+    $('name').textContent = cfg.name || '';
+    $('tagline').textContent = cfg.tagline || '';
+    document.title = cfg.name ? `${cfg.name} · Kanäle` : 'Meine Kanäle';
+    const av = $('avatar');
+    if (cfg.avatar) { av.style.backgroundImage = `url("${encodeURI(safeUrl(cfg.avatar))}")`; av.textContent = ''; }
+    else av.textContent = cfg.initials || (cfg.name || '?').slice(0, 2).toUpperCase();
+    const dc = $('discord');
+    if (cfg.discord) dc.href = safeUrl(cfg.discord); else dc.hidden = true;
+
+    $('channels').innerHTML = (cfg.channels || []).map((c) => `
+      <a class="ch" href="${esc(safeUrl(c.url))}" target="_blank" rel="noopener" style="--c:${plat(c.platform).color}">
+        ${svg(c.platform)}<span>${esc(c.label || plat(c.platform).name)}<small>${esc(c.handle || handleOf(c.url))}</small></span>
+      </a>`).join('');
+  }
+
+  function renderUploads(cfg, feed) {
+    const items = [
+      ...(feed.youtube || []).map((v) => ({ ...v, platform: 'youtube' })),
+      ...(feed.posts || [])
+    ].sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
+
+    if (!items.length) {
+      $('uploads').innerHTML = '<p class="empty">Die neuesten Uploads erscheinen hier, sobald das Update-Skript das erste Mal gelaufen ist.</p>';
+      return;
+    }
+    $('uploads').innerHTML = items.map((v) => `
+      <a class="up" href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener" style="--c:${plat(v.platform).color}">
+        <div class="thumb">
+          ${v.thumb ? `<img src="${esc(safeUrl(v.thumb))}" alt="" loading="lazy" onerror="this.remove()">` : ''}
+          <span class="tag">${svg(v.platform)}${esc(plat(v.platform).name)}</span>
+        </div>
+        <h3>${esc(v.title || 'Neuer Beitrag')}</h3>
+        <p>${esc(ago(v.date) || plat(v.platform).name)}</p>
+      </a>`).join('');
+  }
+
+  const stars = (r) => {
+    if (!r) return '';
+    const full = Math.floor(r), half = r % 1 >= 0.5;
+    return `<span class="stars" aria-label="${String(r).replace('.', ',')} von 5 Sternen">${'★'.repeat(full)}${half ? '½' : ''}</span>`;
+  };
+
+  function renderReviews(cfg, feed) {
+    const lb = cfg.letterboxd || {};
+    const link = $('lbLink');
+    if (lb.user) link.href = `https://letterboxd.com/${encodeURIComponent(lb.user)}/`; else link.hidden = true;
+    const list = feed.reviews || [];
+    if (!list.length) {
+      $('reviews').innerHTML = '<p class="empty">Die neuesten Reviews erscheinen hier, sobald das Update-Skript das erste Mal gelaufen ist.</p>';
+      return;
+    }
+    $('reviews').innerHTML = list.map((r, i) => `
+      <a class="review" href="${esc(safeUrl(r.url))}" target="_blank" rel="noopener">
+        <div class="pimg" style="background:${POSTER_COLORS[i % POSTER_COLORS.length]}">
+          ${r.poster ? `<img src="${esc(safeUrl(r.poster))}" alt="" loading="lazy" onerror="this.remove()">` : esc(r.title)}
+        </div>
+        <div class="rv-body">
+          <h3>${esc(r.title)} <span class="year">${esc(r.year)}</span></h3>
+          <p class="meta">${stars(r.rating)}${r.liked ? '<span class="heart" aria-label="Gefällt mir">♥</span>' : ''}${r.rewatch ? '<span class="pill">Rewatch</span>' : ''}<span class="when">${esc(ago(r.watched))}</span></p>
+          ${r.spoiler
+            ? `<p class="spoiler">Enthält Spoiler – auf Letterboxd lesen</p>`
+            : `<p class="rv-text">${esc(r.text)}</p>`}
+        </div>
+      </a>`).join('');
+  }
+
+  function setupTwitch(cfg) {
+    const tw = cfg.twitch || {};
+    if (!tw.channel) { $('twitch').hidden = true; return; }
+    $('schedule').textContent = tw.schedule || 'Folg mir auf Twitch, dann verpasst du keinen Stream. Sobald ich live bin, siehst du den Stream direkt hier.';
+    $('twitchLink').href = `https://www.twitch.tv/${encodeURIComponent(tw.channel)}`;
+    const badge = $('liveBadge');
+    const box = $('twitchBox');
+
+    // Der Twitch-Player braucht eine echte Domain (oder localhost), nicht file://
+    if (location.protocol === 'file:' || !location.hostname) return;
+    const s = document.createElement('script');
+    s.src = 'https://player.twitch.tv/js/embed/v1.js';
+    s.onload = () => {
+      const player = new Twitch.Player('player', {
+        channel: tw.channel, parent: [location.hostname],
+        width: '100%', height: '100%', autoplay: true, muted: true
+      });
+      const setLive = (live) => {
+        box.classList.toggle('is-live', live);
+        badge.hidden = !live;
+      };
+      player.addEventListener(Twitch.Player.ONLINE, () => setLive(true));
+      player.addEventListener(Twitch.Player.OFFLINE, () => setLive(false));
+    };
+    document.head.appendChild(s);
+    badge.addEventListener('click', () => $('twitch').scrollIntoView());
+    badge.style.cursor = 'pointer';
+  }
+
+  (async () => {
+    const [cfg, feed] = await Promise.all([
+      getJSON('config.json', null),
+      getJSON('data/feed.json', {})
+    ]);
+    if (!cfg) {
+      $('uploads').innerHTML = '<p class="empty">config.json konnte nicht geladen werden. Öffne die Seite über einen Webserver, nicht direkt als Datei.</p>';
+      return;
+    }
+    if (!cfg.avatar && feed.avatar) cfg.avatar = feed.avatar;
+    renderHeader(cfg);
+    renderUploads(cfg, feed);
+    renderReviews(cfg, feed);
+    setupTwitch(cfg);
+    if (feed.updated) {
+      $('updated').textContent = 'Zuletzt aktualisiert: ' + new Date(feed.updated).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' });
+    }
+  })();
+}

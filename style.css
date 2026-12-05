@@ -1,0 +1,128 @@
+/*
+VOICE   warm, a little showy, like a small cinema on a Friday night
+IDEA    the page is a cinema lobby: marquee sign with your name, "now showing" uploads, a poster wall of favourite films
+PICTURE the marquee: a lit sign framed by bulbs, Discord as its ticket button
+COLOUR  velvet plum ground, curtain red for structure, warm bulb light as accent, Discord blurple only on its button
+TYPE    Big Shoulders Display for titles (marquee lettering), Inter for text
+LAYOUT  marquee + channel row first screen, then Twitch, uploads, poster wall; stacks below 600px
+*/
+:root{
+  --bg:#170e1c;--bg2:#21132a;--card:#2a1934;--line:#3d2649;
+  --ink:#f6eee6;--soft:#c8b8c9;--red:#b3243b;--bulb:#ffd98a;--blurple:#5865f2;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,44px);margin-bottom:20px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--bulb);outline-offset:3px;border-radius:8px}
+
+/* hero / marquee */
+.hero{background:
+  radial-gradient(120% 80% at 50% 0%,#4a1a33 0%,transparent 70%),
+  repeating-linear-gradient(90deg,#5a1424 0 26px,#6d1a2d 26px 52px);
+  padding-top:clamp(36px,6vw,80px)}
+.marquee{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:clamp(16px,3vw,32px);
+  background:var(--bg2);border-radius:20px;padding:clamp(22px,4vw,44px);position:relative;
+  box-shadow:0 30px 60px -20px #000a,inset 0 1px 0 #ffffff14}
+.marquee::before{content:"";position:absolute;inset:9px;border-radius:14px;pointer-events:none;
+  background:radial-gradient(circle,var(--bulb) 0 2.6px,transparent 3.4px) 0 0/22px 22px;
+  -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);padding:7px;
+  filter:drop-shadow(0 0 4px #ffcf6a);animation:twinkle 2.4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.75}to{opacity:1}}
+.avatar{width:clamp(76px,10vw,112px);aspect-ratio:1;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--bulb) center/cover;color:#4a1a33;font:800 clamp(30px,4vw,42px) "Big Shoulders Display",sans-serif;
+  box-shadow:0 0 0 4px var(--bg2),0 0 0 6px var(--bulb)}
+.who{flex:1 1 260px}
+h1{font-size:clamp(44px,8vw,84px);color:var(--bulb);text-shadow:0 0 24px #ffb84d55}
+.tagline{margin:6px 0 0;color:var(--soft);font-size:17px}
+.live-badge{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;padding:5px 12px;border-radius:99px;
+  background:#e0193a;color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+.dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.discord{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 24px;border-radius:12px;
+  background:var(--blurple);color:#fff;text-decoration:none;font-weight:600;font-size:17px;flex:none;
+  box-shadow:0 6px 0 #3c45b8;transition:transform .15s,box-shadow .15s}
+.discord svg{width:24px;height:24px}
+.discord:hover{transform:translateY(2px);box-shadow:0 4px 0 #3c45b8}
+
+.channels{max-width:1180px;margin:20px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.ch{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border-radius:12px;background:#21132add;
+  text-decoration:none;font-weight:500;border:1px solid var(--line);transition:border-color .15s,transform .15s}
+.ch:hover{border-color:var(--c);transform:translateY(-2px)}
+.ch svg{width:24px;height:24px;color:var(--c);flex:none}
+.ch span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+
+/* twitch */
+.twitch-box{display:grid;grid-template-columns:minmax(0,1fr);border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.twitch-box.is-live{border-color:#9146ff}
+.player{aspect-ratio:16/9;background:#0e0a12;display:none}
+.player iframe{width:100%;height:100%;border:0;display:block}
+.twitch-box.is-live .player{display:block}
+.twitch-box.is-live .offline{display:none}
+.offline{padding:clamp(20px,3vw,32px);display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.offline p{margin:0}
+.off-state{font:800 28px "Big Shoulders Display",sans-serif;color:var(--soft)}
+#schedule{flex:1 1 220px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:10px;background:#9146ff;color:#fff;text-decoration:none;font-weight:600}
+
+/* uploads */
+.uploads{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:18px}
+.up{display:flex;flex-direction:column;background:var(--card);border-radius:14px;overflow:hidden;text-decoration:none;
+  border:1px solid var(--line);transition:transform .15s,border-color .15s}
+.up:hover{transform:translateY(-3px);border-color:var(--c)}
+.thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--c),#2a1934);overflow:hidden}
+.thumb.tall{aspect-ratio:16/9}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;
+  background:#000000b0;font-size:13px;font-weight:500}
+.tag svg{width:15px;height:15px;color:var(--c)}
+.up h3{font-size:16px;font-weight:600;margin:12px 14px 4px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.up p{margin:0 14px 14px;color:var(--soft);font-size:14px}
+.empty{grid-column:1/-1;padding:24px;border:1px dashed var(--line);border-radius:14px;color:var(--soft);margin:0}
+
+/* films */
+.films-band{background:linear-gradient(var(--bg),#100a14)}
+.row-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:20px}
+.row-head h2{margin:0}
+.lb{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:var(--soft);font-weight:500}
+.lb:hover{color:var(--ink)}
+.lb-dots{display:inline-flex;gap:3px}
+.lb-dots i{width:11px;height:11px;border-radius:50%;background:#ff8000}
+.lb-dots i:nth-child(2){background:#00e054}.lb-dots i:nth-child(3){background:#40bcf4}
+.reviews{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:18px}
+.review{display:grid;grid-template-columns:clamp(96px,22%,130px) minmax(0,1fr);gap:18px;padding:16px;border-radius:14px;
+  background:var(--card);border:1px solid var(--line);text-decoration:none;transition:transform .15s,border-color .15s}
+.review:hover{transform:translateY(-3px);border-color:#00e054}
+.pimg{aspect-ratio:2/3;border-radius:8px;overflow:hidden;display:flex;align-items:flex-end;padding:10px;align-self:start;
+  font:800 18px/1.05 "Big Shoulders Display",sans-serif;box-shadow:0 14px 28px -10px #000c;outline:1px solid #ffffff18;outline-offset:-1px}
+.pimg img{object-fit:cover;margin:-10px;width:calc(100% + 20px);height:calc(100% + 20px)}
+.rv-body h3{margin:0;font:800 26px/1.05 "Big Shoulders Display",sans-serif;text-wrap:balance}
+.year{color:var(--soft);font:500 15px Inter,sans-serif}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0 10px;font-size:14px;color:var(--soft)}
+.stars{color:#00e054;font-size:17px;letter-spacing:1px;white-space:nowrap}
+.heart{color:#ff8000;font-size:16px}
+.pill{padding:1px 8px;border-radius:99px;border:1px solid var(--line);font-size:12px}
+.rv-text{margin:0;font-size:15px;line-height:1.55;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.spoiler{margin:0;font-size:14px;color:var(--soft);font-style:italic}
+
+.foot{text-align:center;color:var(--soft);font-size:13px;padding-block:28px}
+.foot p{margin:0}
+
+@media(max-width:600px){
+  .marquee{flex-direction:column;text-align:center}
+  .who{flex:none}
+  .channels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ch{padding:10px 12px;gap:10px}
+  .discord{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
