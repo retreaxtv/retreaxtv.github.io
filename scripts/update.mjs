@@ -2,7 +2,7 @@
 // und schreibt sie nach data/feed.json. Läuft per GitHub Action, geht aber auch lokal:
 //   node scripts/update.mjs            (nutzt config.json)
 //   node scripts/update.mjs andere.json
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -67,6 +67,39 @@ async function posts(cfg) {
   return out;
 }
 
+// Neueste Instagram-Posts über die offizielle Instagram-API.
+// Braucht den Zugangsschlüssel in der Umgebungsvariable IG_TOKEN (auf GitHub als Secret).
+async function instagram(cfg) {
+  const token = process.env.IG_TOKEN;
+  if (!token) { console.log('  (kein IG_TOKEN gesetzt, Instagram wird übersprungen)'); return []; }
+  const count = cfg.instagram?.count || 3;
+  const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
+  const res = await fetch(`https://graph.instagram.com/me/media?fields=${fields}&limit=${count}&access_token=${encodeURIComponent(token)}`);
+  const json = await res.json();
+  if (!res.ok || json.error) throw new Error(json.error?.message || `HTTP ${res.status}`);
+  await mkdir(THUMBS, { recursive: true });
+  const out = [];
+  for (const m of (json.data || []).slice(0, count)) {
+    let thumb = '';
+    const src = m.media_type === 'VIDEO' ? (m.thumbnail_url || '') : (m.media_url || m.thumbnail_url || '');
+    if (src) {
+      // Instagram-Bildlinks laufen ab, darum wird das Bild gespeichert
+      const name = `ig-${m.id}.jpg`;
+      try { await writeFile(join(THUMBS, name), await get(src, 'buffer')); thumb = `data/thumbs/${name}`; }
+      catch (e) { warn('Instagram-Bild: ' + e.message); }
+    }
+    const caption = (m.caption || '').split('\n')[0].trim();
+    out.push({
+      platform: 'instagram',
+      url: m.permalink,
+      title: caption.length > 110 ? caption.slice(0, 107) + '…' : (caption || (m.media_type === 'VIDEO' ? 'Neues Reel' : 'Neuer Post')),
+      thumb,
+      date: m.timestamp ? new Date(m.timestamp).toISOString() : null
+    });
+  }
+  return out;
+}
+
 // Neueste Letterboxd-Reviews (nur Einträge mit geschriebenem Text) aus dem RSS-Feed
 async function reviews(cfg) {
   const lb = cfg.letterboxd || {};
@@ -125,9 +158,18 @@ const safe = async (label, fn, fallback) => {
 const feed = {
   youtube: await safe('YouTube', () => youtube(cfg), old.youtube || []),
   posts: await safe('Posts', () => posts(cfg), old.posts || []),
+  instagram: await safe('Instagram', () => instagram(cfg), old.instagram || []),
   reviews: await safe('Reviews', () => reviews(cfg), old.reviews || []),
   avatar: (await safe('Profilbild', () => avatar(cfg), old.avatar ? [old.avatar] : []))[0] || ''
 };
+
+// Alte gespeicherte Bilder löschen, die nicht mehr gebraucht werden
+try {
+  const used = JSON.stringify(feed);
+  for (const f of await readdir(THUMBS)) {
+    if (/^(ig|tiktok)-/.test(f) && !used.includes(`data/thumbs/${f}`)) await unlink(join(THUMBS, f));
+  }
+} catch {}
 
 // Nur neu schreiben, wenn sich inhaltlich etwas geändert hat (sonst unnötige Commits)
 const same = JSON.stringify({ ...old, updated: undefined }) === JSON.stringify({ ...feed, updated: undefined });

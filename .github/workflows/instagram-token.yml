@@ -1,0 +1,35 @@
+name: Instagram-Schlüssel verlängern
+
+# Der Instagram-Schlüssel gilt 60 Tage. Dieser Ablauf verlängert ihn jeden Montag
+# und speichert den neuen Schlüssel wieder als Secret IG_TOKEN.
+# Braucht zusätzlich das Secret GH_PAT (Fine-grained Token mit "Secrets: Read and write" für dieses Repo).
+
+on:
+  schedule:
+    - cron: "41 6 * * 1"   # jeden Montag
+  workflow_dispatch:
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Schlüssel verlängern
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          if [ -z "$IG_TOKEN" ] || [ -z "$GH_TOKEN" ]; then
+            echo "::error::Secret IG_TOKEN oder GH_PAT fehlt."
+            exit 1
+          fi
+          RESP=$(curl -s "https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=$IG_TOKEN")
+          NEW=$(echo "$RESP" | jq -r '.access_token // empty')
+          if [ -z "$NEW" ]; then
+            echo "::error::Verlängern fehlgeschlagen: $(echo "$RESP" | jq -c '.error // .')"
+            echo "Falls der Schlüssel abgelaufen ist: in der Meta-App neu erzeugen und als Secret IG_TOKEN speichern."
+            exit 1
+          fi
+          echo "::add-mask::$NEW"
+          gh secret set IG_TOKEN --repo "$GITHUB_REPOSITORY" --body "$NEW"
+          DAYS=$(( $(echo "$RESP" | jq -r '.expires_in') / 86400 ))
+          echo "Instagram-Schlüssel verlängert, gültig für weitere $DAYS Tage."
