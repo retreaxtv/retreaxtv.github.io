@@ -107,6 +107,37 @@
       <div class="reviews" id="reviews"></div>
     </div>
   </section>
+
+  <section class="band puzzle-band" id="raetsel" aria-labelledby="pzTitle" hidden>
+    <div class="wrap">
+      <div class="row-head">
+        <h2 id="pzTitle">Tägliches Cover-Rätsel</h2>
+        <span class="pz-no" id="pzNo"></span>
+      </div>
+      <div class="pz">
+        <div class="pz-cover"><canvas id="pzCanvas" width="300" height="450" role="img" aria-label="Verpixeltes Cover"></canvas></div>
+        <div class="pz-side">
+          <p class="pz-lead">Erkennst du das Cover? Es ist ein Film, eine Serie, ein Game oder ein Anime, den ich bewertet habe. Mit jedem falschen Tipp wird das Bild schärfer. Du hast 6 Versuche.</p>
+          <ol class="pz-tries" id="pzTries" aria-label="Deine Versuche"></ol>
+          <p class="pz-hint" id="pzHint" aria-live="polite"></p>
+          <form class="pz-form" id="pzForm" autocomplete="off">
+            <div class="pz-field">
+              <label class="rv-search pz-input">
+                <span class="visually-hidden">Titel raten</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <input type="text" id="pzInput" placeholder="Titel eingeben…" role="combobox" aria-autocomplete="list" aria-controls="pzSug" aria-expanded="false">
+              </label>
+              <ul class="pz-sug" id="pzSug" role="listbox" hidden></ul>
+            </div>
+            <button type="submit" class="btn pz-go">Raten</button>
+            <button type="button" class="btn ghost" id="pzSkip">Überspringen</button>
+          </form>
+          <p class="pz-msg" id="pzMsg" aria-live="polite"></p>
+          <div class="pz-result" id="pzResult" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <section class="band biz" id="business" aria-labelledby="bizTitle" hidden>
@@ -128,5 +159,6 @@
 </footer>
 
 <script src="app.js"></script>
+<script src="puzzle.js" defer></script>
 </body>
 </html>
