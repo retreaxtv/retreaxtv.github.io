@@ -43,6 +43,7 @@
       return x;
     };
     const best = () => store.get('hlBest', 0);
+    const scoreTiles = () => `<div><dt>Punkte</dt><dd>${score}</dd></div><div><dt>Highscore</dt><dd>🔥 ${best()}</dd></div>`;
 
     const card = (x, hidden, side) => `
       <figure class="hl-card ${side}">
@@ -60,15 +61,17 @@
 
     const render = (msg = '') => {
       box.innerHTML = `
-        <p class="pz-lead">Habe ich <b>${esc(right.title)}</b> besser oder schlechter bewertet als <b>${esc(left.title)}</b>? Liegst du richtig, geht es weiter.</p>
-        <div class="hl-score" aria-live="polite"><span>Punkte <b>${score}</b></span><span>Highscore <b>${best()}</b></span></div>
         <div class="hl-pair">
           ${card(left, false, 'l')}
           <div class="hl-vs" aria-hidden="true">VS</div>
           ${card(right, true, 'r')}
         </div>
-        <div id="hlEnd"></div>
-        <p class="pz-msg" aria-live="polite">${msg}</p>`;
+        <div class="hl-side">
+          <p class="pz-lead">Habe ich <b>${esc(right.title)}</b> besser oder schlechter bewertet als <b>${esc(left.title)}</b>? Liegst du richtig, geht es weiter.</p>
+          <dl class="pz-stats hl-score" aria-live="polite">${scoreTiles()}</dl>
+          <div id="hlEnd"></div>
+          <p class="pz-msg" aria-live="polite">${msg}</p>
+        </div>`;
       // Nächstes Cover schon vorladen
       upcoming = next(right);
       new Image().src = upcoming.poster;
@@ -89,7 +92,7 @@
       if (ok) {
         score++;
         if (score > best()) store.set('hlBest', score);
-        box.querySelector('.hl-score').innerHTML = `<span>Punkte <b>${score}</b></span><span>Highscore <b>${best()}</b></span>`;
+        box.querySelector('.hl-score').innerHTML = scoreTiles();
         setTimeout(() => {
           left = right;
           right = upcoming; // schon vorgeladen
