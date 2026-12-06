@@ -112,7 +112,7 @@
     <div class="wrap">
       <div class="row-head">
         <h2 id="pzTitle">Tägliches Cover-Rätsel</h2>
-        <span class="pz-no" id="pzNo"></span>
+        <span class="pz-head"><span class="pz-no" id="pzNo"></span><button type="button" class="btn ghost pz-back" id="pzBack" hidden>Zurück zu heute</button></span>
       </div>
       <div class="pz">
         <div class="pz-cover"><canvas id="pzCanvas" width="300" height="450" role="img" aria-label="Verpixeltes Cover"></canvas></div>
@@ -135,6 +135,10 @@
           <p class="pz-msg" id="pzMsg" aria-live="polite"></p>
           <div class="pz-result" id="pzResult" aria-live="polite" hidden></div>
         </div>
+      </div>
+      <div class="pz-archive" id="pzArchive" hidden>
+        <h3>Verpasste Rätsel</h3>
+        <ul class="pz-days" id="pzArchiveList"></ul>
       </div>
     </div>
   </section>

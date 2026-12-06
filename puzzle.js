@@ -1,10 +1,12 @@
 // Tägliches Cover-Rätsel: jeden Tag ein verpixeltes Cover aus meinen Filmen, Serien, Games und Anime.
 // Alle Besucher bekommen am selben Tag dasselbe Rätsel. Fortschritt und Statistik bleiben im Browser.
+// Verpasste Rätsel lassen sich im Archiv nachspielen (zählen nicht für Statistik und Streak).
 (() => {
   const $ = (id) => document.getElementById(id);
   const MAX = 6;
   const PIXELS = [44, 32, 23, 16, 11, 7]; // Blockgröße je Versuch (kleiner = schärfer)
   const START = '2026-12-06'; // Rätsel Nr. 1
+  const ARCHIVE_DAYS = 30; // so viele vergangene Rätsel lassen sich nachspielen
   const KIND = { film: 'Film', series: 'Serie', game: 'Game', anime: 'Anime' };
   const MARK = { wrong: '🟥', skip: '⬛', right: '🟩' };
 
@@ -15,11 +17,20 @@
   };
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = (s) => String(s || '').toLocaleLowerCase('de').normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-  // Heutiger Tag in deutscher Zeit, damit das Rätsel um Mitternacht wechselt
+  // Tage in deutscher Zeit, damit das Rätsel um Mitternacht wechselt
   const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
+  const shift = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
   const dayNo = (d) => Math.round((Date.parse(d) - Date.parse(START)) / 864e5) + 1;
   const hash = (s) => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
   const stars = (r) => r ? '★'.repeat(Math.floor(r)) + (r % 1 >= 0.5 ? '½' : '') : '';
+  const fmtDay = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  // Sekunden bis Mitternacht in deutscher Zeit
+  const untilMidnight = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' })
+      .formatToParts(new Date()).map((x) => [x.type, +x.value]));
+    return Math.max(0, 86400 - (p.hour * 3600 + p.minute * 60 + p.second));
+  };
+  const clock = (s) => [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((n) => String(n).padStart(2, '0')).join(':');
 
   async function pool() {
     const [feed, diary] = await Promise.all([getJSON('data/feed.json', {}), getJSON('data/letterboxd-diary.json', { entries: [] })]);
@@ -36,7 +47,7 @@
     return out.filter((x) => { const k = x.kind + '|' + norm(x.title); if (seen.has(k)) return false; seen.add(k); return true; });
   }
 
-  // Das Rätsel des Tages: der Titel mit dem kleinsten Hash aus Datum und Titel.
+  // Das Rätsel eines Tages: der Titel mit dem kleinsten Hash aus Datum und Titel.
   // Neue Einträge verschieben die Auswahl so nur selten.
   const pick = (list, day, skip) => list
     .filter((x) => !skip.has(x.poster))
@@ -49,31 +60,20 @@
     if (!section) return;
     const list = await pool();
     if (list.length < 10) return; // zu wenig Cover für ein Rätsel
-    const day = today();
-    const no = dayNo(day);
-
-    // Passendes Cover laden; klappt eins nicht, das nächste nehmen
-    const bad = new Set();
-    let answer, img;
-    for (let i = 0; i < 5 && !img; i++) {
-      answer = pick(list, day, bad);
-      if (!answer) return;
-      try { img = await loadImg(answer.poster); } catch { bad.add(answer.poster); }
-    }
-    if (!img) return;
-
-    const key = 'pz:' + day;
-    const state = store.get(key, { guesses: [], done: false, won: false });
-    if (state.answer && state.answer !== answer.title) { state.guesses = []; state.done = false; state.won = false; }
-    state.answer = answer.title;
 
     const canvas = $('pzCanvas');
     const ctx = canvas.getContext('2d');
     const small = document.createElement('canvas');
+    const titles = [...new Map(list.flatMap((x) => [x.title, x.alt].filter(Boolean).map((t) => [norm(t), t]))).values()];
+    const stats = () => store.get('pzStats', { played: 0, wins: 0, streak: 0, best: 0, last: '', dist: [0, 0, 0, 0, 0, 0] });
+
+    // Aktuelles Rätsel
+    let day, no, answer, img, state, key, live, timer;
+
     const draw = () => {
       const W = canvas.width, H = canvas.height;
-      ctx.imageSmoothingEnabled = true;
-      if (state.done) { ctx.drawImage(img, 0, 0, W, H); return; }
+      ctx.clearRect(0, 0, W, H);
+      if (state.done) { ctx.imageSmoothingEnabled = true; ctx.drawImage(img, 0, 0, W, H); return; }
       const px = PIXELS[Math.min(state.guesses.length, MAX - 1)];
       small.width = Math.max(1, Math.round(W / px));
       small.height = Math.max(1, Math.round(H / px));
@@ -101,16 +101,15 @@
       }).join('');
     };
 
-    const stats = () => store.get('pzStats', { played: 0, wins: 0, streak: 0, best: 0, last: '', dist: [0, 0, 0, 0, 0, 0] });
     const finish = (won) => {
       state.done = true; state.won = won;
+      if (!live) return; // Archiv-Rätsel zählen nicht für die Statistik
       const st = stats();
       if (st.last !== day) {
         st.played++;
         if (won) {
           st.wins++;
-          const y = new Date(Date.parse(day) - 864e5).toISOString().slice(0, 10);
-          st.streak = st.last === y && st.lastWon ? st.streak + 1 : 1;
+          st.streak = st.last === shift(day, -1) && st.lastWon ? st.streak + 1 : 1;
           st.best = Math.max(st.best, st.streak);
           st.dist[state.guesses.length - 1]++;
         } else st.streak = 0;
@@ -124,19 +123,41 @@
       return `Retreax Cover-Rätsel #${no} ${state.won ? state.guesses.length : 'X'}/${MAX}\n${row}\nhttps://retreax.de/#raetsel`;
     };
 
+    // Archiv: vergangene Rätsel als Kacheln, mit Stand aus dem Browser
+    const archive = () => {
+      const first = shift(today(), -ARCHIVE_DAYS) > START ? shift(today(), -ARCHIVE_DAYS) : START;
+      const days = [];
+      for (let d = shift(today(), -1); d >= first; d = shift(d, -1)) days.push(d);
+      const box = $('pzArchive');
+      box.hidden = !days.length;
+      if (!days.length) return;
+      $('pzArchiveList').innerHTML = days.map((d) => {
+        const s = store.get('pz:' + d, null);
+        const status = s && s.done ? (s.won ? 'won' : 'lost') : s && s.guesses && s.guesses.length ? 'open' : 'new';
+        const label = { won: 'Gelöst', lost: 'Nicht gelöst', open: 'Angefangen', new: 'Offen' }[status];
+        return `<li><button type="button" class="pz-day ${status}${d === day ? ' current' : ''}" data-day="${d}" aria-label="Rätsel Nr. ${dayNo(d)} vom ${fmtDay(d)}, ${label}">
+          <b>Nr. ${dayNo(d)}</b><span>${fmtDay(d)}</span><i>${{ won: '✓', lost: '✗', open: '…', new: '' }[status]}</i></button></li>`;
+      }).join('');
+    };
+
     const render = () => {
       draw();
       tries();
+      $('pzNo').textContent = live ? `Nr. ${no}` : `Archiv · Nr. ${no} vom ${fmtDay(day)}`;
+      $('pzBack').hidden = live;
       $('pzHint').innerHTML = state.done ? '' : hint();
       $('pzForm').hidden = state.done;
+      clearInterval(timer);
       const res = $('pzResult');
       res.hidden = !state.done;
+      archive();
       if (!state.done) return;
       const st = stats();
       res.innerHTML = `
         <p class="pz-verdict">${state.won ? `Richtig! Geschafft mit ${state.guesses.length} von ${MAX} Versuchen.` : 'Leider nicht erraten.'}</p>
         <p class="pz-answer"><a href="${esc(answer.url)}" target="_blank" rel="noopener">${esc(answer.title)}</a> <span class="year">${esc(answer.year)}</span>
           <span class="pill">${KIND[answer.kind]}</span>${answer.rating ? ` <span class="stars" aria-label="Meine Bewertung: ${String(answer.rating).replace('.', ',')} von 5 Sternen">${stars(answer.rating)}</span>` : ''}</p>
+        ${live ? '' : '<p class="pz-note">Archiv-Rätsel zählen nicht für deine Statistik und Streak.</p>'}
         <dl class="pz-stats">
           <div><dt>Gespielte Rätsel</dt><dd>${st.played}</dd></div>
           <div><dt>Winrate</dt><dd>${st.played ? Math.round(st.wins / st.played * 100) : 0}%</dd></div>
@@ -145,8 +166,15 @@
         </dl>
         <div class="pz-actions">
           <button type="button" class="btn pz-share" id="pzShare">Ergebnis teilen</button>
-          <span class="pz-next">Morgen um Mitternacht gibt's ein neues Cover.</span>
+          <span class="pz-next">Neues Cover in <b id="pzClock" role="timer">${clock(untilMidnight())}</b></span>
         </div>`;
+      // Countdown bis Mitternacht; danach direkt das neue Rätsel laden
+      timer = setInterval(() => {
+        const left = untilMidnight();
+        const c = $('pzClock');
+        if (c) c.textContent = clock(left);
+        if (today() !== todayAtStart) { clearInterval(timer); todayAtStart = today(); if (live) open(todayAtStart); }
+      }, 1000);
       $('pzShare').addEventListener('click', async () => {
         const text = share();
         const b = $('pzShare');
@@ -156,6 +184,28 @@
         } catch { b.textContent = 'Kopieren nicht möglich'; }
         setTimeout(() => { b.textContent = 'Ergebnis teilen'; }, 2000);
       });
+    };
+    let todayAtStart = today();
+
+    // Rätsel eines Tages laden (heute oder aus dem Archiv)
+    const open = async (d) => {
+      const bad = new Set();
+      let a, im;
+      for (let i = 0; i < 5 && !im; i++) {
+        a = pick(list, d, bad);
+        if (!a) return false;
+        try { im = await loadImg(a.poster); } catch { bad.add(a.poster); }
+      }
+      if (!im) return false;
+      day = d; no = dayNo(d); answer = a; img = im; live = d === today();
+      key = 'pz:' + d;
+      state = store.get(key, { guesses: [], done: false, won: false });
+      if (state.answer && state.answer !== answer.title) state = { guesses: [], done: false, won: false };
+      state.answer = answer.title;
+      $('pzMsg').textContent = '';
+      $('pzInput').value = '';
+      render();
+      return true;
     };
 
     const guess = (type, text) => {
@@ -171,7 +221,6 @@
     // Eingabe mit Vorschlägen aus allen Titeln
     const input = $('pzInput');
     const sug = $('pzSug');
-    const titles = [...new Map(list.flatMap((x) => [x.title, x.alt].filter(Boolean).map((t) => [norm(t), t]))).values()];
     let hits = [], active = -1;
     const showSug = () => {
       const q = norm(input.value);
@@ -204,10 +253,14 @@
     sug.addEventListener('mousedown', (e) => { const li = e.target.closest('li'); if (li) { e.preventDefault(); submit(hits[+li.dataset.i]); } });
     $('pzForm').addEventListener('submit', (e) => { e.preventDefault(); submit(input.value); });
     $('pzSkip').addEventListener('click', () => { $('pzMsg').textContent = ''; guess('skip', ''); });
+    $('pzArchiveList').addEventListener('click', async (e) => {
+      const b = e.target.closest('button[data-day]');
+      if (!b) return;
+      if (await open(b.dataset.day)) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    $('pzBack').addEventListener('click', () => open(today()));
 
-    $('pzNo').textContent = `Nr. ${no}`;
-    section.hidden = false;
-    render();
+    if (await open(today())) section.hidden = false;
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
