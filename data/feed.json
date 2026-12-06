@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T15:08:46.719Z",
+  "updated": "2026-12-06T15:20:20.172Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -2305,7 +2305,8 @@
         "done": true,
         "state": "",
         "eps": 18,
-        "watched": "2026-12-06T14:48:24.000Z",
+        "watched": null,
+        "logged": "2026-12-06T14:48:24.000Z",
         "url": "https://trakt.tv/shows/arcane",
         "poster": "data/thumbs/serie-154164.webp"
       }
@@ -2318,7 +2319,8 @@
         "done": true,
         "state": "",
         "eps": 18,
-        "watched": "2026-12-06T14:48:24.000Z",
+        "watched": null,
+        "logged": "2026-12-06T14:48:24.000Z",
         "url": "https://trakt.tv/shows/arcane",
         "poster": "data/thumbs/serie-154164.webp"
       }
@@ -2331,7 +2333,8 @@
         "done": true,
         "state": "",
         "eps": 18,
-        "watched": "2026-12-06T14:48:24.000Z",
+        "watched": null,
+        "logged": "2026-12-06T14:48:24.000Z",
         "url": "https://trakt.tv/shows/arcane",
         "poster": "data/thumbs/serie-154164.webp"
       }
