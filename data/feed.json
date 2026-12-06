@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T14:04:14.344Z",
+  "updated": "2026-12-06T14:39:54.755Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -1012,6 +1012,30 @@
   "anime": {
     "recent": [
       {
+        "title": "Suzume",
+        "alt": "Suzume no Tojimari",
+        "year": "2022",
+        "rating": 3,
+        "done": true,
+        "state": "",
+        "eps": 1,
+        "watched": "2026-12-06T14:15:48.000Z",
+        "url": "https://myanimelist.net/anime/50594/Suzume_no_Tojimari",
+        "poster": "data/thumbs/anime-50594.jpg"
+      },
+      {
+        "title": "The Fragrant Flower Blooms with Dignity",
+        "alt": "Kaoru Hana wa Rin to Saku",
+        "year": "2025",
+        "rating": 4,
+        "done": true,
+        "state": "",
+        "eps": 13,
+        "watched": "2026-12-06T14:11:38.000Z",
+        "url": "https://myanimelist.net/anime/59845/Kaoru_Hana_wa_Rin_to_Saku",
+        "poster": "data/thumbs/anime-59845.jpg"
+      },
+      {
         "title": "Dan Da Dan",
         "alt": "Dandadan",
         "year": "2024",
@@ -1058,33 +1082,33 @@
         "watched": "2024-09-17T22:51:24.000Z",
         "url": "https://myanimelist.net/anime/52991/Sousou_no_Frieren",
         "poster": "data/thumbs/anime-52991.jpg"
-      },
-      {
-        "title": "5 Centimeters per Second",
-        "alt": "Byousoku 5 Centimeter",
-        "year": "2007",
-        "rating": 1,
-        "done": true,
-        "state": "",
-        "eps": 3,
-        "watched": "2024-09-16T01:07:08.000Z",
-        "url": "https://myanimelist.net/anime/1689/Byousoku_5_Centimeter",
-        "poster": "data/thumbs/anime-1689.jpg"
-      },
-      {
-        "title": "Sword Art Online the Movie: Ordinal Scale",
-        "alt": "Sword Art Online Movie: Ordinal Scale",
-        "year": "2017",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 1,
-        "watched": "2024-09-04T11:42:44.000Z",
-        "url": "https://myanimelist.net/anime/31765/Sword_Art_Online_Movie__Ordinal_Scale",
-        "poster": "data/thumbs/anime-31765.jpg"
       }
     ],
     "all": [
+      {
+        "title": "Suzume",
+        "alt": "Suzume no Tojimari",
+        "year": "2022",
+        "rating": 3,
+        "done": true,
+        "state": "",
+        "eps": 1,
+        "watched": "2026-12-06T14:15:48.000Z",
+        "url": "https://myanimelist.net/anime/50594/Suzume_no_Tojimari",
+        "poster": "data/thumbs/anime-50594.jpg"
+      },
+      {
+        "title": "The Fragrant Flower Blooms with Dignity",
+        "alt": "Kaoru Hana wa Rin to Saku",
+        "year": "2025",
+        "rating": 4,
+        "done": true,
+        "state": "",
+        "eps": 13,
+        "watched": "2026-12-06T14:11:38.000Z",
+        "url": "https://myanimelist.net/anime/59845/Kaoru_Hana_wa_Rin_to_Saku",
+        "poster": "data/thumbs/anime-59845.jpg"
+      },
       {
         "title": "Dan Da Dan",
         "alt": "Dandadan",
@@ -2265,10 +2289,10 @@
       }
     ],
     "stats": {
-      "anime": 92,
-      "done": 70,
-      "minutes": 41328,
-      "episodes": 1697,
+      "anime": 94,
+      "done": 72,
+      "minutes": 41760,
+      "episodes": 1711,
       "avg": 3.8
     }
   }
