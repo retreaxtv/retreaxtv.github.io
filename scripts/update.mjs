@@ -445,15 +445,16 @@ async function games(cfg) {
   // Geschriebene Reviews (Originaltext) je Spiel
   const texts = new Map(initialItems(reviewPage).map((r) => [r.game?.slug, r]));
   // Lange Texte stehen als Verweis ("$2c") in einem eigenen Schnipsel: "2c:T<Länge in Bytes, hex>,<Text>"
-  const resolve = (v) => {
+  const resolveIn = (page, v) => {
     const m = /^\$([0-9a-f]+)$/.exec(v || '');
     if (!m) return v || '';
-    const at = reviewPage.indexOf(m[1] + ':T');
+    const at = page.indexOf(m[1] + ':T');
     if (at < 0) return '';
-    const comma = reviewPage.indexOf(',', at);
-    const len = parseInt(reviewPage.slice(at + m[1].length + 2, comma), 16);
-    return Buffer.from(reviewPage.slice(comma + 1, comma + 1 + len * 2)).subarray(0, len).toString('utf8');
+    const comma = page.indexOf(',', at);
+    const len = parseInt(page.slice(at + m[1].length + 2, comma), 16);
+    return Buffer.from(page.slice(comma + 1, comma + 1 + len * 2)).subarray(0, len).toString('utf8');
   };
+  const resolve = (v) => resolveIn(reviewPage, v);
   // Ein Spiel kann mehrfach im Tagebuch stehen (z. B. "durchgespielt" und "Review"): nur der neueste Eintrag zählt
   const seen = new Set();
   const list = [];
@@ -515,6 +516,20 @@ async function games(cfg) {
         spoiler: false
       });
     }
+  }
+
+  // Ältere Reviews: Das Profil zeigt nur die 10 neuesten. Die übrigen stehen auf der Seite des jeweiligen Spiels.
+  // Schon bekannte Texte aus dem letzten Lauf übernehmen; sonst die Spielseite abrufen (Bestbewertete zuerst).
+  const oldText = new Map((old.games?.all || []).filter((x) => x.text || x.spoiler).map((x) => [x.url, x]));
+  const missing = list.filter((x) => !x.text && !x.spoiler);
+  for (const x of missing) { const o = oldText.get(x.url); if (o) { x.text = o.text || ''; x.spoiler = !!o.spoiler; } }
+  const todo = missing.filter((x) => !x.text && !x.spoiler).sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 25);
+  for (const x of todo) {
+    try {
+      const page = nextData(await get(`https://pileof.games/games/${encodeURIComponent(x.slug)}`));
+      const mine = initialItems(page).find((r) => r.author?.username?.toLowerCase() === user.toLowerCase());
+      if (mine) { x.spoiler = !!mine.containsSpoilers; x.text = x.spoiler ? '' : resolveIn(page, mine.body).trim(); }
+    } catch (e) { warn(`Game-Review (${x.slug}): ${e.message}`); }
   }
 
   // Cover lokal speichern
