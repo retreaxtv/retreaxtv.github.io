@@ -648,17 +648,19 @@ async function series(cfg) {
     }
   } catch (err) { warn('Serien-Verlauf: ' + err.message); }
   const fromHistory = new Map();
+  const runtime = new Map();
   for (const h of history) {
     if (!h.show || !h.episode || !(h.episode.season > 0)) continue;
     const e = entry(h.show);
     const set = fromHistory.get(e) || new Set();
-    set.add(`${h.episode.season}x${h.episode.number}`);
+    const k = `${h.show.ids?.trakt}:${h.episode.season}x${h.episode.number}`;
+    set.add(k);
+    runtime.set(k, h.episode.runtime || h.show.runtime || 0);
     fromHistory.set(e, set);
     if (!e.last || h.watched_at > e.last) e.last = h.watched_at;
   }
   for (const [e, set] of fromHistory) if (set.size > e.eps) e.eps = set.size;
-  const src = { watched: (watched || []).length, history: history.length, ratings: (ratings || []).length };
-  console.log('  Trakt:', JSON.stringify(src));
+  const histMinutes = [...runtime.values()].reduce((n, m) => n + m, 0);
   for (const r of ratings || []) {
     const e = entry(r.show);
     e.rating = r.rating;
@@ -721,9 +723,8 @@ async function series(cfg) {
     stats: {
       series: list.length,
       episodes: stats?.episodes?.watched || list.reduce((n, x) => n + (x.eps || 0), 0),
-      minutes: stats?.episodes?.minutes || 0,
-      avg: rated.length ? Math.round(rated.reduce((s, x) => s + x.rating, 0) / rated.length * 10) / 10 : null,
-      src
+      minutes: Math.max(stats?.episodes?.minutes || 0, histMinutes),
+      avg: rated.length ? Math.round(rated.reduce((s, x) => s + x.rating, 0) / rated.length * 10) / 10 : null
     }
   };
 }
