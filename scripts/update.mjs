@@ -638,6 +638,27 @@ async function series(cfg) {
     e.eps = (w.seasons || []).filter((s) => s.number > 0).reduce((n, s) => n + (s.episodes || []).length, 0);
     e.last = w.last_watched_at || null;
   }
+  // Zweiter Weg: einzelne gesehene Folgen aus dem Verlauf (falls die Übersicht oben leer bleibt)
+  let history = [];
+  try {
+    for (let page = 1; page <= 10; page++) {
+      const part = await api(`/users/${u}/history/episodes?limit=1000&page=${page}&extended=full`);
+      history.push(...part);
+      if (part.length < 1000) break;
+    }
+  } catch (err) { warn('Serien-Verlauf: ' + err.message); }
+  const fromHistory = new Map();
+  for (const h of history) {
+    if (!h.show || !h.episode || !(h.episode.season > 0)) continue;
+    const e = entry(h.show);
+    const set = fromHistory.get(e) || new Set();
+    set.add(`${h.episode.season}x${h.episode.number}`);
+    fromHistory.set(e, set);
+    if (!e.last || h.watched_at > e.last) e.last = h.watched_at;
+  }
+  for (const [e, set] of fromHistory) if (set.size > e.eps) e.eps = set.size;
+  const src = { watched: (watched || []).length, history: history.length, ratings: (ratings || []).length };
+  console.log('  Trakt:', JSON.stringify(src));
   for (const r of ratings || []) {
     const e = entry(r.show);
     e.rating = r.rating;
@@ -701,7 +722,8 @@ async function series(cfg) {
       series: list.length,
       episodes: stats?.episodes?.watched || list.reduce((n, x) => n + (x.eps || 0), 0),
       minutes: stats?.episodes?.minutes || 0,
-      avg: rated.length ? Math.round(rated.reduce((s, x) => s + x.rating, 0) / rated.length * 10) / 10 : null
+      avg: rated.length ? Math.round(rated.reduce((s, x) => s + x.rating, 0) / rated.length * 10) / 10 : null,
+      src
     }
   };
 }
