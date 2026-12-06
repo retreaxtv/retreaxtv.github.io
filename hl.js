@@ -1,4 +1,4 @@
-// Minispiel "Höher oder Tiefer": Habe ich das rechte Cover besser oder schlechter bewertet als das linke?
+// Minispiel "Höher oder Tiefer": Habe ich das rechte Cover höher oder tiefer bewertet als das linke?
 // Endlos, bis man falsch liegt. Der Highscore bleibt im Browser. Dazu die Umschaltung zwischen den Minispielen.
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -47,6 +47,10 @@
     const card = (x, hidden, side) => `
       <figure class="hl-card ${side}">
         <a class="hl-img" href="${esc(x.url)}" target="_blank" rel="noopener" tabindex="-1"><img src="${esc(x.poster)}" alt="" onerror="this.remove()"></a>
+        ${side === 'r' ? `<div class="hl-buttons">
+          <button type="button" class="btn hl-btn" data-pick="up">▲ Higher</button>
+          <button type="button" class="btn hl-btn" data-pick="down">▼ Lower</button>
+        </div>` : ''}
         <figcaption>
           <b>${esc(x.title)}</b>
           <span class="hl-meta"><span class="pill">${KIND[x.kind]}</span>${x.year ? ` <span class="year">${esc(x.year)}</span>` : ''}</span>
@@ -56,17 +60,14 @@
 
     const render = (msg = '') => {
       box.innerHTML = `
-        <p class="pz-lead">Habe ich <b>${esc(right.title)}</b> besser oder schlechter bewertet als <b>${esc(left.title)}</b>? Liegst du richtig, geht es weiter.</p>
+        <p class="pz-lead">Habe ich <b>${esc(right.title)}</b> höher oder tiefer bewertet als <b>${esc(left.title)}</b>? Liegst du richtig, geht es weiter.</p>
         <div class="hl-score" aria-live="polite"><span>Punkte <b>${score}</b></span><span>Highscore <b>${best()}</b></span></div>
         <div class="hl-pair">
           ${card(left, false, 'l')}
           <div class="hl-vs" aria-hidden="true">VS</div>
           ${card(right, true, 'r')}
         </div>
-        <div class="hl-buttons" id="hlButtons">
-          <button type="button" class="btn hl-btn" data-pick="up">▲ Besser bewertet</button>
-          <button type="button" class="btn hl-btn" data-pick="down">▼ Schlechter bewertet</button>
-        </div>
+        <div id="hlEnd"></div>
         <p class="pz-msg" aria-live="polite">${msg}</p>`;
       // Nächstes Cover schon vorladen
       upcoming = next(right);
@@ -100,7 +101,7 @@
       const record = score > 0 && score === best();
       setTimeout(() => {
         busy = false;
-        $('hlButtons').outerHTML = `
+        $('hlEnd').innerHTML = `
           <div class="hl-over">
             <p class="pz-verdict">${score ? `Vorbei! ${score} ${score === 1 ? 'Punkt' : 'Punkte'}.` : 'Leider daneben.'}</p>
             <p class="pz-note">${esc(right.title)} hat ${said(right.rating)} Sterne, ${esc(left.title)} ${said(left.rating)}.${record ? ' Neuer Highscore! 🔥' : ''}</p>
