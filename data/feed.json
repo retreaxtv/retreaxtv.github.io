@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T15:08:07.288Z",
+  "updated": "2026-12-06T15:08:46.719Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -2339,13 +2339,8 @@
     "stats": {
       "series": 1,
       "episodes": 18,
-      "minutes": 0,
-      "avg": 5,
-      "src": {
-        "watched": 1,
-        "history": 18,
-        "ratings": 1
-      }
+      "minutes": 758,
+      "avg": 5
     }
   }
 }
