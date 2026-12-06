@@ -627,6 +627,8 @@ async function series(cfg) {
     api(`/users/${u}/ratings/shows?extended=full,images`),
     api(`/users/${u}/stats`).catch(() => null)
   ]);
+  // "Unbekanntes Datum" speichert Trakt als Platzhalter (1970); solche Daten zählen nicht als Datum
+  const real = (d) => (d && Date.parse(d) > Date.UTC(1980, 0, 1) ? d : null);
   const shows = new Map();
   const entry = (show) => {
     const id = show.ids?.trakt;
@@ -636,7 +638,8 @@ async function series(cfg) {
   for (const w of watched || []) {
     const e = entry(w.show);
     e.eps = (w.seasons || []).filter((s) => s.number > 0).reduce((n, s) => n + (s.episodes || []).length, 0);
-    e.last = w.last_watched_at || null;
+    e.last = real(w.last_watched_at);
+    e.logged = w.last_updated_at || null;
   }
   // Zweiter Weg: einzelne gesehene Folgen aus dem Verlauf (falls die Übersicht oben leer bleibt)
   let history = [];
@@ -657,7 +660,7 @@ async function series(cfg) {
     set.add(k);
     runtime.set(k, h.episode.runtime || h.show.runtime || 0);
     fromHistory.set(e, set);
-    if (!e.last || h.watched_at > e.last) e.last = h.watched_at;
+    if (real(h.watched_at) && (!e.last || h.watched_at > e.last)) e.last = h.watched_at;
   }
   for (const [e, set] of fromHistory) if (set.size > e.eps) e.eps = set.size;
   const histMinutes = [...runtime.values()].reduce((n, m) => n + m, 0);
@@ -708,12 +711,14 @@ async function series(cfg) {
       done: !!aired && e.eps >= aired && s.status === 'ended',
       state: '',
       eps: e.eps || null,
-      watched: [e.last, e.rated].filter(Boolean).sort().at(-1) || null,
+      // Angezeigt wird nur ein echtes Schau-Datum; sortiert wird nach der letzten Aktivität
+      watched: e.last || null,
+      logged: [e.last, e.logged, e.rated].filter(Boolean).sort().at(-1) || null,
       url: `https://trakt.tv/shows/${s.ids?.slug || id}`,
       poster
     });
   }
-  list.sort((a, b) => (Date.parse(b.watched) || 0) - (Date.parse(a.watched) || 0));
+  list.sort((a, b) => (Date.parse(b.logged) || 0) - (Date.parse(a.logged) || 0));
   const rated = list.filter((x) => x.rating);
   const count = cfg.series?.count || 6;
   return {
