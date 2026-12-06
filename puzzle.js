@@ -138,10 +138,10 @@
         <p class="pz-answer"><a href="${esc(answer.url)}" target="_blank" rel="noopener">${esc(answer.title)}</a> <span class="year">${esc(answer.year)}</span>
           <span class="pill">${KIND[answer.kind]}</span>${answer.rating ? ` <span class="stars" aria-label="Meine Bewertung: ${String(answer.rating).replace('.', ',')} von 5 Sternen">${stars(answer.rating)}</span>` : ''}</p>
         <dl class="pz-stats">
-          <div><dt>Gespielt</dt><dd>${st.played}</dd></div>
-          <div><dt>Gewonnen</dt><dd>${st.played ? Math.round(st.wins / st.played * 100) : 0}%</dd></div>
-          <div><dt>Serie</dt><dd>${st.streak}</dd></div>
-          <div><dt>Beste Serie</dt><dd>${st.best}</dd></div>
+          <div><dt>Gespielte Rätsel</dt><dd>${st.played}</dd></div>
+          <div><dt>Winrate</dt><dd>${st.played ? Math.round(st.wins / st.played * 100) : 0}%</dd></div>
+          <div><dt>Streak</dt><dd>🔥 ${st.streak}</dd></div>
+          <div><dt>Längste Streak</dt><dd>🔥 ${st.best}</dd></div>
         </dl>
         <div class="pz-actions">
           <button type="button" class="btn pz-share" id="pzShare">Ergebnis teilen</button>
