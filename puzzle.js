@@ -97,6 +97,13 @@
     const squash = (t) => norm(t).replace(/\s/g, '').replace(/(.)\1+/g, '$1');
     const similar = (a, b) => { const x = squash(a), y = squash(b); return x.startsWith(y) || y.startsWith(x); };
     const titles = [...new Map(list.flatMap((x) => [x.title, x.alt && !similar(x.alt, x.title) ? x.alt : ''].filter(Boolean).map((t) => [norm(t), t]))).values()];
+    // Durchschnittlich gebrauchte Versuche bei gelösten Rätseln, z. B. "2,7"
+    const avgTries = (st) => {
+      const won = (st.dist || []).reduce((n, c) => n + c, 0);
+      if (!won) return '–';
+      const sum = st.dist.reduce((n, c, i) => n + c * (i + 1), 0);
+      return (Math.round(sum / won * 10) / 10).toLocaleString('de-DE');
+    };
     const stats = () => store.get('pzStats', { played: 0, wins: 0, streak: 0, best: 0, last: '', dist: [0, 0, 0, 0, 0, 0] });
 
     // Aktuelles Rätsel
@@ -192,7 +199,7 @@
         ${live ? '' : '<p class="pz-note">Archiv-Rätsel zählen nicht für deine Statistik und Streak.</p>'}
         <dl class="pz-stats">
           <div><dt>Gespielte Rätsel</dt><dd>${st.played}</dd></div>
-          <div><dt>Winrate</dt><dd>${st.played ? Math.round(st.wins / st.played * 100) : 0}%</dd></div>
+          <div><dt>Ø Versuche</dt><dd>${avgTries(st)}</dd></div>
           <div><dt>Streak</dt><dd>🔥 ${st.streak}</dd></div>
           <div><dt>Längste Streak</dt><dd>🔥 ${st.best}</dd></div>
         </dl>
