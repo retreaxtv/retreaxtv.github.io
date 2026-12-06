@@ -241,6 +241,23 @@ async function letterboxdStats(entries) {
       rewatch: e.rewatch, url: e.url, poster: e.poster || prev.poster || '', text: e.text || prev.text || '', spoiler: e.spoiler });
   }
   const all = [...known.values()].sort((a, b) => b.watched.localeCompare(a.watched));
+  // Laufzeit je Film einmalig von der Filmseite holen und im Tagebuch merken
+  const filmSlug = (u) => (/\/film\/([^/]+)/.exec(u || '') || [])[1] || '';
+  const runtimes = new Map(all.filter((e) => e.runtime).map((e) => [filmSlug(e.url), e.runtime]));
+  let fetched = 0;
+  for (const e of all) {
+    if (e.runtime || !(e.url || e.boxd) || fetched >= 120) continue;
+    let slug = filmSlug(e.url);
+    try {
+      // Einträge aus dem Letterboxd-Export haben nur einen Kurzlink (boxd.it), der zum Eintrag weiterleitet
+      if (!slug) { fetched++; slug = filmSlug((await fetch(e.boxd, { headers: { 'user-agent': UA } })).url); }
+      if (slug && !runtimes.has(slug)) {
+        fetched++;
+        runtimes.set(slug, Number((await get('https://letterboxd.com/film/' + slug + '/')).match(/(\d+)&nbsp;mins/)?.[1]) || 0);
+      }
+    } catch (err) { warn('Filmlänge: ' + err.message); }
+    if (runtimes.get(slug)) e.runtime = runtimes.get(slug);
+  }
   // Ab wann sind die Daten lückenlos? Nach einem Letterboxd-Export von Anfang an (complete),
   // sonst ab dem ältesten Eintrag, den das Skript je gesehen hat.
   const since = diary.since && diary.since < (all.at(-1)?.watched || '9') ? diary.since : (all.at(-1)?.watched || null);
@@ -260,6 +277,7 @@ async function letterboxdStats(entries) {
     total: all.length,
     avg: rated.length ? Math.round((rated.reduce((s, e) => s + e.rating, 0) / rated.length) * 10) / 10 : null,
     likes: all.filter((e) => e.liked).length,
+    minutes: all.reduce((s, e) => s + (e.runtime || 0), 0),
     // Bestbewertet: höchste Sterne, bei Gleichstand die neueren zuerst; jeder Film nur einmal
     top: (() => {
       const seen = new Set();
@@ -569,6 +587,12 @@ async function anime(cfg) {
   }
   const rated = list.filter((x) => x.rating);
   const count = cfg.anime?.count || 6;
+  // Geschaute Zeit: "Days" aus den Anime-Statistiken des Profils
+  let minutes = 0;
+  try {
+    const days = (await get(`https://myanimelist.net/profile/${encodeURIComponent(user)}`)).match(/Days: <\/span>([\d.,]+)/)?.[1];
+    minutes = Math.round(Number(String(days).replace(',', '')) * 1440) || 0;
+  } catch (e) { warn('Anime-Zeit: ' + e.message); }
   return {
     recent: list.slice(0, count),
     all: list,
@@ -576,6 +600,7 @@ async function anime(cfg) {
     stats: {
       anime: list.length,
       done: list.filter((x) => x.done).length,
+      minutes,
       episodes: seen.reduce((s, a) => s + (a.num_watched_episodes || (a.status === 2 ? a.anime_num_episodes : 0) || 0), 0),
       avg: rated.length ? Math.round(rated.reduce((s, x) => s + x.rating, 0) / rated.length * 10) / 10 : null
     }
