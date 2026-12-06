@@ -418,7 +418,7 @@
           const t = [[`Filme ${fs.year}`, fs.yearComplete ? fs.yearCount : `${fs.yearCount}+`]];
           if (fs.monthComplete) t.push(['Diesen Monat', fs.monthCount]);
           if (fs.avg) t.push(['Ø Bewertung', `${String(fs.avg).replace('.', ',')} ★`]);
-          if (fs.minutes) t.push(['Geschaute Minuten', num(fs.minutes)]);
+          if (fs.minutes) t.push(['Geschaute Stunden', `~ ${num(Math.round(fs.minutes / 60))}`]);
           return t;
         }
       },
@@ -453,7 +453,7 @@
           const t = [['Anime', num(st.anime)]];
           if (st.episodes) t.push(['Folgen', num(st.episodes)]);
           if (st.avg) t.push(['Ø Bewertung', `${String(st.avg).replace('.', ',')} ★`]);
-          if (st.minutes) t.push(['Geschaute Minuten', `~ ${num(st.minutes)}`]);
+          if (st.minutes) t.push(['Geschaute Stunden', `~ ${num(Math.round(st.minutes / 60))}`]);
           return t;
         }
       }
