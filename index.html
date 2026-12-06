@@ -43,6 +43,16 @@
   <nav class="channels" id="channels" aria-label="Meine Kanäle"></nav>
 </header>
 
+<nav class="jump" id="jump" aria-label="Bereiche der Seite">
+  <div class="jump-in">
+    <a href="#twitch" data-target="twitch">Twitch<span class="jump-live" id="jumpLive" hidden><span class="visually-hidden">(gerade live)</span></span></a>
+    <a href="#neueste" data-target="neueste">Uploads</a>
+    <a href="#raetsel" data-target="raetsel">Rätsel</a>
+    <a href="#bewertungen" data-target="bewertungen">Reviews</a>
+    <a href="#business" data-target="business" class="jump-biz">Business</a>
+  </div>
+</nav>
+
 <main>
   <section class="band twitch" id="twitch" aria-labelledby="twitchTitle">
     <div class="wrap">
@@ -71,7 +81,7 @@
     </div>
   </section>
 
-  <section class="band" aria-labelledby="upTitle">
+  <section class="band" id="neueste" aria-labelledby="upTitle">
     <div class="wrap">
       <h2 id="upTitle">Neueste Uploads</h2>
       <div class="uploads" id="uploads"></div>
@@ -113,7 +123,7 @@
     </div>
   </section>
 
-  <section class="band films-band" aria-labelledby="filmTitle">
+  <section class="band films-band" id="bewertungen" aria-labelledby="filmTitle">
     <div class="wrap">
       <div class="row-head">
         <h2 id="filmTitle">Meine Reviews</h2>
@@ -165,5 +175,6 @@
 
 <script src="app.js"></script>
 <script src="puzzle.js" defer></script>
+<script src="nav.js" defer></script>
 </body>
 </html>
