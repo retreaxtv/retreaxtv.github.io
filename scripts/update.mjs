@@ -460,6 +460,45 @@ async function games(cfg) {
       spoiler: !!(rv && rv.containsSpoilers)
     });
   }
+  // Ganze Spielesammlung: Die Seite /games liefert die Liste nur mit Status-Filter direkt mit,
+  // darum jeden Status einzeln abrufen (das Tagebuch zeigt nur die neuesten 30 Einträge).
+  const gamesPage = nextData(await get(`${base}/games`));
+  const statuses = Object.keys(JSON.parse(gamesPage.match(/"statuses":(\{[^}]*\})/)?.[1] || '{}'));
+  for (const st of statuses) {
+    let page;
+    try { page = nextData(await get(`${base}/games?status=${encodeURIComponent(st)}`)); }
+    catch (e) { warn(`Spiele (${st}): ${e.message}`); continue; }
+    const items = initialItems(page);
+    const total = Number(page.match(/"resultCount":(\d+)/)?.[1]) || 0;
+    if (total > items.length) warn(`Spiele (${st}): nur ${items.length} von ${total} geladen`);
+    for (const g of items) {
+      const known = list.find((x) => x.slug === g.slug);
+      const rating = typeof g.rating === 'number' ? g.rating / 2 : null;
+      if (known) {
+        known.rating ??= rating;
+        known.liked ||= !!g.liked;
+        known.done ||= st === 'finished';
+        known.hours ||= Number(g.hours) || null;
+        continue;
+      }
+      seen.add(g.slug);
+      list.push({
+        slug: g.slug,
+        title: g.name,
+        year: g.releaseYear ? String(g.releaseYear) : '',
+        rating,
+        liked: !!g.liked,
+        done: st === 'finished',
+        hours: Number(g.hours) || null,
+        watched: null,
+        url: `https://pileof.games/games/${g.slug}`,
+        cover: g.coverImageId || '',
+        text: '',
+        spoiler: false
+      });
+    }
+  }
+
   // Cover lokal speichern
   await mkdir(THUMBS, { recursive: true });
   for (const g of list) {
@@ -475,7 +514,7 @@ async function games(cfg) {
   return {
     recent: clean.slice(0, count),
     all: clean,
-    top: [...rated].sort((a, b) => b.rating - a.rating || Date.parse(b.watched) - Date.parse(a.watched)).slice(0, count),
+    top: [...rated].sort((a, b) => b.rating - a.rating || (Date.parse(b.watched) || 0) - (Date.parse(a.watched) || 0)).slice(0, count),
     stats: {
       entries: num(/([\d,.]+) entries/),
       hours: num(/([\d,.]+) hours/),
