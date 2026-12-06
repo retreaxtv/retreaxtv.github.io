@@ -33,6 +33,34 @@
   };
   const clock = (s) => [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((n) => String(n).padStart(2, '0')).join(':');
 
+  // Anime-Seasons einer Reihe zu einem Eintrag zusammenfassen ("Haikyu!! 2nd Season", "Haikyu!! To the Top" → "Haikyu!!").
+  // Geraten wird die Reihe; jede Season davon zählt als richtig.
+  const baseTitle = (t) => {
+    let s = String(t || '').replace(/\s*(?:\d+(?:st|nd|rd|th)[\s-]*(?:season|cour)|season\s*\d+|part\s*\d+|final season)\b.*$/i, '').trim();
+    const cut = s.replace(/\s+(?:[ivx]+|\d+)$/i, '').trim();
+    return cut || s || String(t || '');
+  };
+  function animeGroups(list) {
+    const items = list.filter((x) => x && x.title).map((x) => ({ x, key: norm(baseTitle(x.title)) }))
+      .sort((a, b) => a.key.length - b.key.length);
+    const groups = [];
+    for (const it of items) {
+      // gleiche Reihe, wenn der kürzere Name am Wortanfang im längeren steckt
+      const g = groups.find((gr) => it.key === gr.key || it.key.startsWith(gr.key + ' '));
+      if (g) g.items.push(it.x); else groups.push({ key: it.key, items: [it.x] });
+    }
+    return groups.map((g) => {
+      const rep = [...g.items].sort((a, b) => norm(a.title).length - norm(b.title).length)[0]; // meist die erste Season
+      const poster = rep.poster || (g.items.find((x) => x.poster) || {}).poster;
+      if (!poster) return null;
+      return {
+        title: baseTitle(rep.title), alt: rep.alt ? baseTitle(rep.alt) : '',
+        answers: g.items.flatMap((x) => [x.title, x.alt]).filter(Boolean),
+        year: rep.year || '', rating: rep.rating || null, url: rep.url || '', poster, kind: 'anime'
+      };
+    }).filter(Boolean);
+  }
+
   async function pool() {
     const [feed, diary] = await Promise.all([getJSON('data/feed.json', {}), getJSON('data/letterboxd-diary.json', { entries: [] })]);
     const out = [];
@@ -42,7 +70,7 @@
     add(diary.entries, 'film');
     add(feed.series && feed.series.all, 'series');
     add(feed.games && feed.games.all, 'game');
-    add(feed.anime && feed.anime.all, 'anime');
+    out.push(...animeGroups((feed.anime && feed.anime.all) || []));
     // Jeder Titel nur einmal
     const seen = new Set();
     return out.filter((x) => { const k = x.kind + '|' + norm(x.title); if (seen.has(k)) return false; seen.add(k); return true; });
@@ -65,7 +93,10 @@
     const canvas = $('pzCanvas');
     const ctx = canvas.getContext('2d');
     const small = document.createElement('canvas');
-    const titles = [...new Map(list.flatMap((x) => [x.title, x.alt].filter(Boolean).map((t) => [norm(t), t]))).values()];
+    // Vorschläge: Titel plus Originaltitel; fast gleiche Schreibweisen ("Haikyu!!" / "Haikyuu!!") nur einmal
+    const squash = (t) => norm(t).replace(/\s/g, '').replace(/(.)\1+/g, '$1');
+    const similar = (a, b) => { const x = squash(a), y = squash(b); return x.startsWith(y) || y.startsWith(x); };
+    const titles = [...new Map(list.flatMap((x) => [x.title, x.alt && !similar(x.alt, x.title) ? x.alt : ''].filter(Boolean).map((t) => [norm(t), t]))).values()];
     const stats = () => store.get('pzStats', { played: 0, wins: 0, streak: 0, best: 0, last: '', dist: [0, 0, 0, 0, 0, 0] });
 
     // Aktuelles Rätsel
@@ -211,7 +242,7 @@
 
     const guess = (type, text) => {
       if (state.done) return;
-      const right = type === 'guess' && [answer.title, answer.alt].some((t) => t && norm(t) === norm(text));
+      const right = type === 'guess' && [answer.title, answer.alt, ...(answer.answers || [])].some((t) => t && norm(t) === norm(text));
       state.guesses.push({ type: right ? 'right' : type === 'skip' ? 'skip' : 'wrong', text });
       if (right) finish(true);
       else if (state.guesses.length >= MAX) finish(false);
