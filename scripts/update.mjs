@@ -525,6 +525,63 @@ async function games(cfg) {
   };
 }
 
+// MyAnimeList: öffentliche Animeliste (ohne "Plan to Watch"), neueste Änderungen und Bestbewertete.
+async function anime(cfg) {
+  const user = cfg.anime?.user;
+  if (!user) return null;
+  const raw = [];
+  for (let off = 0; off < 3000; off += 300) {
+    const page = JSON.parse(await get(`https://myanimelist.net/animelist/${encodeURIComponent(user)}/load.json?status=7&offset=${off}`));
+    raw.push(...page);
+    if (page.length < 300) break;
+  }
+  if (!raw.length) throw new Error('Liste leer oder privat');
+  // 1 schaut gerade, 2 gesehen, 3 pausiert, 4 abgebrochen, 6 geplant (weggelassen)
+  const STATUS = { 1: 'Schaut gerade', 3: 'Pausiert', 4: 'Abgebrochen' };
+  const yy = new Date().getFullYear() % 100;
+  const year = (s) => { const m = /(\d{2})$/.exec(s || ''); if (!m) return ''; const n = +m[1]; return String(n > yy + 1 ? 1900 + n : 2000 + n); };
+  const seen = raw.filter((a) => a.status !== 6).sort((a, b) => b.updated_at - a.updated_at);
+  await mkdir(THUMBS, { recursive: true });
+  const have = new Set(await readdir(THUMBS));
+  const list = [];
+  for (const a of seen) {
+    const name = `anime-${a.anime_id}.jpg`;
+    let poster = '';
+    if (have.has(name)) poster = `data/thumbs/${name}`;
+    else if (a.anime_image_path) {
+      // Größeres Bild ohne die verkleinernde "/r/192x272"-Variante
+      const src = a.anime_image_path.replace(/\/r\/\d+x\d+/, '').replace(/\?.*$/, '');
+      try { await writeFile(join(THUMBS, name), await get(src, 'buffer')); poster = `data/thumbs/${name}`; }
+      catch (e) { warn('Anime-Bild: ' + e.message); }
+    }
+    list.push({
+      title: a.anime_title_eng || a.anime_title,
+      alt: a.anime_title_eng && a.anime_title_eng !== a.anime_title ? a.anime_title : '',
+      year: year(a.anime_start_date_string),
+      rating: a.score ? a.score / 2 : null, // MAL bewertet mit 1–10, die Seite zeigt Sterne bis 5
+      done: a.status === 2,
+      state: STATUS[a.status] || '',
+      eps: a.status === 2 ? a.anime_num_episodes || a.num_watched_episodes || null : a.num_watched_episodes || null,
+      watched: a.updated_at ? new Date(a.updated_at * 1000).toISOString() : null,
+      url: 'https://myanimelist.net' + a.anime_url,
+      poster
+    });
+  }
+  const rated = list.filter((x) => x.rating);
+  const count = cfg.anime?.count || 6;
+  return {
+    recent: list.slice(0, count),
+    all: list,
+    top: [...rated].sort((a, b) => b.rating - a.rating || Date.parse(b.watched) - Date.parse(a.watched)).slice(0, count),
+    stats: {
+      anime: list.length,
+      done: list.filter((x) => x.done).length,
+      episodes: seen.reduce((s, a) => s + (a.num_watched_episodes || (a.status === 2 ? a.anime_num_episodes : 0) || 0), 0),
+      avg: rated.length ? Math.round(rated.reduce((s, x) => s + x.rating, 0) / rated.length * 10) / 10 : null
+    }
+  };
+}
+
 const cfg = JSON.parse(await readFile(CONFIG, 'utf8'));
 let old = {};
 try { old = JSON.parse(await readFile(OUT, 'utf8')); } catch {}
@@ -568,11 +625,17 @@ try {
   if (g) { feed.games = g; console.log('✓ Games: ' + g.recent.length); }
 } catch (e) { warn('Games: ' + e.message + ' (alter Stand bleibt)'); if (old.games) feed.games = old.games; }
 
+// Anime von MyAnimeList
+try {
+  const a = await anime(cfg);
+  if (a) { feed.anime = a; console.log('✓ Anime: ' + a.all.length); }
+} catch (e) { warn('Anime: ' + e.message + ' (alter Stand bleibt)'); if (old.anime) feed.anime = old.anime; }
+
 // Alte gespeicherte Bilder löschen, die nicht mehr gebraucht werden
 try {
   const used = JSON.stringify(feed);
   for (const f of await readdir(THUMBS)) {
-    if (/^(ig|tiktok|twitch-offline|story|game|clip)-/.test(f) && !used.includes(`data/thumbs/${f}`)) await unlink(join(THUMBS, f));
+    if (/^(ig|tiktok|twitch-offline|story|game|anime|clip)-/.test(f) && !used.includes(`data/thumbs/${f}`)) await unlink(join(THUMBS, f));
   }
 } catch {}
 

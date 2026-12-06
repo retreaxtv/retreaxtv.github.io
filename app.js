@@ -397,6 +397,8 @@
     const lb = cfg.letterboxd || {};
     const pog = cfg.games || {};
     const g = feed.games || null;
+    const an = feed.anime || null;
+    const mal = cfg.anime || {};
     const fs = feed.lbStats;
     const num = (x) => Number(x).toLocaleString('de-DE');
     const kinds = {
@@ -437,6 +439,23 @@
           if (st.likes) t.push(['Mit Herz', `${st.likes} ♥`]);
           return t;
         }
+      },
+      anime: {
+        lists: { recent: (an && an.recent) || [], top: (an && an.top) || [] },
+        all: async () => (an && an.all) || [],
+        placeholder: 'Anime suchen…',
+        link: mal.user ? `https://myanimelist.net/animelist/${encodeURIComponent(mal.user)}` : '',
+        linkText: 'Meine Animeliste',
+        site: 'MyAnimeList',
+        tiles: () => {
+          const st = an && an.stats;
+          if (!st) return [];
+          const t = [['Anime', num(st.anime)]];
+          if (st.episodes) t.push(['Folgen', num(st.episodes)]);
+          if (st.avg) t.push(['Ø Bewertung', `${String(st.avg).replace('.', ',')} ★`]);
+          if (st.done) t.push(['Fertig geschaut', num(st.done)]);
+          return t;
+        }
       }
     };
     const saved = (k, def) => { try { return localStorage.getItem(k) || def; } catch { return def; } };
@@ -460,6 +479,7 @@
       $('lbLinkText').textContent = k.linkText;
       $('lbDots').hidden = kind !== 'films';
       $('pogIcon').hidden = kind !== 'games';
+      $('malIcon').hidden = kind !== 'anime';
       const tiles = k.tiles();
       const el = $('lbStats');
       el.innerHTML = tiles.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
@@ -478,7 +498,7 @@
       if (mine !== kind || $('rvSearch').value.trim().toLocaleLowerCase('de') !== q) return;
       const seen = new Set();
       const hits = cache[mine]
-        .filter((r) => String(r.title || '').toLocaleLowerCase('de').includes(q))
+        .filter((r) => (String(r.title || '') + ' ' + String(r.alt || '')).toLocaleLowerCase('de').includes(q))
         .sort((a, b) => (Date.parse(b.watched) || 0) - (Date.parse(a.watched) || 0))
         .filter((r) => { const key = r.title + '|' + r.year; if (seen.has(key)) return false; seen.add(key); return true; })
         .slice(0, 30);
@@ -490,8 +510,9 @@
     };
     $('rvSearch').addEventListener('input', draw);
     $('rvSearch').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.target.value = ''; draw(); } });
-    // Umschalter Filme/Games nur, wenn es Games gibt
-    if (kinds.games.lists.recent.length) {
+    // Umschalter nur mit mehr als einer Art; Knöpfe ohne Inhalt ausblenden
+    for (const b of document.querySelectorAll('#rvKind button')) b.hidden = !kinds[b.dataset.kind].lists.recent.length;
+    if (kinds.games.lists.recent.length || kinds.anime.lists.recent.length) {
       $('rvKind').hidden = false;
       $('rvKind').addEventListener('click', (e) => {
         const b = e.target.closest('button'); if (!b) return;
@@ -517,7 +538,7 @@
         </div>
         <div class="rv-body">
           <h3>${esc(r.title)} <span class="year">${esc(r.year)}</span>${site !== 'Pile of Games' && isNew(r.watched) ? ' <span class="new inline">Neu</span>' : ''}</h3>
-          <p class="meta">${stars(r.rating)}${r.liked ? '<span class="heart" aria-label="Gefällt mir">♥</span>' : ''}${r.rewatch ? '<span class="pill">Rewatch</span>' : ''}${r.done ? '<span class="pill">Durchgespielt</span>' : ''}${r.hours ? `<span class="pill hours">${Number(r.hours).toLocaleString('de-DE')} Std.</span>` : ''}${site === 'Pile of Games' ? '' : `<span class="when">${esc(ago(r.watched))}</span>`}</p>
+          <p class="meta">${stars(r.rating)}${r.liked ? '<span class="heart" aria-label="Gefällt mir">♥</span>' : ''}${r.rewatch ? '<span class="pill">Rewatch</span>' : ''}${r.done ? `<span class="pill">${site === 'MyAnimeList' ? 'Fertig geschaut' : 'Durchgespielt'}</span>` : ''}${r.state ? `<span class="pill">${esc(r.state)}</span>` : ''}${r.eps ? `<span class="pill hours">${Number(r.eps).toLocaleString('de-DE')} ${r.eps === 1 ? 'Folge' : 'Folgen'}</span>` : ''}${r.hours ? `<span class="pill hours">${Number(r.hours).toLocaleString('de-DE')} Std.</span>` : ''}${site === 'Pile of Games' ? '' : `<span class="when">${esc(ago(r.watched))}</span>`}</p>
           ${r.spoiler
             ? `<p class="spoiler">Enthält Spoiler – auf ${esc(site)} lesen</p>`
             : r.text ? `<p class="rv-text">${esc(r.text)}</p>` : ''}
