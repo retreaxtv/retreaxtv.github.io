@@ -399,6 +399,8 @@
     const g = feed.games || null;
     const an = feed.anime || null;
     const mal = cfg.anime || {};
+    const sr = feed.series || null;
+    const trakt = cfg.series || {};
     const fs = feed.lbStats;
     const num = (x) => Number(x).toLocaleString('de-DE');
     const kinds = {
@@ -437,6 +439,23 @@
           if (st.hours) t.push(['Gespielt', `~ ${num(st.hours)} Std.`]);
           if (st.avg) t.push(['Ø Bewertung', `${String(st.avg).replace('.', ',')} ★`]);
           if (st.likes) t.push(['Mit Herz', `${st.likes} ♥`]);
+          return t;
+        }
+      },
+      series: {
+        lists: { recent: (sr && sr.recent) || [], top: (sr && sr.top) || [] },
+        all: async () => (sr && sr.all) || [],
+        placeholder: 'Serie suchen…',
+        link: trakt.user ? `https://trakt.tv/users/${encodeURIComponent(trakt.user)}` : '',
+        linkText: 'Mein Trakt',
+        site: 'Trakt',
+        tiles: () => {
+          const st = sr && sr.stats;
+          if (!st) return [];
+          const t = [['Serien', num(st.series)]];
+          if (st.episodes) t.push(['Folgen', num(st.episodes)]);
+          if (st.avg) t.push(['Ø Bewertung', `${String(st.avg).replace('.', ',')} ★`]);
+          if (st.minutes) t.push(['Geschaute Stunden', `~ ${num(Math.round(st.minutes / 60))}`]);
           return t;
         }
       },
@@ -480,6 +499,7 @@
       $('lbDots').hidden = kind !== 'films';
       $('pogIcon').hidden = kind !== 'games';
       $('malIcon').hidden = kind !== 'anime';
+      $('traktIcon').hidden = kind !== 'series';
       const tiles = k.tiles();
       const el = $('lbStats');
       el.innerHTML = tiles.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
@@ -512,7 +532,7 @@
     $('rvSearch').addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.target.value = ''; draw(); } });
     // Umschalter nur mit mehr als einer Art; Knöpfe ohne Inhalt ausblenden
     for (const b of document.querySelectorAll('#rvKind button')) b.hidden = !kinds[b.dataset.kind].lists.recent.length;
-    if (kinds.games.lists.recent.length || kinds.anime.lists.recent.length) {
+    if (['games', 'anime', 'series'].some((x) => kinds[x].lists.recent.length)) {
       $('rvKind').hidden = false;
       $('rvKind').addEventListener('click', (e) => {
         const b = e.target.closest('button'); if (!b) return;
@@ -538,7 +558,7 @@
         </div>
         <div class="rv-body">
           <h3>${esc(r.title)} <span class="year">${esc(r.year)}</span>${site !== 'Pile of Games' && isNew(r.watched) ? ' <span class="new inline">Neu</span>' : ''}</h3>
-          <p class="meta">${stars(r.rating)}${r.liked ? '<span class="heart" aria-label="Gefällt mir">♥</span>' : ''}${r.rewatch ? '<span class="pill">Rewatch</span>' : ''}${r.done ? `<span class="pill">${site === 'MyAnimeList' ? 'Fertig geschaut' : 'Durchgespielt'}</span>` : ''}${r.state ? `<span class="pill">${esc(r.state)}</span>` : ''}${r.eps ? `<span class="pill hours">${Number(r.eps).toLocaleString('de-DE')} ${r.eps === 1 ? 'Folge' : 'Folgen'}</span>` : ''}${r.hours ? `<span class="pill hours">${Number(r.hours).toLocaleString('de-DE')} Std.</span>` : ''}${site === 'Pile of Games' ? '' : `<span class="when">${esc(ago(r.watched))}</span>`}</p>
+          <p class="meta">${stars(r.rating)}${r.liked ? '<span class="heart" aria-label="Gefällt mir">♥</span>' : ''}${r.rewatch ? '<span class="pill">Rewatch</span>' : ''}${r.done ? `<span class="pill">${site === 'Pile of Games' ? 'Durchgespielt' : 'Fertig geschaut'}</span>` : ''}${r.state ? `<span class="pill">${esc(r.state)}</span>` : ''}${r.eps ? `<span class="pill hours">${Number(r.eps).toLocaleString('de-DE')} ${r.eps === 1 ? 'Folge' : 'Folgen'}</span>` : ''}${r.hours ? `<span class="pill hours">${Number(r.hours).toLocaleString('de-DE')} Std.</span>` : ''}${site === 'Pile of Games' ? '' : `<span class="when">${esc(ago(r.watched))}</span>`}</p>
           ${r.spoiler
             ? `<p class="spoiler">Enthält Spoiler – auf ${esc(site)} lesen</p>`
             : r.text ? `<p class="rv-text">${esc(r.text)}</p>` : ''}

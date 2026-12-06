@@ -607,6 +607,87 @@ async function anime(cfg) {
   };
 }
 
+// Trakt: gesehene und bewertete Serien vom öffentlichen Profil (braucht nur den Client-ID-Schlüssel der App).
+async function series(cfg) {
+  const user = cfg.series?.user;
+  const key = (process.env.TRAKT_CLIENT_ID || '').trim();
+  if (!user) return null;
+  if (!key) { console.log('  (kein TRAKT_CLIENT_ID gesetzt, Serien werden übersprungen)'); return null; }
+  const api = async (path) => {
+    const r = await fetch('https://api.trakt.tv' + path, {
+      headers: { 'content-type': 'application/json', 'trakt-api-version': '2', 'trakt-api-key': key, 'user-agent': 'retreax-website/1.0' }
+    });
+    if (r.status === 401 || r.status === 403) throw new Error(`Trakt ${r.status}: Profil privat oder Schlüssel falsch`);
+    if (!r.ok) throw new Error(`Trakt ${r.status} bei ${path}`);
+    return r.json();
+  };
+  const u = encodeURIComponent(user);
+  const [watched, ratings, stats] = await Promise.all([
+    api(`/users/${u}/watched/shows?extended=full,images`),
+    api(`/users/${u}/ratings/shows?extended=full,images`),
+    api(`/users/${u}/stats`).catch(() => null)
+  ]);
+  const shows = new Map();
+  const entry = (show) => {
+    const id = show.ids?.trakt;
+    if (!shows.has(id)) shows.set(id, { show, rating: null, rated: null, eps: 0, last: null });
+    return shows.get(id);
+  };
+  for (const w of watched || []) {
+    const e = entry(w.show);
+    e.eps = (w.seasons || []).filter((s) => s.number > 0).reduce((n, s) => n + (s.episodes || []).length, 0);
+    e.last = w.last_watched_at || null;
+  }
+  for (const r of ratings || []) {
+    const e = entry(r.show);
+    e.rating = r.rating;
+    e.rated = r.rated_at || null;
+  }
+  await mkdir(THUMBS, { recursive: true });
+  const have = new Set(await readdir(THUMBS));
+  const list = [];
+  for (const [id, e] of shows) {
+    const s = e.show;
+    let poster = '';
+    const img = s.images?.poster?.[0];
+    if (img) {
+      const ext = /\.webp$/i.test(img) ? 'webp' : 'jpg';
+      const name = `serie-${id}.${ext}`;
+      if (have.has(name)) poster = `data/thumbs/${name}`;
+      else {
+        try { await writeFile(join(THUMBS, name), await get(/^https?:/.test(img) ? img : 'https://' + img, 'buffer')); poster = `data/thumbs/${name}`; }
+        catch (err) { warn('Serien-Bild: ' + err.message); }
+      }
+    }
+    const aired = s.aired_episodes || 0;
+    list.push({
+      title: s.title,
+      year: s.year ? String(s.year) : '',
+      rating: e.rating ? e.rating / 2 : null, // Trakt bewertet mit 1–10, die Seite zeigt Sterne bis 5
+      done: !!aired && e.eps >= aired && s.status === 'ended',
+      state: '',
+      eps: e.eps || null,
+      watched: [e.last, e.rated].filter(Boolean).sort().at(-1) || null,
+      url: `https://trakt.tv/shows/${s.ids?.slug || id}`,
+      poster
+    });
+  }
+  list.sort((a, b) => (Date.parse(b.watched) || 0) - (Date.parse(a.watched) || 0));
+  const rated = list.filter((x) => x.rating);
+  const count = cfg.series?.count || 6;
+  return {
+    recent: list.slice(0, count),
+    all: list,
+    top: [...rated].sort((a, b) => b.rating - a.rating || (Date.parse(b.watched) || 0) - (Date.parse(a.watched) || 0)).slice(0, count),
+    stats: {
+      series: list.length,
+      episodes: stats?.episodes?.watched || list.reduce((n, x) => n + (x.eps || 0), 0),
+      minutes: stats?.episodes?.minutes || 0,
+      avg: rated.length ? Math.round(rated.reduce((s, x) => s + x.rating, 0) / rated.length * 10) / 10 : null
+    }
+  };
+}
+
 const cfg = JSON.parse(await readFile(CONFIG, 'utf8'));
 let old = {};
 try { old = JSON.parse(await readFile(OUT, 'utf8')); } catch {}
@@ -656,11 +737,18 @@ try {
   if (a) { feed.anime = a; console.log('✓ Anime: ' + a.all.length); }
 } catch (e) { warn('Anime: ' + e.message + ' (alter Stand bleibt)'); if (old.anime) feed.anime = old.anime; }
 
+// Serien von Trakt
+try {
+  const s = await series(cfg);
+  if (s) { feed.series = s; console.log('✓ Serien: ' + s.all.length); }
+  else if (old.series) feed.series = old.series;
+} catch (e) { warn('Serien: ' + e.message + ' (alter Stand bleibt)'); if (old.series) feed.series = old.series; }
+
 // Alte gespeicherte Bilder löschen, die nicht mehr gebraucht werden
 try {
   const used = JSON.stringify(feed);
   for (const f of await readdir(THUMBS)) {
-    if (/^(ig|tiktok|twitch-offline|story|game|anime|clip)-/.test(f) && !used.includes(`data/thumbs/${f}`)) await unlink(join(THUMBS, f));
+    if (/^(ig|tiktok|twitch-offline|story|game|anime|serie|clip)-/.test(f) && !used.includes(`data/thumbs/${f}`)) await unlink(join(THUMBS, f));
   }
 } catch {}
 
