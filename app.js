@@ -21,7 +21,7 @@
     catch { return ''; }
   };
   // "Neu"-Schild für alles aus den letzten 4 Tagen
-  const isNew = (iso) => { const t = Date.parse(iso); return !isNaN(t) && Date.now() - t < 4 * 864e5; };
+  const isNew = (iso) => { const t = Date.parse(iso); return !isNaN(t) && Date.now() - t < 2 * 864e5; };
   const ago = (iso) => {
     if (!iso) return '';
     const d = new Date(iso); if (isNaN(d)) return '';
