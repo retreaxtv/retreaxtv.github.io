@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T14:56:13.899Z",
+  "updated": "2026-12-06T15:08:07.288Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -2302,9 +2302,9 @@
         "title": "Arcane",
         "year": "2021",
         "rating": 5,
-        "done": false,
+        "done": true,
         "state": "",
-        "eps": null,
+        "eps": 18,
         "watched": "2026-12-06T14:48:24.000Z",
         "url": "https://trakt.tv/shows/arcane",
         "poster": "data/thumbs/serie-154164.webp"
@@ -2315,9 +2315,9 @@
         "title": "Arcane",
         "year": "2021",
         "rating": 5,
-        "done": false,
+        "done": true,
         "state": "",
-        "eps": null,
+        "eps": 18,
         "watched": "2026-12-06T14:48:24.000Z",
         "url": "https://trakt.tv/shows/arcane",
         "poster": "data/thumbs/serie-154164.webp"
@@ -2328,9 +2328,9 @@
         "title": "Arcane",
         "year": "2021",
         "rating": 5,
-        "done": false,
+        "done": true,
         "state": "",
-        "eps": null,
+        "eps": 18,
         "watched": "2026-12-06T14:48:24.000Z",
         "url": "https://trakt.tv/shows/arcane",
         "poster": "data/thumbs/serie-154164.webp"
@@ -2338,9 +2338,14 @@
     ],
     "stats": {
       "series": 1,
-      "episodes": 0,
+      "episodes": 18,
       "minutes": 0,
-      "avg": 5
+      "avg": 5,
+      "src": {
+        "watched": 1,
+        "history": 18,
+        "ratings": 1
+      }
     }
   }
 }
