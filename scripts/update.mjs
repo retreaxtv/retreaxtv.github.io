@@ -655,6 +655,14 @@ async function series(cfg) {
     if (!img && !have.has(`serie-${id}.webp`) && !have.has(`serie-${id}.jpg`)) {
       try { img = pick((await api(`/shows/${s.ids?.slug || id}?extended=images`)).images); }
       catch (err) { warn('Serien-Bild: ' + err.message); }
+      // Ersatz: TVmaze (frei, ohne Schlüssel) über die IMDb- oder TheTVDB-Nummer
+      for (const [k, v] of [['imdb', s.ids?.imdb], ['thetvdb', s.ids?.tvdb]]) {
+        if (img || !v) continue;
+        try {
+          const r = await fetch(`https://api.tvmaze.com/lookup/shows?${k}=${encodeURIComponent(v)}`, { headers: { 'user-agent': 'retreax-website/1.0' } });
+          if (r.ok) img = (await r.json()).image?.medium || '';
+        } catch {}
+      }
     }
     if (!img) {
       const known = [`serie-${id}.webp`, `serie-${id}.jpg`].find((n) => have.has(n));
