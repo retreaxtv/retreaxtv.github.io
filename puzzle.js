@@ -6,6 +6,7 @@
   const MAX = 6;
   const PIXELS = [44, 32, 23, 16, 11, 7]; // Blockgröße je Versuch (kleiner = schärfer)
   const START = '2026-12-06'; // Rätsel Nr. 1
+  const SEED = 'b'; // ändern, um alle Rätsel neu auszulosen
   const ARCHIVE_DAYS = 30; // so viele vergangene Rätsel lassen sich nachspielen
   const KIND = { film: 'Film', series: 'Serie', game: 'Game', anime: 'Anime' };
   const MARK = { wrong: '🟥', skip: '⬛', right: '🟩' };
@@ -51,7 +52,7 @@
   // Neue Einträge verschieben die Auswahl so nur selten.
   const pick = (list, day, skip) => list
     .filter((x) => !skip.has(x.poster))
-    .reduce((best, x) => { const h = hash(day + '|' + x.kind + '|' + x.title); return !best || h < best.h ? { x, h } : best; }, null)?.x;
+    .reduce((best, x) => { const h = hash(SEED + '|' + day + '|' + x.kind + '|' + x.title); return !best || h < best.h ? { x, h } : best; }, null)?.x;
 
   const loadImg = (src) => new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = src; });
 
