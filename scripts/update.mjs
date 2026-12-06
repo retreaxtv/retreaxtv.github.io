@@ -664,6 +664,8 @@ async function series(cfg) {
   }
   for (const [e, set] of fromHistory) if (set.size > e.eps) e.eps = set.size;
   const histMinutes = [...runtime.values()].reduce((n, m) => n + m, 0);
+  // Wie viele Einträge Trakt je Quelle gemeldet hat (zur Fehlersuche, wird nicht angezeigt)
+  const src = { watched: (watched || []).length, history: history.length, ratings: (ratings || []).length, at: new Date().toISOString() };
   for (const r of ratings || []) {
     const e = entry(r.show);
     e.rating = r.rating;
@@ -729,6 +731,7 @@ async function series(cfg) {
       series: list.length,
       episodes: stats?.episodes?.watched || list.reduce((n, x) => n + (x.eps || 0), 0),
       minutes: Math.max(stats?.episodes?.minutes || 0, histMinutes),
+      src,
       avg: rated.length ? Math.round(rated.reduce((s, x) => s + x.rating, 0) / rated.length * 10) / 10 : null
     }
   };
