@@ -47,7 +47,7 @@
   <div class="jump-in">
     <a href="#twitch" data-target="twitch">Twitch<span class="jump-live" id="jumpLive" hidden><span class="visually-hidden">(gerade live)</span></span></a>
     <a href="#neueste" data-target="neueste">Uploads</a>
-    <a href="#raetsel" data-target="raetsel">Rätsel</a>
+    <a href="#raetsel" data-target="raetsel">Spiele</a>
     <a href="#bewertungen" data-target="bewertungen">Reviews</a>
     <a href="#business" data-target="business" class="jump-biz">Kontakt</a>
   </div>
@@ -91,9 +91,14 @@
   <section class="band puzzle-band" id="raetsel" aria-labelledby="pzTitle" hidden>
     <div class="wrap">
       <div class="row-head">
-        <h2 id="pzTitle">Tägliches Cover-Rätsel</h2>
+        <h2 id="pzTitle">Minispiele</h2>
         <span class="pz-head"><span class="pz-no" id="pzNo"></span><button type="button" class="btn ghost pz-back" id="pzBack" hidden>Zurück zu heute</button></span>
       </div>
+      <div class="seg kind gm-tabs" id="gmTabs" role="group" aria-label="Spiel wählen" hidden>
+        <button type="button" data-game="cover" aria-pressed="true">Cover-Rätsel</button>
+        <button type="button" data-game="hl" aria-pressed="false">Höher oder Tiefer</button>
+      </div>
+      <div id="gmCover">
       <div class="pz">
         <div class="pz-cover"><canvas id="pzCanvas" width="300" height="450" role="img" aria-label="Verpixeltes Cover"></canvas></div>
         <div class="pz-side">
@@ -120,6 +125,8 @@
         <h3>Verpasste Rätsel</h3>
         <ul class="pz-days" id="pzArchiveList"></ul>
       </div>
+      </div>
+      <div class="hl" id="gmHL" hidden></div>
     </div>
   </section>
 
@@ -176,6 +183,7 @@
 
 <script src="app.js"></script>
 <script src="puzzle.js" defer></script>
+<script src="hl.js" defer></script>
 <script src="nav.js" defer></script>
 </body>
 </html>

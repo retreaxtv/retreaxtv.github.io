@@ -87,7 +87,7 @@
   async function init() {
     const section = $('raetsel');
     if (!section) return;
-    const list = await pool();
+    const list = await (window.rxPool = pool());
     if (list.length < 10) return; // zu wenig Cover für ein Rätsel
 
     const canvas = $('pzCanvas');

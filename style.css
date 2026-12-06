@@ -386,3 +386,33 @@ body.cinema .jump{display:none}
 .rv-more{display:block;margin:18px auto 0;min-height:44px;padding:10px 22px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
 .rv-more:hover{border-color:var(--bulb);color:var(--bulb)}
 .rv-more[hidden]{display:none}
+/* Minispiele: Umschaltung und "Höher oder Tiefer" */
+.gm-tabs{margin-bottom:22px}
+.gm-tabs[hidden],#gmCover[hidden],.hl[hidden]{display:none}
+.hl{max-width:540px}
+.hl-score{display:flex;gap:10px;margin:0 0 16px}
+.hl-score span{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 14px;color:var(--soft);font-size:14px}
+.hl-score b{color:var(--ink);font:800 22px/1 "Big Shoulders Display",sans-serif;margin-left:6px}
+.hl-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(10px,3vw,24px);align-items:center}
+.hl-card{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.hl-img{display:block;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:var(--bg2);box-shadow:0 0 0 2px var(--line),0 14px 30px -12px #000c;transition:box-shadow .25s}
+.hl-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hl-card.r .hl-img{box-shadow:0 0 0 3px var(--bulb),0 14px 30px -12px #000c}
+.hl-card.right .hl-img{box-shadow:0 0 0 3px #00e054,0 14px 30px -12px #000c}
+.hl-card.wrong .hl-img{box-shadow:0 0 0 3px #ff4d6d,0 14px 30px -12px #000c}
+.hl-card figcaption{display:flex;flex-direction:column;gap:6px;min-width:0}
+.hl-card figcaption b{font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.hl-meta{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:14px}
+.hl-rate{min-height:26px;display:flex;align-items:center}
+.hl-rate[data-hidden]{font:800 22px/1 "Big Shoulders Display",sans-serif;color:var(--bulb)}
+.hl-card.right .hl-rate,.hl-card.wrong .hl-rate{animation:hlpop .35s ease}
+@keyframes hlpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.hl-vs{font:800 26px/1 "Big Shoulders Display",sans-serif;color:var(--bulb);opacity:.8}
+.hl-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hl-btn{border:0;font:inherit;font-weight:700;cursor:pointer;flex:1 1 200px;justify-content:center}
+.hl-btn[data-pick="up"]{background:#00b347}
+.hl-btn[data-pick="down"]{background:#c8304e}
+.hl-btn:disabled{opacity:.5;cursor:default}
+.hl-over{margin-top:16px}
+@media (max-width:600px){.hl-card figcaption b{font-size:15px}.hl-vs{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.hl-card .hl-rate{animation:none}}
