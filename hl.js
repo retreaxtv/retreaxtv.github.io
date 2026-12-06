@@ -1,4 +1,4 @@
-// Minispiel "Höher oder Tiefer": Habe ich das rechte Cover höher oder tiefer bewertet als das linke?
+// Minispiel "Höher oder Tiefer": Habe ich das rechte Cover besser oder schlechter bewertet als das linke?
 // Endlos, bis man falsch liegt. Der Highscore bleibt im Browser. Dazu die Umschaltung zwischen den Minispielen.
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -60,7 +60,7 @@
 
     const render = (msg = '') => {
       box.innerHTML = `
-        <p class="pz-lead">Habe ich <b>${esc(right.title)}</b> höher oder tiefer bewertet als <b>${esc(left.title)}</b>? Liegst du richtig, geht es weiter.</p>
+        <p class="pz-lead">Habe ich <b>${esc(right.title)}</b> besser oder schlechter bewertet als <b>${esc(left.title)}</b>? Liegst du richtig, geht es weiter.</p>
         <div class="hl-score" aria-live="polite"><span>Punkte <b>${score}</b></span><span>Highscore <b>${best()}</b></span></div>
         <div class="hl-pair">
           ${card(left, false, 'l')}
