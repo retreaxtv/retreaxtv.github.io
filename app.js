@@ -506,9 +506,52 @@
       el.hidden = !tiles.length;
       $('rvSearch').placeholder = k.placeholder;
       const q = $('rvSearch').value.trim().toLocaleLowerCase('de');
-      if (q) return search(q);
+      if (q) { $('rvMore').hidden = true; return search(q); }
+      if (expanded) return drawAll();
       drawReviews((k.lists[sort].length ? k.lists[sort] : k.lists.recent).slice(0, 6), k.site); // "Zuletzt" und "Best bewertet": je 6
+      moreButton();
     };
+
+    // "Alle anzeigen": komplette Liste der gewählten Art, sortiert wie oben gewählt
+    let expanded = false;
+    const NAMES = { films: 'Filme', games: 'Games', series: 'Serien', anime: 'Anime' };
+    const when = (r) => Date.parse(r.logged || r.watched) || 0;
+    // Doppelte (z. B. Rewatches) nur einmal, jeweils der neueste Eintrag
+    const uniq = (list) => {
+      const seen = new Set();
+      return [...list].sort((a, b) => when(b) - when(a))
+        .filter((r) => { const key = r.title + '|' + r.year; if (seen.has(key)) return false; seen.add(key); return true; });
+    };
+    const loadAll = async (which) => { if (!cache[which]) cache[which] = await kinds[which].all(); return cache[which]; };
+    const sorted = (list) => {
+      const u = uniq(list);
+      return sort === 'top' ? u.sort((a, b) => (b.rating || 0) - (a.rating || 0) || when(b) - when(a)) : u;
+    };
+    const moreButton = async () => {
+      const btn = $('rvMore');
+      const mine = kind;
+      const n = uniq(await loadAll(mine)).length;
+      if (mine !== kind || $('rvSearch').value.trim()) return;
+      btn.hidden = n <= 6 && !expanded;
+      btn.textContent = expanded ? 'Weniger anzeigen' : `Alle ${num(n)} ${NAMES[kind]} anzeigen`;
+      btn.setAttribute('aria-expanded', String(expanded));
+    };
+    const drawAll = async () => {
+      const k = kinds[kind];
+      const mine = kind;
+      const list = sorted(await loadAll(mine));
+      if (mine !== kind || !expanded || $('rvSearch').value.trim()) return;
+      drawReviews(list, k.site);
+      moreButton();
+    };
+    $('rvMore').addEventListener('click', () => {
+      expanded = !expanded;
+      draw();
+      // Beim Zuklappen zurück an den Anfang der Reviews, sonst steht man irgendwo weiter unten
+      const sec = $('bewertungen');
+      if (!expanded && sec && sec.getBoundingClientRect().top < 0) sec.scrollIntoView({ behavior: 'smooth' });
+    });
+
     // Suche über alle Einträge der gewählten Art (Titel), neueste zuerst
     const cache = {};
     const search = async (q) => {
@@ -536,7 +579,7 @@
       $('rvKind').hidden = false;
       $('rvKind').addEventListener('click', (e) => {
         const b = e.target.closest('button'); if (!b) return;
-        kind = b.dataset.kind; store('reviewKind', kind); draw();
+        kind = b.dataset.kind; store('reviewKind', kind); expanded = false; draw();
       });
     }
     $('lbSort').addEventListener('click', (e) => {
