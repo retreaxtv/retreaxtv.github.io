@@ -507,7 +507,7 @@
       $('rvSearch').placeholder = k.placeholder;
       const q = $('rvSearch').value.trim().toLocaleLowerCase('de');
       if (q) return search(q);
-      drawReviews(k.lists[sort].length ? k.lists[sort] : k.lists.recent, k.site);
+      drawReviews((k.lists[sort].length ? k.lists[sort] : k.lists.recent).slice(0, 4), k.site); // "Zuletzt" und "Best bewertet": je 4
     };
     // Suche über alle Einträge der gewählten Art (Titel), neueste zuerst
     const cache = {};
