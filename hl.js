@@ -112,7 +112,7 @@
           </div>`;
         $('hlAgain').addEventListener('click', start);
         $('hlShare').addEventListener('click', async () => {
-          const text = `Retreax Höher oder Tiefer: ${score} ${score === 1 ? 'Punkt' : 'Punkte'} 🔥\nhttps://retreax.de/#raetsel`;
+          const text = `Retreax Higher or Lower: ${score} ${score === 1 ? 'Punkt' : 'Punkte'} 🔥\nhttps://retreax.de/#raetsel`;
           const b = $('hlShare');
           try {
             if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text });
