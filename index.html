@@ -78,36 +78,6 @@
     </div>
   </section>
 
-  <section class="band films-band" aria-labelledby="filmTitle">
-    <div class="wrap">
-      <div class="row-head">
-        <h2 id="filmTitle">Meine Reviews</h2>
-        <a class="lb" id="lbLink" href="#" target="_blank" rel="noopener">
-          <span class="lb-dots" id="lbDots" aria-hidden="true"><i></i><i></i><i></i></span><img class="pog-icon" id="pogIcon" src="assets/pileofgames.svg" alt="" width="22" height="22" hidden><span class="mal-icon" id="malIcon" aria-hidden="true" hidden>MAL</span><img class="pog-icon" id="traktIcon" src="assets/trakt.png" alt="" width="22" height="22" hidden><span id="lbLinkText">Mein Letterboxd</span>
-        </a>
-      </div>
-      <div class="rv-tools">
-        <div class="seg kind" id="rvKind" role="group" aria-label="Filme oder Games" hidden>
-          <button type="button" data-kind="films" aria-pressed="true">Filme</button>
-          <button type="button" data-kind="series" aria-pressed="false">Serien</button>
-          <button type="button" data-kind="games" aria-pressed="false">Games</button>
-          <button type="button" data-kind="anime" aria-pressed="false">Anime</button>
-        </div>
-        <div class="seg" id="lbSort" role="group" aria-label="Reviews sortieren" hidden>
-          <button type="button" data-sort="recent" aria-pressed="true">Zuletzt</button>
-          <button type="button" data-sort="top" aria-pressed="false">Best bewertet</button>
-        </div>
-        <label class="rv-search">
-          <span class="visually-hidden">Reviews durchsuchen</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input type="search" id="rvSearch" placeholder="Film suchen…" autocomplete="off">
-        </label>
-      </div>
-      <dl class="stats" id="lbStats" hidden></dl>
-      <div class="reviews" id="reviews"></div>
-    </div>
-  </section>
-
   <section class="band puzzle-band" id="raetsel" aria-labelledby="pzTitle" hidden>
     <div class="wrap">
       <div class="row-head">
@@ -142,6 +112,37 @@
       </div>
     </div>
   </section>
+
+  <section class="band films-band" aria-labelledby="filmTitle">
+    <div class="wrap">
+      <div class="row-head">
+        <h2 id="filmTitle">Meine Reviews</h2>
+        <a class="lb" id="lbLink" href="#" target="_blank" rel="noopener">
+          <span class="lb-dots" id="lbDots" aria-hidden="true"><i></i><i></i><i></i></span><img class="pog-icon" id="pogIcon" src="assets/pileofgames.svg" alt="" width="22" height="22" hidden><span class="mal-icon" id="malIcon" aria-hidden="true" hidden>MAL</span><img class="pog-icon" id="traktIcon" src="assets/trakt.png" alt="" width="22" height="22" hidden><span id="lbLinkText">Mein Letterboxd</span>
+        </a>
+      </div>
+      <div class="rv-tools">
+        <div class="seg kind" id="rvKind" role="group" aria-label="Filme oder Games" hidden>
+          <button type="button" data-kind="films" aria-pressed="true">Filme</button>
+          <button type="button" data-kind="series" aria-pressed="false">Serien</button>
+          <button type="button" data-kind="games" aria-pressed="false">Games</button>
+          <button type="button" data-kind="anime" aria-pressed="false">Anime</button>
+        </div>
+        <div class="seg" id="lbSort" role="group" aria-label="Reviews sortieren" hidden>
+          <button type="button" data-sort="recent" aria-pressed="true">Zuletzt</button>
+          <button type="button" data-sort="top" aria-pressed="false">Best bewertet</button>
+        </div>
+        <label class="rv-search">
+          <span class="visually-hidden">Reviews durchsuchen</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" id="rvSearch" placeholder="Film suchen…" autocomplete="off">
+        </label>
+      </div>
+      <dl class="stats" id="lbStats" hidden></dl>
+      <div class="reviews" id="reviews"></div>
+    </div>
+  </section>
+
 </main>
 
 <section class="band biz" id="business" aria-labelledby="bizTitle" hidden>
