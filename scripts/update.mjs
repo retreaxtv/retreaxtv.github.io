@@ -649,7 +649,17 @@ async function series(cfg) {
   for (const [id, e] of shows) {
     const s = e.show;
     let poster = '';
-    const img = s.images?.poster?.[0];
+    // Poster: aus der Liste, sonst einzeln über die Serie nachladen (nicht jeder Endpunkt liefert Bilder mit)
+    const pick = (im) => [im?.poster, im?.thumb, im?.fanart].flat().find((x) => typeof x === 'string' && x) || '';
+    let img = pick(s.images);
+    if (!img && !have.has(`serie-${id}.webp`) && !have.has(`serie-${id}.jpg`)) {
+      try { img = pick((await api(`/shows/${s.ids?.slug || id}?extended=images`)).images); }
+      catch (err) { warn('Serien-Bild: ' + err.message); }
+    }
+    if (!img) {
+      const known = [`serie-${id}.webp`, `serie-${id}.jpg`].find((n) => have.has(n));
+      if (known) poster = `data/thumbs/${known}`;
+    }
     if (img) {
       const ext = /\.webp$/i.test(img) ? 'webp' : 'jpg';
       const name = `serie-${id}.${ext}`;
