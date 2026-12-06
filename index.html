@@ -96,7 +96,8 @@
       </div>
       <div class="seg kind gm-tabs" id="gmTabs" role="group" aria-label="Spiel wählen" hidden>
         <button type="button" data-game="cover" aria-pressed="true">Cover-Rätsel</button>
-        <button type="button" data-game="hl" aria-pressed="false">Higher or Lower</button>
+        <button type="button" data-game="hl" aria-pressed="false" hidden>Higher or Lower</button>
+        <button type="button" data-game="tl" aria-pressed="false" hidden>Timeline</button>
       </div>
       <div id="gmCover">
       <div class="pz">
@@ -127,6 +128,7 @@
       </div>
       </div>
       <div class="hl" id="gmHL" hidden></div>
+      <div class="hl tl" id="gmTL" hidden></div>
     </div>
   </section>
 
@@ -183,7 +185,9 @@
 
 <script src="app.js"></script>
 <script src="puzzle.js" defer></script>
+<script src="games.js" defer></script>
 <script src="hl.js" defer></script>
+<script src="tl.js" defer></script>
 <script src="nav.js" defer></script>
 </body>
 </html>

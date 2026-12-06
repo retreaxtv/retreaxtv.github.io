@@ -1,5 +1,5 @@
 // Minispiel "Höher oder Tiefer": Habe ich das rechte Cover besser oder schlechter bewertet als das linke?
-// Endlos, bis man falsch liegt. Der Highscore bleibt im Browser. Dazu die Umschaltung zwischen den Minispielen.
+// Endlos, bis man falsch liegt. Der Highscore bleibt im Browser. 
 (() => {
   const $ = (id) => document.getElementById(id);
   const KIND = { film: 'Film', series: 'Serie', game: 'Game', anime: 'Anime' };
@@ -11,27 +11,11 @@
   const starText = (r) => '★'.repeat(Math.floor(r)) + (r % 1 >= 0.5 ? '½' : '');
   const said = (r) => String(r).replace('.', ',');
 
-  // Umschaltung Cover-Rätsel / Höher oder Tiefer; die Auswahl merkt sich der Browser
-  function tabs(hlReady) {
-    const bar = $('gmTabs');
-    if (!bar || !hlReady) return;
-    const show = (g) => {
-      for (const b of bar.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.game === g));
-      $('gmCover').hidden = g !== 'cover';
-      $('gmHL').hidden = g !== 'hl';
-      document.querySelector('#raetsel .pz-head').hidden = g !== 'cover';
-      store.set('game', g);
-    };
-    bar.addEventListener('click', (e) => { const b = e.target.closest('button[data-game]'); if (b) show(b.dataset.game); });
-    bar.hidden = false;
-    show(store.get('game', 'cover') === 'hl' ? 'hl' : 'cover');
-  }
-
   async function init() {
     const box = $('gmHL');
     if (!box || !window.rxPool) return;
     const list = (await window.rxPool).filter((x) => x.rating);
-    if (list.length < 20) return tabs(false);
+    if (list.length < 20) return;
 
     let left, right, upcoming, score = 0, busy = false;
     const recent = [];
@@ -109,7 +93,7 @@
             <p class="pz-verdict">${score ? `Vorbei! ${score} ${score === 1 ? 'Punkt' : 'Punkte'}.` : 'Leider daneben.'}</p>
             <p class="pz-note">${esc(right.title)} hat ${said(right.rating)} Sterne, ${esc(left.title)} ${said(left.rating)}.${record ? ' Neuer Highscore! 🔥' : ''}</p>
             <div class="pz-actions">
-              <button type="button" class="btn" id="hlAgain">Nochmal</button>
+              <button type="button" class="btn pz-go" id="hlAgain">Nochmal</button>
               <button type="button" class="btn ghost" id="hlShare">Ergebnis teilen</button>
             </div>
           </div>`;
@@ -128,7 +112,7 @@
 
     box.addEventListener('click', (e) => { const b = e.target.closest('.hl-btn'); if (b) answer(b.dataset.pick); });
     start();
-    tabs(true);
+    window.rxGame?.ready('hl');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
