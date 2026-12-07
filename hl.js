@@ -14,7 +14,7 @@
   async function init() {
     const box = $('gmHL');
     if (!box || !window.rxPool) return;
-    const list = (await window.rxPool).filter((x) => x.rating);
+    const list = (await window.rxPool).filter((x) => x.rating && !x.dropped); // abgebrochene Anime zählen nicht
     if (list.length < 20) return;
 
     let left, right, upcoming, score = 0, busy = false;
