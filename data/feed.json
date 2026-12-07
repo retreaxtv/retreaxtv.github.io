@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T03:07:09.116Z",
+  "updated": "2026-12-07T05:25:21.534Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -256,6 +256,19 @@
   "games": {
     "recent": [
       {
+        "title": "Minecraft: Java Edition",
+        "year": "2011",
+        "rating": 5,
+        "liked": false,
+        "done": false,
+        "hours": null,
+        "watched": "2026-12-07",
+        "url": "https://pileof.games/games/minecraft-java-edition",
+        "text": "Das wohl beste Videospiel allerzeiten. So viele kreative Möglichkeiten und einfach ein perfektes Survival-Game mit seinen absolut eigenen Charme",
+        "spoiler": false,
+        "poster": "data/thumbs/game-coa77e.jpg"
+      },
+      {
         "title": "World of Warcraft: Forever",
         "year": "2026",
         "rating": 4.5,
@@ -284,7 +297,7 @@
       {
         "title": "Minecraft",
         "year": "2016",
-        "rating": 5,
+        "rating": null,
         "liked": false,
         "done": false,
         "hours": null,
@@ -319,22 +332,22 @@
         "text": "bin leider kein großer Fan von der Open World mit Sonic. Ich mag das System von Leveln deutlich mehr. Jedoch sind die Bossfights inklusive Musik extrem krass geil",
         "spoiler": false,
         "poster": "data/thumbs/game-co5p52.jpg"
-      },
-      {
-        "title": "Sonic Rush",
-        "year": "2005",
-        "rating": 4,
-        "liked": false,
-        "done": true,
-        "hours": null,
-        "watched": "2026-12-06",
-        "url": "https://pileof.games/games/sonic-rush",
-        "text": "Das beste 2D Sonic",
-        "spoiler": false,
-        "poster": "data/thumbs/game-co3zfe.jpg"
       }
     ],
     "all": [
+      {
+        "title": "Minecraft: Java Edition",
+        "year": "2011",
+        "rating": 5,
+        "liked": false,
+        "done": false,
+        "hours": null,
+        "watched": "2026-12-07",
+        "url": "https://pileof.games/games/minecraft-java-edition",
+        "text": "Das wohl beste Videospiel allerzeiten. So viele kreative Möglichkeiten und einfach ein perfektes Survival-Game mit seinen absolut eigenen Charme",
+        "spoiler": false,
+        "poster": "data/thumbs/game-coa77e.jpg"
+      },
       {
         "title": "World of Warcraft: Forever",
         "year": "2026",
@@ -364,7 +377,7 @@
       {
         "title": "Minecraft",
         "year": "2016",
-        "rating": 5,
+        "rating": null,
         "liked": false,
         "done": false,
         "hours": null,
@@ -570,19 +583,6 @@
         "poster": "data/thumbs/game-co220c.jpg"
       },
       {
-        "title": "Super Mario Strikers",
-        "year": "2005",
-        "rating": 3.5,
-        "liked": false,
-        "done": true,
-        "hours": null,
-        "watched": "2026-12-06",
-        "url": "https://pileof.games/games/super-mario-strikers",
-        "text": "das deutlich bessere Game als Fifa",
-        "spoiler": false,
-        "poster": "data/thumbs/game-co1xd3.jpg"
-      },
-      {
         "title": "Mario & Sonic at the Olympic Games",
         "year": "2007",
         "rating": 3.5,
@@ -646,6 +646,19 @@
         "text": "",
         "spoiler": false,
         "poster": "data/thumbs/game-coav5n.jpg"
+      },
+      {
+        "title": "Super Mario Strikers",
+        "year": "2005",
+        "rating": 3.5,
+        "liked": false,
+        "done": true,
+        "hours": null,
+        "watched": null,
+        "url": "https://pileof.games/games/super-mario-strikers",
+        "text": "das deutlich bessere Game als Fifa",
+        "spoiler": false,
+        "poster": "data/thumbs/game-co1xd3.jpg"
       },
       {
         "title": "New Super Mario Bros. U",
@@ -923,17 +936,17 @@
     ],
     "top": [
       {
-        "title": "Minecraft",
-        "year": "2016",
+        "title": "Minecraft: Java Edition",
+        "year": "2011",
         "rating": 5,
         "liked": false,
         "done": false,
         "hours": null,
-        "watched": "2026-12-06",
-        "url": "https://pileof.games/games/minecraft--1",
+        "watched": "2026-12-07",
+        "url": "https://pileof.games/games/minecraft-java-edition",
         "text": "Das wohl beste Videospiel allerzeiten. So viele kreative Möglichkeiten und einfach ein perfektes Survival-Game mit seinen absolut eigenen Charme",
         "spoiler": false,
-        "poster": "data/thumbs/game-co8fu7.jpg"
+        "poster": "data/thumbs/game-coa77e.jpg"
       },
       {
         "title": "Sonic Unleashed",
@@ -1002,9 +1015,9 @@
       }
     ],
     "stats": {
-      "entries": 79,
+      "entries": 80,
       "hours": 11699,
-      "games": 45,
+      "games": 46,
       "avg": 4,
       "likes": 4
     }
@@ -1012,80 +1025,320 @@
   "anime": {
     "recent": [
       {
-        "title": "Suzume",
-        "alt": "Suzume no Tojimari",
-        "year": "2022",
-        "rating": 3,
-        "done": true,
-        "state": "",
-        "eps": 1,
-        "watched": "2026-12-06T14:15:48.000Z",
-        "url": "https://myanimelist.net/anime/50594/Suzume_no_Tojimari",
-        "poster": "data/thumbs/anime-50594.jpg"
+        "title": "The 100 Girlfriends Who Really, Really, Really, Really, Really Love You",
+        "alt": "Kimi no Koto ga Daidaidaidaidaisuki na 100-nin no Kanojo",
+        "year": "2023",
+        "rating": 2.5,
+        "done": false,
+        "state": "Abgebrochen",
+        "eps": 2,
+        "watched": "2026-12-07T04:11:36.000Z",
+        "url": "https://myanimelist.net/anime/54714/Kimi_no_Koto_ga_Daidaidaidaidaisuki_na_100-nin_no_Kanojo",
+        "poster": "data/thumbs/anime-54714.jpg"
       },
       {
-        "title": "The Fragrant Flower Blooms with Dignity",
-        "alt": "Kaoru Hana wa Rin to Saku",
-        "year": "2025",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 13,
-        "watched": "2026-12-06T14:11:38.000Z",
-        "url": "https://myanimelist.net/anime/59845/Kaoru_Hana_wa_Rin_to_Saku",
-        "poster": "data/thumbs/anime-59845.jpg"
+        "title": "Blue Period",
+        "alt": "",
+        "year": "2021",
+        "rating": 2,
+        "done": false,
+        "state": "Abgebrochen",
+        "eps": 5,
+        "watched": "2026-12-07T04:10:56.000Z",
+        "url": "https://myanimelist.net/anime/46352/Blue_Period",
+        "poster": "data/thumbs/anime-46352.jpg"
       },
       {
         "title": "Dan Da Dan",
         "alt": "Dandadan",
         "year": "2024",
-        "rating": 3.5,
+        "rating": 3,
         "done": true,
         "state": "",
         "eps": 12,
-        "watched": "2025-10-28T11:10:02.000Z",
+        "watched": "2026-12-07T04:10:33.000Z",
         "url": "https://myanimelist.net/anime/57334/Dandadan",
         "poster": "data/thumbs/anime-57334.jpg"
       },
       {
-        "title": "Blue Box",
-        "alt": "Ao no Hako",
-        "year": "2024",
-        "rating": null,
-        "done": false,
-        "state": "Schaut gerade",
-        "eps": null,
-        "watched": "2024-10-03T19:35:14.000Z",
-        "url": "https://myanimelist.net/anime/57181/Ao_no_Hako",
-        "poster": "data/thumbs/anime-57181.jpg"
-      },
-      {
-        "title": "The Tunnel to Summer, the Exit of Goodbyes",
-        "alt": "Natsu e no Tunnel, Sayonara no Deguchi",
+        "title": "Spy x Family",
+        "alt": "",
         "year": "2022",
-        "rating": 4,
+        "rating": 3,
         "done": true,
         "state": "",
-        "eps": 1,
-        "watched": "2024-09-27T00:13:22.000Z",
-        "url": "https://myanimelist.net/anime/50593/Natsu_e_no_Tunnel_Sayonara_no_Deguchi",
-        "poster": "data/thumbs/anime-50593.jpg"
+        "eps": 12,
+        "watched": "2026-12-07T04:10:17.000Z",
+        "url": "https://myanimelist.net/anime/50265/Spy_x_Family",
+        "poster": "data/thumbs/anime-50265.jpg"
       },
       {
-        "title": "Frieren: Beyond Journey's End",
-        "alt": "Sousou no Frieren",
+        "title": "Hell's Paradise",
+        "alt": "Jigokuraku",
         "year": "2023",
-        "rating": 4.5,
+        "rating": 3,
         "done": true,
         "state": "",
-        "eps": 28,
-        "watched": "2024-09-17T22:51:24.000Z",
-        "url": "https://myanimelist.net/anime/52991/Sousou_no_Frieren",
-        "poster": "data/thumbs/anime-52991.jpg"
+        "eps": 13,
+        "watched": "2026-12-07T04:10:10.000Z",
+        "url": "https://myanimelist.net/anime/46569/Jigokuraku",
+        "poster": "data/thumbs/anime-46569.jpg"
+      },
+      {
+        "title": "The Quintessential Quintuplets 2",
+        "alt": "5-toubun no Hanayome ∬",
+        "year": "2021",
+        "rating": 2.5,
+        "done": false,
+        "state": "Pausiert",
+        "eps": 1,
+        "watched": "2026-12-07T04:10:00.000Z",
+        "url": "https://myanimelist.net/anime/39783/5-toubun_no_Hanayome_∬",
+        "poster": "data/thumbs/anime-39783.jpg"
       }
     ],
     "all": [
       {
+        "title": "The 100 Girlfriends Who Really, Really, Really, Really, Really Love You",
+        "alt": "Kimi no Koto ga Daidaidaidaidaisuki na 100-nin no Kanojo",
+        "year": "2023",
+        "rating": 2.5,
+        "done": false,
+        "state": "Abgebrochen",
+        "eps": 2,
+        "watched": "2026-12-07T04:11:36.000Z",
+        "url": "https://myanimelist.net/anime/54714/Kimi_no_Koto_ga_Daidaidaidaidaisuki_na_100-nin_no_Kanojo",
+        "poster": "data/thumbs/anime-54714.jpg"
+      },
+      {
+        "title": "Blue Period",
+        "alt": "",
+        "year": "2021",
+        "rating": 2,
+        "done": false,
+        "state": "Abgebrochen",
+        "eps": 5,
+        "watched": "2026-12-07T04:10:56.000Z",
+        "url": "https://myanimelist.net/anime/46352/Blue_Period",
+        "poster": "data/thumbs/anime-46352.jpg"
+      },
+      {
+        "title": "Dan Da Dan",
+        "alt": "Dandadan",
+        "year": "2024",
+        "rating": 3,
+        "done": true,
+        "state": "",
+        "eps": 12,
+        "watched": "2026-12-07T04:10:33.000Z",
+        "url": "https://myanimelist.net/anime/57334/Dandadan",
+        "poster": "data/thumbs/anime-57334.jpg"
+      },
+      {
+        "title": "Spy x Family",
+        "alt": "",
+        "year": "2022",
+        "rating": 3,
+        "done": true,
+        "state": "",
+        "eps": 12,
+        "watched": "2026-12-07T04:10:17.000Z",
+        "url": "https://myanimelist.net/anime/50265/Spy_x_Family",
+        "poster": "data/thumbs/anime-50265.jpg"
+      },
+      {
+        "title": "Hell's Paradise",
+        "alt": "Jigokuraku",
+        "year": "2023",
+        "rating": 3,
+        "done": true,
+        "state": "",
+        "eps": 13,
+        "watched": "2026-12-07T04:10:10.000Z",
+        "url": "https://myanimelist.net/anime/46569/Jigokuraku",
+        "poster": "data/thumbs/anime-46569.jpg"
+      },
+      {
+        "title": "The Quintessential Quintuplets 2",
+        "alt": "5-toubun no Hanayome ∬",
+        "year": "2021",
+        "rating": 2.5,
+        "done": false,
+        "state": "Pausiert",
+        "eps": 1,
+        "watched": "2026-12-07T04:10:00.000Z",
+        "url": "https://myanimelist.net/anime/39783/5-toubun_no_Hanayome_∬",
+        "poster": "data/thumbs/anime-39783.jpg"
+      },
+      {
+        "title": "Toradora!",
+        "alt": "",
+        "year": "2008",
+        "rating": 3,
+        "done": true,
+        "state": "",
+        "eps": 25,
+        "watched": "2026-12-07T04:09:46.000Z",
+        "url": "https://myanimelist.net/anime/4224/Toradora",
+        "poster": "data/thumbs/anime-4224.jpg"
+      },
+      {
+        "title": "The Eminence in Shadow Season 2",
+        "alt": "Kage no Jitsuryokusha ni Naritakute! 2nd Season",
+        "year": "2023",
+        "rating": 3.5,
+        "done": false,
+        "state": "Schaut gerade",
+        "eps": 5,
+        "watched": "2026-12-07T04:09:37.000Z",
+        "url": "https://myanimelist.net/anime/54595/Kage_no_Jitsuryokusha_ni_Naritakute_2nd_Season",
+        "poster": "data/thumbs/anime-54595.jpg"
+      },
+      {
+        "title": "Lookism",
+        "alt": "Oemojisangjuui",
+        "year": "2022",
+        "rating": 3.5,
+        "done": true,
+        "state": "",
+        "eps": 8,
+        "watched": "2026-12-07T04:09:30.000Z",
+        "url": "https://myanimelist.net/anime/53149/Oemojisangjuui",
+        "poster": "data/thumbs/anime-53149.jpg"
+      },
+      {
+        "title": "The Dangers in My Heart",
+        "alt": "Boku no Kokoro no Yabai Yatsu",
+        "year": "2023",
+        "rating": 3,
+        "done": true,
+        "state": "",
+        "eps": 12,
+        "watched": "2026-12-07T04:09:23.000Z",
+        "url": "https://myanimelist.net/anime/52578/Boku_no_Kokoro_no_Yabai_Yatsu",
+        "poster": "data/thumbs/anime-52578.jpg"
+      },
+      {
+        "title": "The Angel Next Door Spoils Me Rotten",
+        "alt": "Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken",
+        "year": "2023",
+        "rating": 3.5,
+        "done": true,
+        "state": "",
+        "eps": 12,
+        "watched": "2026-12-07T04:09:08.000Z",
+        "url": "https://myanimelist.net/anime/50739/Otonari_no_Tenshi-sama_ni_Itsunomanika_Dame_Ningen_ni_Sareteita_Ken",
+        "poster": "data/thumbs/anime-50739.jpg"
+      },
+      {
+        "title": "More than a Married Couple, but Not Lovers.",
+        "alt": "Fuufu Ijou, Koibito Miman.",
+        "year": "2022",
+        "rating": 3.5,
+        "done": true,
+        "state": "",
+        "eps": 12,
+        "watched": "2026-12-07T04:09:01.000Z",
+        "url": "https://myanimelist.net/anime/50425/Fuufu_Ijou_Koibito_Miman",
+        "poster": "data/thumbs/anime-50425.jpg"
+      },
+      {
+        "title": "Tomodachi Game",
+        "alt": "",
+        "year": "2022",
+        "rating": 3.5,
+        "done": true,
+        "state": "",
+        "eps": 12,
+        "watched": "2026-12-07T04:08:54.000Z",
+        "url": "https://myanimelist.net/anime/50273/Tomodachi_Game",
+        "poster": "data/thumbs/anime-50273.jpg"
+      },
+      {
+        "title": "Classroom of the Elite",
+        "alt": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e",
+        "year": "2017",
+        "rating": 3.5,
+        "done": true,
+        "state": "",
+        "eps": 12,
+        "watched": "2026-12-07T04:08:36.000Z",
+        "url": "https://myanimelist.net/anime/35507/Youkoso_Jitsuryoku_Shijou_Shugi_no_Kyoushitsu_e",
+        "poster": "data/thumbs/anime-35507.jpg"
+      },
+      {
+        "title": "Assassination Classroom",
+        "alt": "Ansatsu Kyoushitsu",
+        "year": "2015",
+        "rating": 3.5,
+        "done": true,
+        "state": "",
+        "eps": 22,
+        "watched": "2026-12-07T04:08:25.000Z",
+        "url": "https://myanimelist.net/anime/24833/Ansatsu_Kyoushitsu",
+        "poster": "data/thumbs/anime-24833.jpg"
+      },
+      {
+        "title": "Haikyu!!",
+        "alt": "Haikyuu!!",
+        "year": "2014",
+        "rating": 4.5,
+        "done": true,
+        "state": "",
+        "eps": 25,
+        "watched": "2026-12-07T04:07:57.000Z",
+        "url": "https://myanimelist.net/anime/20583/Haikyuu",
+        "poster": "data/thumbs/anime-20583.jpg"
+      },
+      {
+        "title": "Solo Leveling",
+        "alt": "Ore dake Level Up na Ken",
+        "year": "2024",
+        "rating": 4,
+        "done": true,
+        "state": "",
+        "eps": 12,
+        "watched": "2026-12-07T04:07:50.000Z",
+        "url": "https://myanimelist.net/anime/52299/Ore_dake_Level_Up_na_Ken",
+        "poster": "data/thumbs/anime-52299.jpg"
+      },
+      {
+        "title": "My Dress-Up Darling",
+        "alt": "Sono Bisque Doll wa Koi wo Suru",
+        "year": "2022",
+        "rating": 4,
+        "done": true,
+        "state": "",
+        "eps": 12,
+        "watched": "2026-12-07T04:07:42.000Z",
+        "url": "https://myanimelist.net/anime/48736/Sono_Bisque_Doll_wa_Koi_wo_Suru",
+        "poster": "data/thumbs/anime-48736.jpg"
+      },
+      {
+        "title": "Horimiya",
+        "alt": "",
+        "year": "2021",
+        "rating": 4,
+        "done": true,
+        "state": "",
+        "eps": 13,
+        "watched": "2026-12-07T04:07:31.000Z",
+        "url": "https://myanimelist.net/anime/42897/Horimiya",
+        "poster": "data/thumbs/anime-42897.jpg"
+      },
+      {
+        "title": "Rascal Does Not Dream of a Dreaming Girl",
+        "alt": "Seishun Buta Yarou wa Yumemiru Shoujo no Yume wo Minai",
+        "year": "2019",
+        "rating": 4,
+        "done": true,
+        "state": "",
+        "eps": 1,
+        "watched": "2026-12-07T04:07:23.000Z",
+        "url": "https://myanimelist.net/anime/38329/Seishun_Buta_Yarou_wa_Yumemiru_Shoujo_no_Yume_wo_Minai",
+        "poster": "data/thumbs/anime-38329.jpg"
+      },
+      {
         "title": "Suzume",
         "alt": "Suzume no Tojimari",
         "year": "2022",
@@ -1108,18 +1361,6 @@
         "watched": "2026-12-06T14:11:38.000Z",
         "url": "https://myanimelist.net/anime/59845/Kaoru_Hana_wa_Rin_to_Saku",
         "poster": "data/thumbs/anime-59845.jpg"
-      },
-      {
-        "title": "Dan Da Dan",
-        "alt": "Dandadan",
-        "year": "2024",
-        "rating": 3.5,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2025-10-28T11:10:02.000Z",
-        "url": "https://myanimelist.net/anime/57334/Dandadan",
-        "poster": "data/thumbs/anime-57334.jpg"
       },
       {
         "title": "Blue Box",
@@ -1350,18 +1591,6 @@
         "poster": "data/thumbs/anime-52588.jpg"
       },
       {
-        "title": "Toradora!",
-        "alt": "",
-        "year": "2008",
-        "rating": 3.5,
-        "done": true,
-        "state": "",
-        "eps": 25,
-        "watched": "2024-08-15T00:52:01.000Z",
-        "url": "https://myanimelist.net/anime/4224/Toradora",
-        "poster": "data/thumbs/anime-4224.jpg"
-      },
-      {
         "title": "Seraph of the End: Vampire Reign",
         "alt": "Owari no Seraph",
         "year": "2015",
@@ -1372,30 +1601,6 @@
         "watched": "2024-08-13T03:17:08.000Z",
         "url": "https://myanimelist.net/anime/26243/Owari_no_Seraph",
         "poster": "data/thumbs/anime-26243.jpg"
-      },
-      {
-        "title": "My Teen Romantic Comedy SNAFU",
-        "alt": "Yahari Ore no Seishun Love Comedy wa Machigatteiru.",
-        "year": "2013",
-        "rating": 3,
-        "done": false,
-        "state": "Schaut gerade",
-        "eps": 2,
-        "watched": "2024-08-13T03:16:21.000Z",
-        "url": "https://myanimelist.net/anime/14813/Yahari_Ore_no_Seishun_Love_Comedy_wa_Machigatteiru",
-        "poster": "data/thumbs/anime-14813.jpg"
-      },
-      {
-        "title": "The 100 Girlfriends Who Really, Really, Really, Really, Really Love You",
-        "alt": "Kimi no Koto ga Daidaidaidaidaisuki na 100-nin no Kanojo",
-        "year": "2023",
-        "rating": 3,
-        "done": false,
-        "state": "Abgebrochen",
-        "eps": 2,
-        "watched": "2024-08-13T03:15:08.000Z",
-        "url": "https://myanimelist.net/anime/54714/Kimi_no_Koto_ga_Daidaidaidaidaisuki_na_100-nin_no_Kanojo",
-        "poster": "data/thumbs/anime-54714.jpg"
       },
       {
         "title": "Berserk of Gluttony",
@@ -1434,18 +1639,6 @@
         "poster": "data/thumbs/anime-39535.jpg"
       },
       {
-        "title": "Haikyu!!",
-        "alt": "Haikyuu!!",
-        "year": "2014",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 25,
-        "watched": "2024-08-13T03:12:00.000Z",
-        "url": "https://myanimelist.net/anime/20583/Haikyuu",
-        "poster": "data/thumbs/anime-20583.jpg"
-      },
-      {
         "title": "Mashle: Magic and Muscles",
         "alt": "Mashle",
         "year": "2023",
@@ -1480,66 +1673,6 @@
         "watched": "2024-08-13T03:10:47.000Z",
         "url": "https://myanimelist.net/anime/49357/Star_Wars__Visions",
         "poster": "data/thumbs/anime-49357.jpg"
-      },
-      {
-        "title": "Lookism",
-        "alt": "Oemojisangjuui",
-        "year": "2022",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 8,
-        "watched": "2024-08-13T02:01:48.000Z",
-        "url": "https://myanimelist.net/anime/53149/Oemojisangjuui",
-        "poster": "data/thumbs/anime-53149.jpg"
-      },
-      {
-        "title": "The Quintessential Quintuplets 2",
-        "alt": "5-toubun no Hanayome ∬",
-        "year": "2021",
-        "rating": 3.5,
-        "done": false,
-        "state": "Pausiert",
-        "eps": 1,
-        "watched": "2024-08-13T01:44:28.000Z",
-        "url": "https://myanimelist.net/anime/39783/5-toubun_no_Hanayome_∬",
-        "poster": "data/thumbs/anime-39783.jpg"
-      },
-      {
-        "title": "More than a Married Couple, but Not Lovers.",
-        "alt": "Fuufu Ijou, Koibito Miman.",
-        "year": "2022",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2024-07-15T22:40:43.000Z",
-        "url": "https://myanimelist.net/anime/50425/Fuufu_Ijou_Koibito_Miman",
-        "poster": "data/thumbs/anime-50425.jpg"
-      },
-      {
-        "title": "My Dress-Up Darling",
-        "alt": "Sono Bisque Doll wa Koi wo Suru",
-        "year": "2022",
-        "rating": 4.5,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2024-07-09T01:26:19.000Z",
-        "url": "https://myanimelist.net/anime/48736/Sono_Bisque_Doll_wa_Koi_wo_Suru",
-        "poster": "data/thumbs/anime-48736.jpg"
-      },
-      {
-        "title": "The Eminence in Shadow Season 2",
-        "alt": "Kage no Jitsuryokusha ni Naritakute! 2nd Season",
-        "year": "2023",
-        "rating": 4,
-        "done": false,
-        "state": "Schaut gerade",
-        "eps": 5,
-        "watched": "2024-04-30T00:29:01.000Z",
-        "url": "https://myanimelist.net/anime/54595/Kage_no_Jitsuryokusha_ni_Naritakute_2nd_Season",
-        "poster": "data/thumbs/anime-54595.jpg"
       },
       {
         "title": "Re:ZERO -Starting Life in Another World- Season 2",
@@ -1588,18 +1721,6 @@
         "watched": "2024-04-30T00:25:08.000Z",
         "url": "https://myanimelist.net/anime/32281/Kimi_no_Na_wa",
         "poster": "data/thumbs/anime-32281.jpg"
-      },
-      {
-        "title": "Solo Leveling",
-        "alt": "Ore dake Level Up na Ken",
-        "year": "2024",
-        "rating": 4.5,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2024-04-30T00:23:25.000Z",
-        "url": "https://myanimelist.net/anime/52299/Ore_dake_Level_Up_na_Ken",
-        "poster": "data/thumbs/anime-52299.jpg"
       },
       {
         "title": "Shangri-La Frontier",
@@ -1672,30 +1793,6 @@
         "watched": "2023-11-02T17:04:15.000Z",
         "url": "https://myanimelist.net/anime/31240/Re_Zero_kara_Hajimeru_Isekai_Seikatsu",
         "poster": "data/thumbs/anime-31240.jpg"
-      },
-      {
-        "title": "Blue Period",
-        "alt": "",
-        "year": "2021",
-        "rating": 3,
-        "done": false,
-        "state": "Abgebrochen",
-        "eps": 5,
-        "watched": "2023-10-29T00:39:22.000Z",
-        "url": "https://myanimelist.net/anime/46352/Blue_Period",
-        "poster": "data/thumbs/anime-46352.jpg"
-      },
-      {
-        "title": "The Dangers in My Heart",
-        "alt": "Boku no Kokoro no Yabai Yatsu",
-        "year": "2023",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2023-10-29T00:38:53.000Z",
-        "url": "https://myanimelist.net/anime/52578/Boku_no_Kokoro_no_Yabai_Yatsu",
-        "poster": "data/thumbs/anime-52578.jpg"
       },
       {
         "title": "Sword Art Online the Movie: Progressive - Scherzo of Deep Night",
@@ -1782,18 +1879,6 @@
         "poster": "data/thumbs/anime-49387.jpg"
       },
       {
-        "title": "Rascal Does Not Dream of a Dreaming Girl",
-        "alt": "Seishun Buta Yarou wa Yumemiru Shoujo no Yume wo Minai",
-        "year": "2019",
-        "rating": 4.5,
-        "done": true,
-        "state": "",
-        "eps": 1,
-        "watched": "2023-10-20T22:17:56.000Z",
-        "url": "https://myanimelist.net/anime/38329/Seishun_Buta_Yarou_wa_Yumemiru_Shoujo_no_Yume_wo_Minai",
-        "poster": "data/thumbs/anime-38329.jpg"
-      },
-      {
         "title": "I Want To Eat Your Pancreas",
         "alt": "Kimi no Suizou wo Tabetai",
         "year": "2018",
@@ -1828,30 +1913,6 @@
         "watched": "2023-10-08T13:56:40.000Z",
         "url": "https://myanimelist.net/anime/21881/Sword_Art_Online_II",
         "poster": "data/thumbs/anime-21881.jpg"
-      },
-      {
-        "title": "Hell's Paradise",
-        "alt": "Jigokuraku",
-        "year": "2023",
-        "rating": 3.5,
-        "done": true,
-        "state": "",
-        "eps": 13,
-        "watched": "2023-09-20T14:02:03.000Z",
-        "url": "https://myanimelist.net/anime/46569/Jigokuraku",
-        "poster": "data/thumbs/anime-46569.jpg"
-      },
-      {
-        "title": "Spy x Family",
-        "alt": "",
-        "year": "2022",
-        "rating": 3.5,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2023-09-20T13:29:55.000Z",
-        "url": "https://myanimelist.net/anime/50265/Spy_x_Family",
-        "poster": "data/thumbs/anime-50265.jpg"
       },
       {
         "title": "Mushoku Tensei: Jobless Reincarnation Part 2",
@@ -1902,18 +1963,6 @@
         "poster": "data/thumbs/anime-51096.jpg"
       },
       {
-        "title": "Classroom of the Elite",
-        "alt": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e",
-        "year": "2017",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2023-08-27T12:12:25.000Z",
-        "url": "https://myanimelist.net/anime/35507/Youkoso_Jitsuryoku_Shijou_Shugi_no_Kyoushitsu_e",
-        "poster": "data/thumbs/anime-35507.jpg"
-      },
-      {
         "title": "One-Punch Man Season 2",
         "alt": "One Punch Man 2nd Season",
         "year": "2019",
@@ -1936,18 +1985,6 @@
         "watched": "2023-08-27T12:10:08.000Z",
         "url": "https://myanimelist.net/anime/30276/One_Punch_Man",
         "poster": "data/thumbs/anime-30276.jpg"
-      },
-      {
-        "title": "The Angel Next Door Spoils Me Rotten",
-        "alt": "Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken",
-        "year": "2023",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2023-08-27T12:08:36.000Z",
-        "url": "https://myanimelist.net/anime/50739/Otonari_no_Tenshi-sama_ni_Itsunomanika_Dame_Ningen_ni_Sareteita_Ken",
-        "poster": "data/thumbs/anime-50739.jpg"
       },
       {
         "title": "86 Eighty-Six Part 2",
@@ -2010,30 +2047,6 @@
         "poster": "data/thumbs/anime-48561.jpg"
       },
       {
-        "title": "Tomodachi Game",
-        "alt": "",
-        "year": "2022",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2023-08-04T22:06:40.000Z",
-        "url": "https://myanimelist.net/anime/50273/Tomodachi_Game",
-        "poster": "data/thumbs/anime-50273.jpg"
-      },
-      {
-        "title": "Horimiya",
-        "alt": "",
-        "year": "2021",
-        "rating": 4.5,
-        "done": true,
-        "state": "",
-        "eps": 13,
-        "watched": "2023-08-04T22:04:52.000Z",
-        "url": "https://myanimelist.net/anime/42897/Horimiya",
-        "poster": "data/thumbs/anime-42897.jpg"
-      },
-      {
         "title": "Naruto Shippuden",
         "alt": "Naruto: Shippuuden",
         "year": "2007",
@@ -2068,18 +2081,6 @@
         "watched": "2021-12-06T13:40:05.000Z",
         "url": "https://myanimelist.net/anime/40935/Beastars_2nd_Season",
         "poster": "data/thumbs/anime-40935.jpg"
-      },
-      {
-        "title": "Assassination Classroom",
-        "alt": "Ansatsu Kyoushitsu",
-        "year": "2015",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 22,
-        "watched": "2021-12-06T13:38:10.000Z",
-        "url": "https://myanimelist.net/anime/24833/Ansatsu_Kyoushitsu",
-        "poster": "data/thumbs/anime-24833.jpg"
       },
       {
         "title": "Rascal Does Not Dream of Bunny Girl Senpai",
@@ -2276,28 +2277,40 @@
         "poster": "data/thumbs/anime-42310.jpg"
       },
       {
-        "title": "Frieren: Beyond Journey's End",
-        "alt": "Sousou no Frieren",
-        "year": "2023",
+        "title": "Haikyu!!",
+        "alt": "Haikyuu!!",
+        "year": "2014",
         "rating": 4.5,
         "done": true,
         "state": "",
-        "eps": 28,
-        "watched": "2024-09-17T22:51:24.000Z",
-        "url": "https://myanimelist.net/anime/52991/Sousou_no_Frieren",
-        "poster": "data/thumbs/anime-52991.jpg"
+        "eps": 25,
+        "watched": "2026-12-07T04:07:57.000Z",
+        "url": "https://myanimelist.net/anime/20583/Haikyuu",
+        "poster": "data/thumbs/anime-20583.jpg"
       }
     ],
     "stats": {
-      "anime": 94,
+      "anime": 93,
       "done": 72,
       "minutes": 41760,
-      "episodes": 1711,
-      "avg": 3.8
+      "episodes": 1709,
+      "avg": 3.7
     }
   },
   "series": {
     "recent": [
+      {
+        "title": "The Amazing Digital Circus",
+        "year": "2023",
+        "rating": 4,
+        "done": true,
+        "state": "",
+        "eps": 9,
+        "watched": null,
+        "logged": "2026-12-07T03:49:33.000Z",
+        "url": "https://trakt.tv/shows/the-amazing-digital-circus",
+        "poster": "data/thumbs/serie-233619.webp"
+      },
       {
         "title": "Your Friendly Neighborhood Spider-Man",
         "year": "2025",
@@ -2357,21 +2370,21 @@
         "logged": "2026-12-06T15:14:18.000Z",
         "url": "https://trakt.tv/shows/wandavision",
         "poster": "data/thumbs/serie-146518.webp"
-      },
-      {
-        "title": "Marvel's The Punisher",
-        "year": "2017",
-        "rating": 4,
-        "done": false,
-        "state": "",
-        "eps": 16,
-        "watched": null,
-        "logged": "2026-12-06T15:13:21.000Z",
-        "url": "https://trakt.tv/shows/marvel-s-the-punisher",
-        "poster": "data/thumbs/serie-112663.webp"
       }
     ],
     "all": [
+      {
+        "title": "The Amazing Digital Circus",
+        "year": "2023",
+        "rating": 4,
+        "done": true,
+        "state": "",
+        "eps": 9,
+        "watched": null,
+        "logged": "2026-12-07T03:49:33.000Z",
+        "url": "https://trakt.tv/shows/the-amazing-digital-circus",
+        "poster": "data/thumbs/serie-233619.webp"
+      },
       {
         "title": "Your Friendly Neighborhood Spider-Man",
         "year": "2025",
@@ -2486,7 +2499,7 @@
         "rating": 5,
         "done": false,
         "state": "",
-        "eps": 52,
+        "eps": 43,
         "watched": null,
         "logged": "2026-12-06T15:10:19.000Z",
         "url": "https://trakt.tv/shows/game-of-thrones",
@@ -2512,7 +2525,7 @@
         "rating": 5,
         "done": false,
         "state": "",
-        "eps": 52,
+        "eps": 43,
         "watched": null,
         "logged": "2026-12-06T15:10:19.000Z",
         "url": "https://trakt.tv/shows/game-of-thrones",
@@ -2567,27 +2580,27 @@
         "poster": "data/thumbs/serie-139960.webp"
       },
       {
-        "title": "Dragons",
-        "year": "2012",
+        "title": "The Amazing Digital Circus",
+        "year": "2023",
         "rating": 4,
-        "done": false,
+        "done": true,
         "state": "",
-        "eps": 23,
+        "eps": 9,
         "watched": null,
-        "logged": "2026-12-06T15:16:08.000Z",
-        "url": "https://trakt.tv/shows/dragons",
-        "poster": "data/thumbs/serie-44060.webp"
+        "logged": "2026-12-07T03:49:33.000Z",
+        "url": "https://trakt.tv/shows/the-amazing-digital-circus",
+        "poster": "data/thumbs/serie-233619.webp"
       }
     ],
     "stats": {
-      "series": 11,
+      "series": 12,
       "episodes": 250,
-      "minutes": 13231,
+      "minutes": 13010,
       "src": {
-        "watched": 11,
+        "watched": 12,
         "history": 250,
-        "ratings": 11,
-        "at": "2026-12-07T03:07:09.113Z"
+        "ratings": 12,
+        "at": "2026-12-07T05:25:21.291Z"
       },
       "avg": 4.2
     }
