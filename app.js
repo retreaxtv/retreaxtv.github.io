@@ -601,7 +601,7 @@
         </div>
         <div class="rv-body">
           <h3>${esc(r.title)} <span class="year">${esc(r.year)}</span>${site !== 'Pile of Games' && isNew(r.watched) ? ' <span class="new inline">Neu</span>' : ''}</h3>
-          <p class="meta">${stars(r.rating)}${r.liked ? '<span class="heart" aria-label="Gefällt mir">♥</span>' : ''}${r.rewatch ? '<span class="pill">Rewatch</span>' : ''}${r.done ? `<span class="pill">${site === 'Pile of Games' ? 'Durchgespielt' : 'Fertig geschaut'}</span>` : ''}${r.state ? `<span class="pill">${esc(r.state)}</span>` : ''}${r.eps ? `<span class="pill hours">${Number(r.eps).toLocaleString('de-DE')} ${r.eps === 1 ? 'Folge' : 'Folgen'}</span>` : ''}${r.hours ? `<span class="pill hours">${Number(r.hours).toLocaleString('de-DE')} Std.</span>` : ''}${site === 'Pile of Games' ? '' : `<span class="when">${esc(ago(r.watched))}</span>`}</p>
+          <p class="meta">${stars(r.rating)}${r.liked ? '<span class="heart" aria-label="Gefällt mir">♥</span>' : ''}${r.rewatch ? '<span class="pill">Rewatch</span>' : ''}${r.done ? `<span class="pill">${site === 'Pile of Games' ? 'Durchgespielt' : 'Fertig geschaut'}</span>` : ''}${r.state ? `<span class="pill">${esc(r.state)}</span>` : ''}${r.eps ? `<span class="pill hours">${Number(r.eps).toLocaleString('de-DE')} ${r.eps === 1 ? 'Folge' : 'Folgen'}</span>` : ''}${r.hours ? `<span class="pill hours">${Number(r.hours).toLocaleString('de-DE')} Std.</span>` : ''}${site === 'Pile of Games' || site === 'MyAnimeList' ? '' : `<span class="when">${esc(ago(r.watched))}</span>`}</p>
           ${r.spoiler
             ? `<p class="spoiler">Enthält Spoiler – auf ${esc(site)} lesen</p>`
             : r.text ? `<p class="rv-text">${esc(r.text)}</p>` : ''}
