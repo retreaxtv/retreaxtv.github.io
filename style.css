@@ -359,10 +359,14 @@ body.cinema .cinema-btn{background:#000000c0;border-color:#ffffff40;color:#fff}
 .pz-rank input:focus{outline:2px solid var(--bulb);outline-offset:1px}
 .pz-rank .btn{min-height:40px;padding:6px 16px}
 .pz-rank-msg{flex-basis:100%;margin:0;font-size:13px;color:var(--soft)}
+.pz-sent-box{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .pz-sent{margin:0;color:#00e054;font-weight:600}
-.pz-board{margin-top:22px}
-.pz-board h3{margin:0 0 10px;font:800 24px "Big Shoulders Display",sans-serif}
-.pz-board-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px;max-width:560px}
+.pz-board-btn{min-height:38px;padding:6px 14px}
+.pz-side.board-mode .pz-lead,.pz-side.board-mode .pz-tries{display:none}
+.pz-board-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.pz-board-head h3{margin:0;font:800 28px/1.1 "Big Shoulders Display",sans-serif}
+.pz-board-head .btn{min-height:38px;padding:6px 14px}
+.pz-board-list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
 .pz-board-list li{display:grid;grid-template-columns:34px minmax(0,1fr) auto 56px;align-items:center;gap:10px;padding:8px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
 .pz-board-list li.me{border-color:var(--bulb)}
 .pz-board-list li.empty{display:block;color:var(--soft)}

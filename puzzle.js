@@ -169,23 +169,35 @@
       return t;
     };
     const showBoard = (b) => {
-      const box = $('pzBoard');
-      if (!box || !b) return;
+      const list = $('pzBoardList');
+      if (!list || !b) return;
       const me = store.get('pzName', '');
       $('pzBoardMonth').textContent = monthName(b.month);
-      $('pzBoardList').innerHTML = b.top.length ? b.top.map((p, i) => `<li${me && p.name.toLowerCase() === me.toLowerCase() ? ' class="me"' : ''}>
+      list.innerHTML = b.top.length ? b.top.map((p, i) => `<li${me && p.name.toLowerCase() === me.toLowerCase() ? ' class="me"' : ''}>
         <b class="pz-rank-no">${i + 1}.</b><span class="pz-rank-name">${esc(p.name)}</span><span class="pz-rank-days">${p.days} Rätsel</span><b class="pz-rank-pts">${p.points}</b></li>`).join('')
-        : '<li class="empty">Noch keine Einträge in diesem Monat. Sei als Erstes dabei!</li>';
-      box.hidden = false;
+        : '<li class="empty">Noch keine Einträge in diesem Monat.</li>';
     };
     const loadBoard = async () => {
-      if (!BOARD) return;
-      try { const r = await fetch(BOARD + '/board', { cache: 'no-store' }); if (r.ok) showBoard(await r.json()); } catch {}
+      try {
+        const r = await fetch(BOARD + '/board', { cache: 'no-store' });
+        if (!r.ok) throw 0;
+        showBoard(await r.json());
+      } catch { const l = $('pzBoardList'); if (l) l.innerHTML = '<li class="empty">Die Rangliste ist gerade nicht erreichbar.</li>'; }
     };
+    // Rangliste in der Rätsel-Box statt des Ergebnisses
+    let boardView = false;
+    const boardHtml = () => `
+      <div class="pz-board">
+        <div class="pz-board-head"><h3>Rangliste <span id="pzBoardMonth">${monthName(today().slice(0, 7))}</span></h3>
+          <button type="button" class="btn ghost" id="pzBoardBack">← Zurück</button></div>
+        <ol class="pz-board-list" id="pzBoardList"><li class="empty">Lädt…</li></ol>
+        <p class="pz-note">Löse das Rätsel von heute und trag deinen Namen ein. 1. Versuch 6 Punkte, 2. Versuch 5 Punkte … 6. Versuch 1 Punkt. Jeden Monat geht es von vorne los.</p>
+      </div>`;
     const rankForm = () => {
       if (!BOARD || !live || !state.won) return '';
       const sent = store.get('pzSent:' + day, null);
-      if (sent) return `<p class="pz-sent">✓ Eingetragen als <b>${esc(sent.name)}</b> · +${sent.points} Punkte</p>`;
+      if (sent) return `<div class="pz-sent-box"><p class="pz-sent">✓ Eingetragen als <b>${esc(sent.name)}</b> · +${sent.points} Punkte</p>
+          <button type="button" class="btn ghost pz-board-btn" id="pzBoardBtn">🏆 Monatliche Rangliste</button></div>`;
       return `<form class="pz-rank" id="pzRank" autocomplete="off">
           <label class="visually-hidden" for="pzName">Dein Name für die Rangliste</label>
           <input type="text" id="pzName" maxlength="20" placeholder="Dein Name" value="${esc(store.get('pzName', ''))}">
@@ -208,7 +220,6 @@
         store.set('pzName', j.name);
         store.set('pzSent:' + day, { name: j.name, points: j.points });
         render();
-        showBoard(j.board);
       } catch { msg.textContent = 'Keine Verbindung zur Rangliste. Versuch es später nochmal.'; btn.disabled = false; }
     };
 
@@ -243,7 +254,14 @@
       const res = $('pzResult');
       res.hidden = !state.done;
       archive();
+      res.closest('.pz-side').classList.toggle('board-mode', state.done && boardView);
       if (!state.done) return;
+      if (boardView) {
+        res.innerHTML = boardHtml();
+        $('pzBoardBack').addEventListener('click', () => { boardView = false; render(); });
+        loadBoard();
+        return;
+      }
       const st = stats();
       res.innerHTML = `
         <div class="pz-top"><p class="pz-verdict">${state.won ? `Richtig! Geschafft mit ${state.guesses.length} von ${MAX} Versuchen.` : 'Leider nicht erraten.'}</p>${rankForm()}</div>
@@ -268,6 +286,7 @@
         if (today() !== todayAtStart) { clearInterval(timer); todayAtStart = today(); if (live) open(todayAtStart); }
       }, 1000);
       $('pzRank')?.addEventListener('submit', sendRank);
+      $('pzBoardBtn')?.addEventListener('click', () => { boardView = true; render(); });
       $('pzShare').addEventListener('click', async () => {
         const text = share();
         const b = $('pzShare');
@@ -290,6 +309,7 @@
         try { im = await loadImg(a.poster); } catch { bad.add(a.poster); }
       }
       if (!im) return false;
+      boardView = false;
       day = d; no = dayNo(d); answer = a; img = im; live = d === today();
       key = 'pz:' + d;
       state = store.get(key, { guesses: [], done: false, won: false });
@@ -352,7 +372,7 @@
       if (await open(b.dataset.day)) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    if (await open(today())) { section.hidden = false; loadBoard(); }
+    if (await open(today())) section.hidden = false;
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
