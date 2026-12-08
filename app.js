@@ -498,7 +498,7 @@
       $('lbLinkText').textContent = k.linkText;
       $('lbDots').hidden = kind !== 'films';
       $('pogIcon').hidden = kind !== 'games';
-      $('alIcon').hidden = kind !== 'anime';
+      { const ai = $('alIcon') || $('malIcon'); if (ai) ai.hidden = kind !== 'anime'; } // malIcon: alte, zwischengespeicherte Seite
       $('traktIcon').hidden = kind !== 'series';
       const tiles = k.tiles();
       const el = $('lbStats');
