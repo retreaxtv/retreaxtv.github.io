@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T10:33:24.256Z",
+  "updated": "2026-12-08T11:06:37.542Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -1025,6 +1025,18 @@
   "anime": {
     "recent": [
       {
+        "title": "JoJo's Bizarre Adventure (TV)",
+        "alt": "JoJo no Kimyou na Bouken (TV)",
+        "year": "2012",
+        "rating": null,
+        "done": false,
+        "state": "Abgebrochen",
+        "eps": 4,
+        "watched": "2026-12-08T10:38:26.000Z",
+        "url": "https://anilist.co/anime/14719",
+        "poster": "data/thumbs/anime-al-14719.jpg"
+      },
+      {
         "title": "Re:ZERO -Starting Life in Another World-",
         "alt": "Re:Zero kara Hajimeru Isekai Seikatsu",
         "year": "2016",
@@ -1140,42 +1152,21 @@
         "watched": "2026-12-08T10:20:54.000Z",
         "url": "https://anilist.co/anime/153288",
         "poster": "data/thumbs/anime-al-153288.jpg"
-      },
-      {
-        "title": "Fire Force",
-        "alt": "Enen no Shouboutai",
-        "year": "2019",
-        "rating": 4.5,
-        "done": true,
-        "state": "",
-        "eps": 60,
-        "seasons": 3,
-        "parts": [
-          {
-            "title": "Fire Force",
-            "alt": "Enen no Shouboutai",
-            "rating": 4.5,
-            "state": ""
-          },
-          {
-            "title": "Fire Force Season 2",
-            "alt": "Enen no Shouboutai: Ni no Shou",
-            "rating": 4,
-            "state": ""
-          },
-          {
-            "title": "Fire Force Season 3",
-            "alt": "Enen no Shouboutai: San no Shou",
-            "rating": 4.5,
-            "state": ""
-          }
-        ],
-        "watched": "2026-12-08T10:20:43.000Z",
-        "url": "https://anilist.co/anime/105310",
-        "poster": "data/thumbs/anime-al-105310.jpg"
       }
     ],
     "all": [
+      {
+        "title": "JoJo's Bizarre Adventure (TV)",
+        "alt": "JoJo no Kimyou na Bouken (TV)",
+        "year": "2012",
+        "rating": null,
+        "done": false,
+        "state": "Abgebrochen",
+        "eps": 4,
+        "watched": "2026-12-08T10:38:26.000Z",
+        "url": "https://anilist.co/anime/14719",
+        "poster": "data/thumbs/anime-al-14719.jpg"
+      },
       {
         "title": "Re:ZERO -Starting Life in Another World-",
         "alt": "Re:Zero kara Hajimeru Isekai Seikatsu",
@@ -1451,18 +1442,6 @@
         "watched": "2026-12-08T09:54:50.000Z",
         "url": "https://anilist.co/anime/139274",
         "poster": "data/thumbs/anime-al-139274.jpg"
-      },
-      {
-        "title": "JoJo's Bizarre Adventure (TV)",
-        "alt": "JoJo no Kimyou na Bouken (TV)",
-        "year": "2012",
-        "rating": null,
-        "done": false,
-        "state": "Abgebrochen",
-        "eps": 4,
-        "watched": "2025-10-28T12:20:51.000Z",
-        "url": "https://anilist.co/anime/14719",
-        "poster": "data/thumbs/anime-al-14719.jpg"
       },
       {
         "title": "SAKAMOTO DAYS",
@@ -2864,7 +2843,7 @@
         "watched": 12,
         "history": 250,
         "ratings": 12,
-        "at": "2026-12-08T10:33:24.250Z"
+        "at": "2026-12-08T11:06:37.537Z"
       },
       "avg": 4.1
     }
