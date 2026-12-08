@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T10:09:57.187Z",
+  "updated": "2026-12-08T10:33:24.256Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -1025,80 +1025,410 @@
   "anime": {
     "recent": [
       {
-        "title": "The Fragrant Flower Blooms With Dignity",
-        "alt": "Kaoru Hana wa Rin to Saku",
-        "year": "2025",
+        "title": "Re:ZERO -Starting Life in Another World-",
+        "alt": "Re:Zero kara Hajimeru Isekai Seikatsu",
+        "year": "2016",
+        "rating": 4,
+        "done": true,
+        "state": "",
+        "eps": 54,
+        "seasons": 3,
+        "parts": [
+          {
+            "title": "Re:ZERO -Starting Life in Another World-",
+            "alt": "Re:Zero kara Hajimeru Isekai Seikatsu",
+            "rating": 4,
+            "state": ""
+          },
+          {
+            "title": "Re:ZERO -Starting Life in Another World- Season 2",
+            "alt": "Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season",
+            "rating": 4,
+            "state": ""
+          },
+          {
+            "title": "Re:ZERO -Starting Life in Another World- Season 3",
+            "alt": "Re:Zero kara Hajimeru Isekai Seikatsu 3rd Season",
+            "rating": 4,
+            "state": ""
+          }
+        ],
+        "watched": "2026-12-08T10:23:24.000Z",
+        "url": "https://anilist.co/anime/21355",
+        "poster": "data/thumbs/anime-al-21355.jpg"
+      },
+      {
+        "title": "Classroom of the Elite",
+        "alt": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e",
+        "year": "2017",
         "rating": 3.5,
         "done": true,
         "state": "",
-        "eps": 13,
-        "watched": "2026-12-08T10:06:47.000Z",
-        "url": "https://anilist.co/anime/181444",
-        "poster": "data/thumbs/anime-al-181444.jpg"
+        "eps": 38,
+        "seasons": 3,
+        "parts": [
+          {
+            "title": "Classroom of the Elite",
+            "alt": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e",
+            "rating": 4,
+            "state": ""
+          },
+          {
+            "title": "Classroom of the Elite Season 2",
+            "alt": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 2nd Season",
+            "rating": 4,
+            "state": ""
+          },
+          {
+            "title": "Classroom of the Elite Season 3",
+            "alt": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 3rd Season",
+            "rating": 3.5,
+            "state": ""
+          }
+        ],
+        "watched": "2026-12-08T10:23:03.000Z",
+        "url": "https://anilist.co/anime/98659",
+        "poster": "data/thumbs/anime-al-98659.jpg"
       },
       {
-        "title": "Mobile Suit Gundam: The Witch from Mercury",
-        "alt": "Kidou Senshi Gundam: Suisei no Majo",
-        "year": "2022",
-        "rating": 3.5,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2026-12-08T09:54:50.000Z",
-        "url": "https://anilist.co/anime/139274",
-        "poster": "data/thumbs/anime-al-139274.jpg"
-      },
-      {
-        "title": "JoJo's Bizarre Adventure (TV)",
-        "alt": "JoJo no Kimyou na Bouken (TV)",
-        "year": "2012",
-        "rating": null,
-        "done": false,
-        "state": "Abgebrochen",
-        "eps": 4,
-        "watched": "2025-10-28T12:20:51.000Z",
-        "url": "https://anilist.co/anime/14719",
-        "poster": "data/thumbs/anime-al-14719.jpg"
-      },
-      {
-        "title": "Death Note",
-        "alt": "DEATH NOTE",
-        "year": "2006",
-        "rating": null,
-        "done": false,
-        "state": "Schaut gerade",
-        "eps": null,
-        "watched": "2025-10-28T12:19:25.000Z",
-        "url": "https://anilist.co/anime/1535",
-        "poster": "data/thumbs/anime-al-1535.jpg"
-      },
-      {
-        "title": "SAKAMOTO DAYS",
+        "title": "Star Wars: Visions",
         "alt": "",
-        "year": "2025",
-        "rating": null,
+        "year": "2021",
+        "rating": 2.5,
         "done": false,
         "state": "Abgebrochen",
-        "eps": 3,
-        "watched": "2025-10-28T12:16:50.000Z",
-        "url": "https://anilist.co/anime/177709",
-        "poster": "data/thumbs/anime-al-177709.jpg"
+        "eps": 5,
+        "watched": "2026-12-08T10:21:59.000Z",
+        "url": "https://anilist.co/anime/138060",
+        "poster": "data/thumbs/anime-al-138060.jpg"
       },
       {
-        "title": "Takopi's Original Sin",
-        "alt": "Takopii no Genzai",
-        "year": "2025",
+        "title": "Suzume",
+        "alt": "Suzume no Tojimari",
+        "year": "2022",
+        "rating": 3,
+        "done": true,
+        "state": "",
+        "eps": 1,
+        "watched": "2026-12-08T10:21:25.000Z",
+        "url": "https://anilist.co/anime/142770",
+        "poster": "data/thumbs/anime-al-142770.jpg"
+      },
+      {
+        "title": "Kaiju No. 8",
+        "alt": "Kaijuu 8-gou",
+        "year": "2024",
+        "rating": 4,
+        "done": true,
+        "state": "",
+        "eps": 23,
+        "seasons": 2,
+        "parts": [
+          {
+            "title": "Kaiju No. 8",
+            "alt": "Kaijuu 8-gou",
+            "rating": 4.5,
+            "state": ""
+          },
+          {
+            "title": "Kaiju No. 8 Season 2",
+            "alt": "Kaijuu 8-gou 2nd Season",
+            "rating": 3.5,
+            "state": ""
+          }
+        ],
+        "watched": "2026-12-08T10:20:54.000Z",
+        "url": "https://anilist.co/anime/153288",
+        "poster": "data/thumbs/anime-al-153288.jpg"
+      },
+      {
+        "title": "Fire Force",
+        "alt": "Enen no Shouboutai",
+        "year": "2019",
         "rating": 4.5,
         "done": true,
         "state": "",
-        "eps": 6,
-        "watched": "2025-10-28T12:11:38.000Z",
-        "url": "https://anilist.co/anime/185407",
-        "poster": "data/thumbs/anime-al-185407.jpg"
+        "eps": 60,
+        "seasons": 3,
+        "parts": [
+          {
+            "title": "Fire Force",
+            "alt": "Enen no Shouboutai",
+            "rating": 4.5,
+            "state": ""
+          },
+          {
+            "title": "Fire Force Season 2",
+            "alt": "Enen no Shouboutai: Ni no Shou",
+            "rating": 4,
+            "state": ""
+          },
+          {
+            "title": "Fire Force Season 3",
+            "alt": "Enen no Shouboutai: San no Shou",
+            "rating": 4.5,
+            "state": ""
+          }
+        ],
+        "watched": "2026-12-08T10:20:43.000Z",
+        "url": "https://anilist.co/anime/105310",
+        "poster": "data/thumbs/anime-al-105310.jpg"
       }
     ],
     "all": [
       {
+        "title": "Re:ZERO -Starting Life in Another World-",
+        "alt": "Re:Zero kara Hajimeru Isekai Seikatsu",
+        "year": "2016",
+        "rating": 4,
+        "done": true,
+        "state": "",
+        "eps": 54,
+        "seasons": 3,
+        "parts": [
+          {
+            "title": "Re:ZERO -Starting Life in Another World-",
+            "alt": "Re:Zero kara Hajimeru Isekai Seikatsu",
+            "rating": 4,
+            "state": ""
+          },
+          {
+            "title": "Re:ZERO -Starting Life in Another World- Season 2",
+            "alt": "Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season",
+            "rating": 4,
+            "state": ""
+          },
+          {
+            "title": "Re:ZERO -Starting Life in Another World- Season 3",
+            "alt": "Re:Zero kara Hajimeru Isekai Seikatsu 3rd Season",
+            "rating": 4,
+            "state": ""
+          }
+        ],
+        "watched": "2026-12-08T10:23:24.000Z",
+        "url": "https://anilist.co/anime/21355",
+        "poster": "data/thumbs/anime-al-21355.jpg"
+      },
+      {
+        "title": "Classroom of the Elite",
+        "alt": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e",
+        "year": "2017",
+        "rating": 3.5,
+        "done": true,
+        "state": "",
+        "eps": 38,
+        "seasons": 3,
+        "parts": [
+          {
+            "title": "Classroom of the Elite",
+            "alt": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e",
+            "rating": 4,
+            "state": ""
+          },
+          {
+            "title": "Classroom of the Elite Season 2",
+            "alt": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 2nd Season",
+            "rating": 4,
+            "state": ""
+          },
+          {
+            "title": "Classroom of the Elite Season 3",
+            "alt": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 3rd Season",
+            "rating": 3.5,
+            "state": ""
+          }
+        ],
+        "watched": "2026-12-08T10:23:03.000Z",
+        "url": "https://anilist.co/anime/98659",
+        "poster": "data/thumbs/anime-al-98659.jpg"
+      },
+      {
+        "title": "Star Wars: Visions",
+        "alt": "",
+        "year": "2021",
+        "rating": 2.5,
+        "done": false,
+        "state": "Abgebrochen",
+        "eps": 5,
+        "watched": "2026-12-08T10:21:59.000Z",
+        "url": "https://anilist.co/anime/138060",
+        "poster": "data/thumbs/anime-al-138060.jpg"
+      },
+      {
+        "title": "Suzume",
+        "alt": "Suzume no Tojimari",
+        "year": "2022",
+        "rating": 3,
+        "done": true,
+        "state": "",
+        "eps": 1,
+        "watched": "2026-12-08T10:21:25.000Z",
+        "url": "https://anilist.co/anime/142770",
+        "poster": "data/thumbs/anime-al-142770.jpg"
+      },
+      {
+        "title": "Kaiju No. 8",
+        "alt": "Kaijuu 8-gou",
+        "year": "2024",
+        "rating": 4,
+        "done": true,
+        "state": "",
+        "eps": 23,
+        "seasons": 2,
+        "parts": [
+          {
+            "title": "Kaiju No. 8",
+            "alt": "Kaijuu 8-gou",
+            "rating": 4.5,
+            "state": ""
+          },
+          {
+            "title": "Kaiju No. 8 Season 2",
+            "alt": "Kaijuu 8-gou 2nd Season",
+            "rating": 3.5,
+            "state": ""
+          }
+        ],
+        "watched": "2026-12-08T10:20:54.000Z",
+        "url": "https://anilist.co/anime/153288",
+        "poster": "data/thumbs/anime-al-153288.jpg"
+      },
+      {
+        "title": "Fire Force",
+        "alt": "Enen no Shouboutai",
+        "year": "2019",
+        "rating": 4.5,
+        "done": true,
+        "state": "",
+        "eps": 60,
+        "seasons": 3,
+        "parts": [
+          {
+            "title": "Fire Force",
+            "alt": "Enen no Shouboutai",
+            "rating": 4.5,
+            "state": ""
+          },
+          {
+            "title": "Fire Force Season 2",
+            "alt": "Enen no Shouboutai: Ni no Shou",
+            "rating": 4,
+            "state": ""
+          },
+          {
+            "title": "Fire Force Season 3",
+            "alt": "Enen no Shouboutai: San no Shou",
+            "rating": 4.5,
+            "state": ""
+          }
+        ],
+        "watched": "2026-12-08T10:20:43.000Z",
+        "url": "https://anilist.co/anime/105310",
+        "poster": "data/thumbs/anime-al-105310.jpg"
+      },
+      {
+        "title": "Chainsaw Man – The Movie: Reze Arc",
+        "alt": "Chainsaw Man: Reze-hen",
+        "year": "2025",
+        "rating": 4.5,
+        "done": true,
+        "state": "",
+        "eps": 1,
+        "watched": "2026-12-08T10:19:27.000Z",
+        "url": "https://anilist.co/anime/171627",
+        "poster": "data/thumbs/anime-al-171627.jpg"
+      },
+      {
+        "title": "Assassination Classroom",
+        "alt": "Ansatsu Kyoushitsu",
+        "year": "2015",
+        "rating": 3.5,
+        "done": true,
+        "state": "",
+        "eps": 47,
+        "seasons": 2,
+        "parts": [
+          {
+            "title": "Assassination Classroom",
+            "alt": "Ansatsu Kyoushitsu",
+            "rating": 3.5,
+            "state": ""
+          },
+          {
+            "title": "Assassination Classroom Second Season",
+            "alt": "Ansatsu Kyoushitsu 2nd Season",
+            "rating": 3.5,
+            "state": ""
+          }
+        ],
+        "watched": "2026-12-08T10:19:23.000Z",
+        "url": "https://anilist.co/anime/20755",
+        "poster": "data/thumbs/anime-al-20755.jpg"
+      },
+      {
+        "title": "A Sign of Affection",
+        "alt": "Yubisaki to Renren",
+        "year": "2024",
+        "rating": 3.5,
+        "done": true,
+        "state": "",
+        "eps": 12,
+        "watched": "2026-12-08T10:19:10.000Z",
+        "url": "https://anilist.co/anime/166794",
+        "poster": "data/thumbs/anime-al-166794.jpg"
+      },
+      {
+        "title": "Horimiya",
+        "alt": "",
+        "year": "2021",
+        "rating": 4,
+        "done": true,
+        "state": "",
+        "eps": 13,
+        "watched": "2026-12-08T10:18:57.000Z",
+        "url": "https://anilist.co/anime/124080",
+        "poster": "data/thumbs/anime-al-124080.jpg"
+      },
+      {
+        "title": "Cyberpunk: Edgerunners",
+        "alt": "",
+        "year": "2022",
+        "rating": 4.5,
+        "done": true,
+        "state": "",
+        "eps": 10,
+        "watched": "2026-12-08T10:18:38.000Z",
+        "url": "https://anilist.co/anime/120377",
+        "poster": "data/thumbs/anime-al-120377.jpg"
+      },
+      {
+        "title": "86 EIGHTY-SIX",
+        "alt": "86: Eighty Six",
+        "year": "2021",
+        "rating": 5,
+        "done": true,
+        "state": "",
+        "eps": 23,
+        "seasons": 2,
+        "parts": [
+          {
+            "title": "86 EIGHTY-SIX",
+            "alt": "86: Eighty Six",
+            "rating": 4.5,
+            "state": ""
+          },
+          {
+            "title": "86 EIGHTY-SIX Part 2",
+            "alt": "86: Eighty Six Part 2",
+            "rating": 5,
+            "state": ""
+          }
+        ],
+        "watched": "2026-12-08T10:18:19.000Z",
+        "url": "https://anilist.co/anime/116589",
+        "poster": "data/thumbs/anime-al-116589.jpg"
+      },
+      {
         "title": "The Fragrant Flower Blooms With Dignity",
         "alt": "Kaoru Hana wa Rin to Saku",
         "year": "2025",
@@ -1133,18 +1463,6 @@
         "watched": "2025-10-28T12:20:51.000Z",
         "url": "https://anilist.co/anime/14719",
         "poster": "data/thumbs/anime-al-14719.jpg"
-      },
-      {
-        "title": "Death Note",
-        "alt": "DEATH NOTE",
-        "year": "2006",
-        "rating": null,
-        "done": false,
-        "state": "Schaut gerade",
-        "eps": null,
-        "watched": "2025-10-28T12:19:25.000Z",
-        "url": "https://anilist.co/anime/1535",
-        "poster": "data/thumbs/anime-al-1535.jpg"
       },
       {
         "title": "SAKAMOTO DAYS",
@@ -1231,38 +1549,29 @@
         "poster": "data/thumbs/anime-al-1689.jpg"
       },
       {
-        "title": "Star Wars: Visions",
-        "alt": "",
-        "year": "2021",
-        "rating": 2.5,
-        "done": false,
-        "state": "Schaut gerade",
-        "eps": 5,
-        "watched": "2025-10-28T12:04:34.000Z",
-        "url": "https://anilist.co/anime/138060",
-        "poster": "data/thumbs/anime-al-138060.jpg"
-      },
-      {
-        "title": "Rent-a-Girlfriend Season 2",
-        "alt": "Kanojo, Okarishimasu 2nd Season",
-        "year": "2022",
-        "rating": 1.5,
-        "done": false,
-        "state": "Abgebrochen",
-        "eps": 2,
-        "watched": "2025-10-28T12:04:12.000Z",
-        "url": "https://anilist.co/anime/124410",
-        "poster": "data/thumbs/anime-al-124410.jpg"
-      },
-      {
         "title": "Rent-a-Girlfriend",
         "alt": "Kanojo, Okarishimasu",
         "year": "2020",
-        "rating": 2.5,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2025-10-28T12:03:51.000Z",
+        "rating": 2,
+        "done": false,
+        "state": "Abgebrochen",
+        "eps": 14,
+        "seasons": 2,
+        "parts": [
+          {
+            "title": "Rent-a-Girlfriend",
+            "alt": "Kanojo, Okarishimasu",
+            "rating": 2.5,
+            "state": ""
+          },
+          {
+            "title": "Rent-a-Girlfriend Season 2",
+            "alt": "Kanojo, Okarishimasu 2nd Season",
+            "rating": 1.5,
+            "state": "Abgebrochen"
+          }
+        ],
+        "watched": "2025-10-28T12:04:12.000Z",
         "url": "https://anilist.co/anime/113813",
         "poster": "data/thumbs/anime-al-113813.jpg"
       },
@@ -1279,26 +1588,29 @@
         "poster": "data/thumbs/anime-al-151801.jpg"
       },
       {
-        "title": "BEASTARS Season 2",
-        "alt": "BEASTARS 2nd Season",
-        "year": "2021",
-        "rating": 2.5,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2025-10-28T12:02:28.000Z",
-        "url": "https://anilist.co/anime/114194",
-        "poster": "data/thumbs/anime-al-114194.jpg"
-      },
-      {
         "title": "BEASTARS",
         "alt": "",
         "year": "2019",
         "rating": 2.5,
         "done": true,
         "state": "",
-        "eps": 12,
-        "watched": "2025-10-28T12:02:22.000Z",
+        "eps": 24,
+        "seasons": 2,
+        "parts": [
+          {
+            "title": "BEASTARS",
+            "alt": "",
+            "rating": 2.5,
+            "state": ""
+          },
+          {
+            "title": "BEASTARS Season 2",
+            "alt": "BEASTARS 2nd Season",
+            "rating": 2.5,
+            "state": ""
+          }
+        ],
+        "watched": "2025-10-28T12:02:28.000Z",
         "url": "https://anilist.co/anime/107660",
         "poster": "data/thumbs/anime-al-107660.jpg"
       },
@@ -1471,18 +1783,6 @@
         "poster": "data/thumbs/anime-al-4224.jpg"
       },
       {
-        "title": "A Sign of Affection",
-        "alt": "Yubisaki to Renren",
-        "year": "2024",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2025-10-28T11:56:42.000Z",
-        "url": "https://anilist.co/anime/166794",
-        "poster": "data/thumbs/anime-al-166794.jpg"
-      },
-      {
         "title": "WIND BREAKER",
         "alt": "",
         "year": "2024",
@@ -1579,26 +1879,29 @@
         "poster": "data/thumbs/anime-al-141014.jpg"
       },
       {
-        "title": "BLUE LOCK Season 2",
-        "alt": "Blue Lock VS. U-20 JAPAN",
-        "year": "2024",
-        "rating": 3.5,
-        "done": true,
-        "state": "",
-        "eps": 14,
-        "watched": "2025-10-28T11:53:13.000Z",
-        "url": "https://anilist.co/anime/163146",
-        "poster": "data/thumbs/anime-al-163146.jpg"
-      },
-      {
         "title": "BLUE LOCK",
         "alt": "Blue Lock",
         "year": "2022",
         "rating": 3.5,
         "done": true,
         "state": "",
-        "eps": 24,
-        "watched": "2025-10-28T11:53:08.000Z",
+        "eps": 38,
+        "seasons": 2,
+        "parts": [
+          {
+            "title": "BLUE LOCK",
+            "alt": "Blue Lock",
+            "rating": 3.5,
+            "state": ""
+          },
+          {
+            "title": "BLUE LOCK Season 2",
+            "alt": "Blue Lock VS. U-20 JAPAN",
+            "rating": 3.5,
+            "state": ""
+          }
+        ],
+        "watched": "2025-10-28T11:53:13.000Z",
         "url": "https://anilist.co/anime/137822",
         "poster": "data/thumbs/anime-al-137822.jpg"
       },
@@ -1615,148 +1918,31 @@
         "poster": "data/thumbs/anime-al-130298.jpg"
       },
       {
-        "title": "Mushoku Tensei: Jobless Reincarnation Season 2",
-        "alt": "Mushoku Tensei II: Isekai Ittara Honki Dasu",
-        "year": "2023",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 13,
-        "watched": "2025-10-28T11:52:22.000Z",
-        "url": "https://anilist.co/anime/146065",
-        "poster": "data/thumbs/anime-al-146065.jpg"
-      },
-      {
         "title": "Mushoku Tensei: Jobless Reincarnation",
         "alt": "Mushoku Tensei: Isekai Ittara Honki Dasu",
         "year": "2021",
         "rating": 4,
         "done": true,
         "state": "",
-        "eps": 11,
-        "watched": "2025-10-28T11:52:16.000Z",
+        "eps": 24,
+        "seasons": 2,
+        "parts": [
+          {
+            "title": "Mushoku Tensei: Jobless Reincarnation",
+            "alt": "Mushoku Tensei: Isekai Ittara Honki Dasu",
+            "rating": 4,
+            "state": ""
+          },
+          {
+            "title": "Mushoku Tensei: Jobless Reincarnation Season 2",
+            "alt": "Mushoku Tensei II: Isekai Ittara Honki Dasu",
+            "rating": 4,
+            "state": ""
+          }
+        ],
+        "watched": "2025-10-28T11:52:22.000Z",
         "url": "https://anilist.co/anime/108465",
         "poster": "data/thumbs/anime-al-108465.jpg"
-      },
-      {
-        "title": "Fire Force Season 2",
-        "alt": "Enen no Shouboutai: Ni no Shou",
-        "year": "2020",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 24,
-        "watched": "2025-10-28T11:51:54.000Z",
-        "url": "https://anilist.co/anime/114236",
-        "poster": "data/thumbs/anime-al-114236.jpg"
-      },
-      {
-        "title": "Fire Force",
-        "alt": "Enen no Shouboutai",
-        "year": "2019",
-        "rating": 4.5,
-        "done": true,
-        "state": "",
-        "eps": 24,
-        "watched": "2025-10-28T11:51:04.000Z",
-        "url": "https://anilist.co/anime/105310",
-        "poster": "data/thumbs/anime-al-105310.jpg"
-      },
-      {
-        "title": "Classroom of the Elite Season 3",
-        "alt": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 3rd Season",
-        "year": "2024",
-        "rating": null,
-        "done": false,
-        "state": "Schaut gerade",
-        "eps": null,
-        "watched": "2025-10-28T11:50:23.000Z",
-        "url": "https://anilist.co/anime/146066",
-        "poster": "data/thumbs/anime-al-146066.jpg"
-      },
-      {
-        "title": "Classroom of the Elite Season 2",
-        "alt": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 2nd Season",
-        "year": "2022",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 13,
-        "watched": "2025-10-28T11:50:18.000Z",
-        "url": "https://anilist.co/anime/145545",
-        "poster": "data/thumbs/anime-al-145545.jpg"
-      },
-      {
-        "title": "Classroom of the Elite",
-        "alt": "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e",
-        "year": "2017",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2025-10-28T11:50:13.000Z",
-        "url": "https://anilist.co/anime/98659",
-        "poster": "data/thumbs/anime-al-98659.jpg"
-      },
-      {
-        "title": "Re:ZERO -Starting Life in Another World- Season 3",
-        "alt": "Re:Zero kara Hajimeru Isekai Seikatsu 3rd Season",
-        "year": "2024",
-        "rating": null,
-        "done": false,
-        "state": "Schaut gerade",
-        "eps": null,
-        "watched": "2025-10-28T11:49:42.000Z",
-        "url": "https://anilist.co/anime/163134",
-        "poster": "data/thumbs/anime-al-163134.jpg"
-      },
-      {
-        "title": "Re:ZERO -Starting Life in Another World- Season 2",
-        "alt": "Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season",
-        "year": "2020",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 13,
-        "watched": "2025-10-28T11:49:11.000Z",
-        "url": "https://anilist.co/anime/108632",
-        "poster": "data/thumbs/anime-al-108632.jpg"
-      },
-      {
-        "title": "Re:ZERO -Starting Life in Another World-",
-        "alt": "Re:Zero kara Hajimeru Isekai Seikatsu",
-        "year": "2016",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 25,
-        "watched": "2025-10-28T11:49:03.000Z",
-        "url": "https://anilist.co/anime/21355",
-        "poster": "data/thumbs/anime-al-21355.jpg"
-      },
-      {
-        "title": "Assassination Classroom Second Season",
-        "alt": "Ansatsu Kyoushitsu 2nd Season",
-        "year": "2016",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 25,
-        "watched": "2025-10-28T11:48:39.000Z",
-        "url": "https://anilist.co/anime/21170",
-        "poster": "data/thumbs/anime-al-21170.jpg"
-      },
-      {
-        "title": "Assassination Classroom",
-        "alt": "Ansatsu Kyoushitsu",
-        "year": "2015",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 22,
-        "watched": "2025-10-28T11:48:34.000Z",
-        "url": "https://anilist.co/anime/20755",
-        "poster": "data/thumbs/anime-al-20755.jpg"
       },
       {
         "title": "HAIKYU!! The Dumpster Battle",
@@ -1783,38 +1969,35 @@
         "poster": "data/thumbs/anime-al-106625.jpg"
       },
       {
-        "title": "HAIKYU!! 3rd Season",
-        "alt": "Haikyuu!!: Karasuno Koukou VS Shiratorizawa Gakuen Koukou",
-        "year": "2016",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 10,
-        "watched": "2025-10-28T11:48:00.000Z",
-        "url": "https://anilist.co/anime/21698",
-        "poster": "data/thumbs/anime-al-21698.jpg"
-      },
-      {
-        "title": "HAIKYU!! 2nd Season",
-        "alt": "Haikyuu!! 2nd Season",
-        "year": "2015",
-        "rating": 4.5,
-        "done": true,
-        "state": "",
-        "eps": 25,
-        "watched": "2025-10-28T11:47:52.000Z",
-        "url": "https://anilist.co/anime/20992",
-        "poster": "data/thumbs/anime-al-20992.jpg"
-      },
-      {
         "title": "HAIKYU!!",
         "alt": "Haikyuu!!",
         "year": "2014",
         "rating": 4.5,
         "done": true,
         "state": "",
-        "eps": 25,
-        "watched": "2025-10-28T11:47:39.000Z",
+        "eps": 60,
+        "seasons": 3,
+        "parts": [
+          {
+            "title": "HAIKYU!!",
+            "alt": "Haikyuu!!",
+            "rating": 4.5,
+            "state": ""
+          },
+          {
+            "title": "HAIKYU!! 2nd Season",
+            "alt": "Haikyuu!! 2nd Season",
+            "rating": 4.5,
+            "state": ""
+          },
+          {
+            "title": "HAIKYU!! 3rd Season",
+            "alt": "Haikyuu!!: Karasuno Koukou VS Shiratorizawa Gakuen Koukou",
+            "rating": 4,
+            "state": ""
+          }
+        ],
+        "watched": "2025-10-28T11:48:00.000Z",
         "url": "https://anilist.co/anime/20464",
         "poster": "data/thumbs/anime-al-20464.jpg"
       },
@@ -1831,38 +2014,35 @@
         "poster": "data/thumbs/anime-al-21403.jpg"
       },
       {
-        "title": "Sword Art Online: Alicization",
-        "alt": "",
-        "year": "2018",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 24,
-        "watched": "2025-10-28T11:46:36.000Z",
-        "url": "https://anilist.co/anime/100182",
-        "poster": "data/thumbs/anime-al-100182.jpg"
-      },
-      {
-        "title": "Sword Art Online II",
-        "alt": "",
-        "year": "2014",
-        "rating": 2.5,
-        "done": true,
-        "state": "",
-        "eps": 24,
-        "watched": "2025-10-28T11:46:26.000Z",
-        "url": "https://anilist.co/anime/20594",
-        "poster": "data/thumbs/anime-al-20594.jpg"
-      },
-      {
         "title": "Sword Art Online",
         "alt": "",
         "year": "2012",
-        "rating": 4,
+        "rating": 3.5,
         "done": true,
         "state": "",
-        "eps": 25,
-        "watched": "2025-10-28T11:46:21.000Z",
+        "eps": 73,
+        "seasons": 3,
+        "parts": [
+          {
+            "title": "Sword Art Online",
+            "alt": "",
+            "rating": 4,
+            "state": ""
+          },
+          {
+            "title": "Sword Art Online II",
+            "alt": "",
+            "rating": 2.5,
+            "state": ""
+          },
+          {
+            "title": "Sword Art Online: Alicization",
+            "alt": "",
+            "rating": 4,
+            "state": ""
+          }
+        ],
+        "watched": "2025-10-28T11:46:36.000Z",
         "url": "https://anilist.co/anime/11757",
         "poster": "data/thumbs/anime-al-11757.jpg"
       },
@@ -1879,38 +2059,29 @@
         "poster": "data/thumbs/anime-al-154587.jpg"
       },
       {
-        "title": "Kaiju No. 8",
-        "alt": "Kaijuu 8-gou",
-        "year": "2024",
-        "rating": 4.5,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2025-10-28T11:45:33.000Z",
-        "url": "https://anilist.co/anime/153288",
-        "poster": "data/thumbs/anime-al-153288.jpg"
-      },
-      {
-        "title": "Solo Leveling Season 2 -Arise from the Shadow-",
-        "alt": "Ore dake Level Up na Ken: Season 2 - Arise from the Shadow",
-        "year": "2025",
-        "rating": 4.5,
-        "done": true,
-        "state": "",
-        "eps": 13,
-        "watched": "2025-10-28T11:45:08.000Z",
-        "url": "https://anilist.co/anime/176496",
-        "poster": "data/thumbs/anime-al-176496.jpg"
-      },
-      {
         "title": "Solo Leveling",
         "alt": "Ore dake Level Up na Ken",
         "year": "2024",
         "rating": 4,
         "done": true,
         "state": "",
-        "eps": 12,
-        "watched": "2025-10-28T11:45:03.000Z",
+        "eps": 25,
+        "seasons": 2,
+        "parts": [
+          {
+            "title": "Solo Leveling",
+            "alt": "Ore dake Level Up na Ken",
+            "rating": 4,
+            "state": ""
+          },
+          {
+            "title": "Solo Leveling Season 2 -Arise from the Shadow-",
+            "alt": "Ore dake Level Up na Ken: Season 2 - Arise from the Shadow",
+            "rating": 4.5,
+            "state": ""
+          }
+        ],
+        "watched": "2025-10-28T11:45:08.000Z",
         "url": "https://anilist.co/anime/151807",
         "poster": "data/thumbs/anime-al-151807.jpg"
       },
@@ -1937,30 +2108,6 @@
         "watched": "2025-10-28T11:41:57.000Z",
         "url": "https://anilist.co/anime/163132",
         "poster": "data/thumbs/anime-al-163132.jpg"
-      },
-      {
-        "title": "Horimiya",
-        "alt": "",
-        "year": "2021",
-        "rating": 4.5,
-        "done": true,
-        "state": "",
-        "eps": 13,
-        "watched": "2025-10-28T11:41:51.000Z",
-        "url": "https://anilist.co/anime/124080",
-        "poster": "data/thumbs/anime-al-124080.jpg"
-      },
-      {
-        "title": "Chainsaw Man – The Movie: Reze Arc",
-        "alt": "Chainsaw Man: Reze-hen",
-        "year": "2025",
-        "rating": 4.5,
-        "done": true,
-        "state": "",
-        "eps": 1,
-        "watched": "2025-10-28T11:41:33.000Z",
-        "url": "https://anilist.co/anime/171627",
-        "poster": "data/thumbs/anime-al-171627.jpg"
       },
       {
         "title": "Chainsaw Man",
@@ -2023,40 +2170,43 @@
         "poster": "data/thumbs/anime-al-178788.jpg"
       },
       {
-        "title": "Demon Slayer: Kimetsu no Yaiba Hashira Training Arc",
-        "alt": "Kimetsu no Yaiba: Hashira Geiko-hen",
-        "year": "2024",
+        "title": "Demon Slayer: Kimetsu no Yaiba",
+        "alt": "Kimetsu no Yaiba",
+        "year": "2019",
         "rating": 4,
         "done": true,
         "state": "",
-        "eps": 8,
+        "eps": 56,
+        "seasons": 4,
+        "parts": [
+          {
+            "title": "Demon Slayer: Kimetsu no Yaiba",
+            "alt": "Kimetsu no Yaiba",
+            "rating": 4,
+            "state": ""
+          },
+          {
+            "title": "Demon Slayer: Kimetsu no Yaiba Entertainment District Arc",
+            "alt": "Kimetsu no Yaiba: Yuukaku-hen",
+            "rating": 4.5,
+            "state": ""
+          },
+          {
+            "title": "Demon Slayer: Kimetsu no Yaiba Swordsmith Village Arc",
+            "alt": "Kimetsu no Yaiba: Katanakaji no Sato-hen",
+            "rating": 4,
+            "state": ""
+          },
+          {
+            "title": "Demon Slayer: Kimetsu no Yaiba Hashira Training Arc",
+            "alt": "Kimetsu no Yaiba: Hashira Geiko-hen",
+            "rating": 4,
+            "state": ""
+          }
+        ],
         "watched": "2025-10-28T11:38:31.000Z",
-        "url": "https://anilist.co/anime/166240",
-        "poster": "data/thumbs/anime-al-166240.jpg"
-      },
-      {
-        "title": "Demon Slayer: Kimetsu no Yaiba Swordsmith Village Arc",
-        "alt": "Kimetsu no Yaiba: Katanakaji no Sato-hen",
-        "year": "2023",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 11,
-        "watched": "2025-10-28T11:38:02.000Z",
-        "url": "https://anilist.co/anime/145139",
-        "poster": "data/thumbs/anime-al-145139.jpg"
-      },
-      {
-        "title": "Demon Slayer: Kimetsu no Yaiba Entertainment District Arc",
-        "alt": "Kimetsu no Yaiba: Yuukaku-hen",
-        "year": "2021",
-        "rating": 4.5,
-        "done": true,
-        "state": "",
-        "eps": 11,
-        "watched": "2025-10-28T11:37:54.000Z",
-        "url": "https://anilist.co/anime/142329",
-        "poster": "data/thumbs/anime-al-142329.jpg"
+        "url": "https://anilist.co/anime/101922",
+        "poster": "data/thumbs/anime-al-101922.jpg"
       },
       {
         "title": "Demon Slayer -Kimetsu no Yaiba- The Movie: Mugen Train",
@@ -2069,18 +2219,6 @@
         "watched": "2025-10-28T11:37:22.000Z",
         "url": "https://anilist.co/anime/112151",
         "poster": "data/thumbs/anime-al-112151.jpg"
-      },
-      {
-        "title": "Demon Slayer: Kimetsu no Yaiba",
-        "alt": "Kimetsu no Yaiba",
-        "year": "2019",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 26,
-        "watched": "2025-10-28T11:37:14.000Z",
-        "url": "https://anilist.co/anime/101922",
-        "poster": "data/thumbs/anime-al-101922.jpg"
       },
       {
         "title": "I Want to Eat Your Pancreas",
@@ -2107,26 +2245,29 @@
         "poster": "data/thumbs/anime-al-21519.jpg"
       },
       {
-        "title": "One-Punch Man Season 2",
-        "alt": "One Punch Man 2",
-        "year": "2019",
-        "rating": 4.5,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2025-10-28T11:36:05.000Z",
-        "url": "https://anilist.co/anime/97668",
-        "poster": "data/thumbs/anime-al-97668.jpg"
-      },
-      {
         "title": "One-Punch Man",
         "alt": "One Punch Man",
         "year": "2015",
         "rating": 4,
         "done": true,
         "state": "",
-        "eps": 12,
-        "watched": "2025-10-28T11:35:54.000Z",
+        "eps": 24,
+        "seasons": 2,
+        "parts": [
+          {
+            "title": "One-Punch Man",
+            "alt": "One Punch Man",
+            "rating": 4,
+            "state": ""
+          },
+          {
+            "title": "One-Punch Man Season 2",
+            "alt": "One Punch Man 2",
+            "rating": 4.5,
+            "state": ""
+          }
+        ],
+        "watched": "2025-10-28T11:36:05.000Z",
         "url": "https://anilist.co/anime/21087",
         "poster": "data/thumbs/anime-al-21087.jpg"
       },
@@ -2143,40 +2284,58 @@
         "poster": "data/thumbs/anime-al-20954.jpg"
       },
       {
-        "title": "Naruto: Shippuden",
-        "alt": "NARUTO: Shippuuden",
-        "year": "2007",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 500,
-        "watched": "2025-10-28T11:35:07.000Z",
-        "url": "https://anilist.co/anime/1735",
-        "poster": "data/thumbs/anime-al-1735.jpg"
-      },
-      {
         "title": "Naruto",
         "alt": "NARUTO",
         "year": "2002",
-        "rating": 3.5,
+        "rating": 4,
         "done": true,
         "state": "",
-        "eps": 220,
-        "watched": "2025-10-28T11:34:39.000Z",
+        "eps": 720,
+        "seasons": 2,
+        "parts": [
+          {
+            "title": "Naruto",
+            "alt": "NARUTO",
+            "rating": 3.5,
+            "state": ""
+          },
+          {
+            "title": "Naruto: Shippuden",
+            "alt": "NARUTO: Shippuuden",
+            "rating": 4,
+            "state": ""
+          }
+        ],
+        "watched": "2025-10-28T11:35:07.000Z",
         "url": "https://anilist.co/anime/20",
         "poster": "data/thumbs/anime-al-20.jpg"
       },
       {
-        "title": "JUJUTSU KAISEN Season 2",
-        "alt": "Jujutsu Kaisen 2nd Season",
-        "year": "2023",
-        "rating": 5,
+        "title": "JUJUTSU KAISEN",
+        "alt": "Jujutsu Kaisen",
+        "year": "2020",
+        "rating": 4.5,
         "done": true,
         "state": "",
-        "eps": 23,
+        "eps": 47,
+        "seasons": 2,
+        "parts": [
+          {
+            "title": "JUJUTSU KAISEN",
+            "alt": "Jujutsu Kaisen",
+            "rating": 4,
+            "state": ""
+          },
+          {
+            "title": "JUJUTSU KAISEN Season 2",
+            "alt": "Jujutsu Kaisen 2nd Season",
+            "rating": 5,
+            "state": ""
+          }
+        ],
         "watched": "2025-10-28T11:34:12.000Z",
-        "url": "https://anilist.co/anime/145064",
-        "poster": "data/thumbs/anime-al-145064.jpg"
+        "url": "https://anilist.co/anime/113415",
+        "poster": "data/thumbs/anime-al-113415.jpg"
       },
       {
         "title": "JUJUTSU KAISEN 0",
@@ -2191,174 +2350,195 @@
         "poster": "data/thumbs/anime-al-131573.jpg"
       },
       {
-        "title": "JUJUTSU KAISEN",
-        "alt": "Jujutsu Kaisen",
-        "year": "2020",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 24,
-        "watched": "2025-10-28T11:33:44.000Z",
-        "url": "https://anilist.co/anime/113415",
-        "poster": "data/thumbs/anime-al-113415.jpg"
-      },
-      {
-        "title": "86 EIGHTY-SIX Part 2",
-        "alt": "86: Eighty Six Part 2",
-        "year": "2021",
-        "rating": 5,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2025-10-28T11:33:29.000Z",
-        "url": "https://anilist.co/anime/131586",
-        "poster": "data/thumbs/anime-al-131586.jpg"
-      },
-      {
-        "title": "86 EIGHTY-SIX",
-        "alt": "86: Eighty Six",
-        "year": "2021",
-        "rating": 4.5,
-        "done": true,
-        "state": "",
-        "eps": 11,
-        "watched": "2025-10-28T11:33:24.000Z",
-        "url": "https://anilist.co/anime/116589",
-        "poster": "data/thumbs/anime-al-116589.jpg"
-      },
-      {
-        "title": "Cyberpunk: Edgerunners",
-        "alt": "",
-        "year": "2022",
-        "rating": 5,
-        "done": true,
-        "state": "",
-        "eps": 10,
-        "watched": "2025-10-28T11:33:11.000Z",
-        "url": "https://anilist.co/anime/120377",
-        "poster": "data/thumbs/anime-al-120377.jpg"
-      },
-      {
-        "title": "Vinland Saga Season 2",
-        "alt": "VINLAND SAGA SEASON 2",
-        "year": "2023",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 24,
-        "watched": "2025-10-28T11:32:47.000Z",
-        "url": "https://anilist.co/anime/136430",
-        "poster": "data/thumbs/anime-al-136430.jpg"
-      },
-      {
         "title": "Vinland Saga",
         "alt": "VINLAND SAGA",
         "year": "2019",
-        "rating": 4.5,
+        "rating": 4,
         "done": true,
         "state": "",
-        "eps": 24,
-        "watched": "2025-10-28T11:32:37.000Z",
+        "eps": 48,
+        "seasons": 2,
+        "parts": [
+          {
+            "title": "Vinland Saga",
+            "alt": "VINLAND SAGA",
+            "rating": 4.5,
+            "state": ""
+          },
+          {
+            "title": "Vinland Saga Season 2",
+            "alt": "VINLAND SAGA SEASON 2",
+            "rating": 4,
+            "state": ""
+          }
+        ],
+        "watched": "2025-10-28T11:32:47.000Z",
         "url": "https://anilist.co/anime/101348",
         "poster": "data/thumbs/anime-al-101348.jpg"
-      },
-      {
-        "title": "Attack on Titan Final Season",
-        "alt": "Shingeki no Kyojin: The Final Season",
-        "year": "2020",
-        "rating": 4.5,
-        "done": true,
-        "state": "",
-        "eps": 16,
-        "watched": "2025-10-28T11:31:47.000Z",
-        "url": "https://anilist.co/anime/110277",
-        "poster": "data/thumbs/anime-al-110277.jpg"
-      },
-      {
-        "title": "Attack on Titan Season 3",
-        "alt": "Shingeki no Kyojin Season 3",
-        "year": "2018",
-        "rating": 5,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2025-10-28T11:31:37.000Z",
-        "url": "https://anilist.co/anime/99147",
-        "poster": "data/thumbs/anime-al-99147.jpg"
-      },
-      {
-        "title": "Attack on Titan Season 2",
-        "alt": "Shingeki no Kyojin Season 2",
-        "year": "2017",
-        "rating": null,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2025-10-28T11:31:21.000Z",
-        "url": "https://anilist.co/anime/20958",
-        "poster": "data/thumbs/anime-al-20958.jpg"
       },
       {
         "title": "Attack on Titan",
         "alt": "Shingeki no Kyojin",
         "year": "2013",
-        "rating": null,
+        "rating": 5,
         "done": true,
         "state": "",
-        "eps": 25,
-        "watched": "2025-10-28T11:31:03.000Z",
+        "eps": 65,
+        "seasons": 4,
+        "parts": [
+          {
+            "title": "Attack on Titan",
+            "alt": "Shingeki no Kyojin",
+            "rating": null,
+            "state": ""
+          },
+          {
+            "title": "Attack on Titan Season 2",
+            "alt": "Shingeki no Kyojin Season 2",
+            "rating": null,
+            "state": ""
+          },
+          {
+            "title": "Attack on Titan Season 3",
+            "alt": "Shingeki no Kyojin Season 3",
+            "rating": 5,
+            "state": ""
+          },
+          {
+            "title": "Attack on Titan Final Season",
+            "alt": "Shingeki no Kyojin: The Final Season",
+            "rating": 4.5,
+            "state": ""
+          }
+        ],
+        "watched": "2025-10-28T11:31:47.000Z",
         "url": "https://anilist.co/anime/16498",
         "poster": "data/thumbs/anime-al-16498.jpg"
       }
     ],
     "top": [
       {
-        "title": "JUJUTSU KAISEN Season 2",
-        "alt": "Jujutsu Kaisen 2nd Season",
-        "year": "2023",
-        "rating": 5,
-        "done": true,
-        "state": "",
-        "eps": 23,
-        "watched": "2025-10-28T11:34:12.000Z",
-        "url": "https://anilist.co/anime/145064",
-        "poster": "data/thumbs/anime-al-145064.jpg"
-      },
-      {
-        "title": "86 EIGHTY-SIX Part 2",
-        "alt": "86: Eighty Six Part 2",
+        "title": "86 EIGHTY-SIX",
+        "alt": "86: Eighty Six",
         "year": "2021",
         "rating": 5,
         "done": true,
         "state": "",
-        "eps": 12,
-        "watched": "2025-10-28T11:33:29.000Z",
-        "url": "https://anilist.co/anime/131586",
-        "poster": "data/thumbs/anime-al-131586.jpg"
+        "eps": 23,
+        "seasons": 2,
+        "parts": [
+          {
+            "title": "86 EIGHTY-SIX",
+            "alt": "86: Eighty Six",
+            "rating": 4.5,
+            "state": ""
+          },
+          {
+            "title": "86 EIGHTY-SIX Part 2",
+            "alt": "86: Eighty Six Part 2",
+            "rating": 5,
+            "state": ""
+          }
+        ],
+        "watched": "2026-12-08T10:18:19.000Z",
+        "url": "https://anilist.co/anime/116589",
+        "poster": "data/thumbs/anime-al-116589.jpg"
+      },
+      {
+        "title": "Attack on Titan",
+        "alt": "Shingeki no Kyojin",
+        "year": "2013",
+        "rating": 5,
+        "done": true,
+        "state": "",
+        "eps": 65,
+        "seasons": 4,
+        "parts": [
+          {
+            "title": "Attack on Titan",
+            "alt": "Shingeki no Kyojin",
+            "rating": null,
+            "state": ""
+          },
+          {
+            "title": "Attack on Titan Season 2",
+            "alt": "Shingeki no Kyojin Season 2",
+            "rating": null,
+            "state": ""
+          },
+          {
+            "title": "Attack on Titan Season 3",
+            "alt": "Shingeki no Kyojin Season 3",
+            "rating": 5,
+            "state": ""
+          },
+          {
+            "title": "Attack on Titan Final Season",
+            "alt": "Shingeki no Kyojin: The Final Season",
+            "rating": 4.5,
+            "state": ""
+          }
+        ],
+        "watched": "2025-10-28T11:31:47.000Z",
+        "url": "https://anilist.co/anime/16498",
+        "poster": "data/thumbs/anime-al-16498.jpg"
+      },
+      {
+        "title": "Fire Force",
+        "alt": "Enen no Shouboutai",
+        "year": "2019",
+        "rating": 4.5,
+        "done": true,
+        "state": "",
+        "eps": 60,
+        "seasons": 3,
+        "parts": [
+          {
+            "title": "Fire Force",
+            "alt": "Enen no Shouboutai",
+            "rating": 4.5,
+            "state": ""
+          },
+          {
+            "title": "Fire Force Season 2",
+            "alt": "Enen no Shouboutai: Ni no Shou",
+            "rating": 4,
+            "state": ""
+          },
+          {
+            "title": "Fire Force Season 3",
+            "alt": "Enen no Shouboutai: San no Shou",
+            "rating": 4.5,
+            "state": ""
+          }
+        ],
+        "watched": "2026-12-08T10:20:43.000Z",
+        "url": "https://anilist.co/anime/105310",
+        "poster": "data/thumbs/anime-al-105310.jpg"
+      },
+      {
+        "title": "Chainsaw Man – The Movie: Reze Arc",
+        "alt": "Chainsaw Man: Reze-hen",
+        "year": "2025",
+        "rating": 4.5,
+        "done": true,
+        "state": "",
+        "eps": 1,
+        "watched": "2026-12-08T10:19:27.000Z",
+        "url": "https://anilist.co/anime/171627",
+        "poster": "data/thumbs/anime-al-171627.jpg"
       },
       {
         "title": "Cyberpunk: Edgerunners",
         "alt": "",
         "year": "2022",
-        "rating": 5,
+        "rating": 4.5,
         "done": true,
         "state": "",
         "eps": 10,
-        "watched": "2025-10-28T11:33:11.000Z",
+        "watched": "2026-12-08T10:18:38.000Z",
         "url": "https://anilist.co/anime/120377",
         "poster": "data/thumbs/anime-al-120377.jpg"
-      },
-      {
-        "title": "Attack on Titan Season 3",
-        "alt": "Shingeki no Kyojin Season 3",
-        "year": "2018",
-        "rating": 5,
-        "done": true,
-        "state": "",
-        "eps": 12,
-        "watched": "2025-10-28T11:31:37.000Z",
-        "url": "https://anilist.co/anime/99147",
-        "poster": "data/thumbs/anime-al-99147.jpg"
       },
       {
         "title": "Takopi's Original Sin",
@@ -2371,30 +2551,30 @@
         "watched": "2025-10-28T12:11:38.000Z",
         "url": "https://anilist.co/anime/185407",
         "poster": "data/thumbs/anime-al-185407.jpg"
-      },
-      {
-        "title": "OSHI NO KO",
-        "alt": "[Oshi no Ko]",
-        "year": "2023",
-        "rating": 4.5,
-        "done": true,
-        "state": "",
-        "eps": 11,
-        "watched": "2025-10-28T11:55:25.000Z",
-        "url": "https://anilist.co/anime/150672",
-        "poster": "data/thumbs/anime-al-150672.jpg"
       }
     ],
     "stats": {
-      "anime": 101,
-      "done": 83,
+      "anime": 75,
+      "done": 60,
       "minutes": 44248,
       "episodes": 1822,
-      "avg": 3.9
+      "avg": 3.8
     }
   },
   "series": {
     "recent": [
+      {
+        "title": "The Boys",
+        "year": "2019",
+        "rating": 4,
+        "done": true,
+        "state": "",
+        "eps": 40,
+        "watched": null,
+        "logged": "2026-12-08T09:40:02.000Z",
+        "url": "https://trakt.tv/shows/the-boys-2019",
+        "poster": "data/thumbs/serie-139960.webp"
+      },
       {
         "title": "The Amazing Digital Circus",
         "year": "2023",
@@ -2454,21 +2634,21 @@
         "logged": "2026-12-06T15:14:27.000Z",
         "url": "https://trakt.tv/shows/loki",
         "poster": "data/thumbs/serie-146535.webp"
-      },
-      {
-        "title": "WandaVision",
-        "year": "2021",
-        "rating": 4,
-        "done": true,
-        "state": "",
-        "eps": 9,
-        "watched": null,
-        "logged": "2026-12-06T15:14:18.000Z",
-        "url": "https://trakt.tv/shows/wandavision",
-        "poster": "data/thumbs/serie-146518.webp"
       }
     ],
     "all": [
+      {
+        "title": "The Boys",
+        "year": "2019",
+        "rating": 4,
+        "done": true,
+        "state": "",
+        "eps": 40,
+        "watched": null,
+        "logged": "2026-12-08T09:40:02.000Z",
+        "url": "https://trakt.tv/shows/the-boys-2019",
+        "poster": "data/thumbs/serie-139960.webp"
+      },
       {
         "title": "The Amazing Digital Circus",
         "year": "2023",
@@ -2566,18 +2746,6 @@
         "poster": "data/thumbs/serie-77938.webp"
       },
       {
-        "title": "The Boys",
-        "year": "2019",
-        "rating": 4.5,
-        "done": true,
-        "state": "",
-        "eps": 40,
-        "watched": null,
-        "logged": "2026-12-06T15:11:44.000Z",
-        "url": "https://trakt.tv/shows/the-boys-2019",
-        "poster": "data/thumbs/serie-139960.webp"
-      },
-      {
         "title": "VisionQuest",
         "year": "2026",
         "rating": 3.5,
@@ -2666,12 +2834,12 @@
       {
         "title": "The Boys",
         "year": "2019",
-        "rating": 4.5,
+        "rating": 4,
         "done": true,
         "state": "",
         "eps": 40,
         "watched": null,
-        "logged": "2026-12-06T15:11:44.000Z",
+        "logged": "2026-12-08T09:40:02.000Z",
         "url": "https://trakt.tv/shows/the-boys-2019",
         "poster": "data/thumbs/serie-139960.webp"
       },
@@ -2696,9 +2864,9 @@
         "watched": 12,
         "history": 250,
         "ratings": 12,
-        "at": "2026-12-08T10:09:57.174Z"
+        "at": "2026-12-08T10:33:24.250Z"
       },
-      "avg": 4.2
+      "avg": 4.1
     }
   }
 }
