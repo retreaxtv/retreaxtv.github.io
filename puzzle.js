@@ -184,8 +184,6 @@
     const render = () => {
       draw();
       tries();
-      $('pzNo').textContent = live ? `Heute · ${fmtDay(day)}` : `Archiv · ${fmtDay(day)}`;
-      $('pzBack').hidden = live;
       $('pzHint').innerHTML = state.done ? '' : hint();
       $('pzForm').hidden = state.done;
       clearInterval(timer);
@@ -299,7 +297,6 @@
       if (!b) return;
       if (await open(b.dataset.day)) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    $('pzBack').addEventListener('click', () => open(today()));
 
     if (await open(today())) section.hidden = false;
   }

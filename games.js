@@ -10,8 +10,6 @@
   const show = (g, save = true) => {
     for (const b of bar.querySelectorAll('button[data-game]')) b.setAttribute('aria-pressed', String(b.dataset.game === g));
     for (const [k, id] of Object.entries(PANELS)) { const el = document.getElementById(id); if (el) el.hidden = k !== g; }
-    const head = document.querySelector('#raetsel .pz-head');
-    if (head) head.hidden = g !== 'cover';
     if (save) try { localStorage.setItem('game', JSON.stringify(g)); } catch {}
   };
   bar.addEventListener('click', (e) => { const b = e.target.closest('button[data-game]'); if (b) show(b.dataset.game); });
