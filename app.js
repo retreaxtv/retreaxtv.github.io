@@ -438,7 +438,7 @@
           const t = [['Games', num(st.games)]];
           if (st.likes) t.push(['Mit Herz', `${st.likes} ♥`]);
           if (st.avg) t.push(['Ø Bewertung', `${String(st.avg).replace('.', ',')} ★`]);
-          if (st.hours) t.push(['Gespielt', `~ ${num(st.hours)} Std.`]);
+          if (st.hours) t.push(['Spielstunden', `~ ${num(st.hours)}`]);
           return t;
         }
       },
