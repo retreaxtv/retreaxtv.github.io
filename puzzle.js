@@ -164,20 +164,20 @@
       return `Retreax Cover-Rätsel ${fmtDay(day)} ${state.won ? state.guesses.length : 'X'}/${MAX}\n${row}\nhttps://retreax.de/#raetsel`;
     };
 
-    // Archiv: vergangene Rätsel als Kacheln, mit Stand aus dem Browser
+    // Rätsel-Leiste: ganz links heute, rechts daneben die vergangenen Tage, mit Stand aus dem Browser
     const archive = () => {
       const first = shift(today(), -ARCHIVE_DAYS) > START ? shift(today(), -ARCHIVE_DAYS) : START;
       const days = [];
-      for (let d = shift(today(), -1); d >= first; d = shift(d, -1)) days.push(d);
+      for (let d = today(); d >= first; d = shift(d, -1)) days.push(d);
       const box = $('pzArchive');
-      box.hidden = !days.length;
-      if (!days.length) return;
+      box.hidden = days.length < 2; // nur heute: Leiste lohnt sich noch nicht
+      if (box.hidden) return;
       $('pzArchiveList').innerHTML = days.map((d) => {
         const s = store.get('pz:' + d, null);
         const status = s && s.done ? (s.won ? 'won' : 'lost') : s && s.guesses && s.guesses.length ? 'open' : 'unplayed';
         const label = { won: 'Gelöst', lost: 'Nicht gelöst', open: 'Angefangen', unplayed: 'Offen' }[status];
-        return `<li><button type="button" class="pz-day ${status}${d === day ? ' current' : ''}" data-day="${d}" aria-label="Rätsel vom ${fmtDay(d)}, ${label}">
-          <b>${fmtDay(d)}</b><span>${fmtWeekday(d)}</span><i>${{ won: '✓', lost: '✗', open: '…', unplayed: '' }[status]}</i></button></li>`;
+        return `<li><button type="button" class="pz-day ${status}${d === day ? ' current' : ''}" data-day="${d}" aria-label="Rätsel ${d === today() ? 'von heute' : `vom ${fmtDay(d)}`}, ${label}">
+          <b>${d === today() ? 'Heute' : fmtDay(d)}</b><span>${d === today() ? fmtDay(d) : fmtWeekday(d)}</span><i>${{ won: '✓', lost: '✗', open: '…', unplayed: '' }[status]}</i></button></li>`;
       }).join('');
     };
 
