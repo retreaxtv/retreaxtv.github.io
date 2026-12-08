@@ -56,7 +56,7 @@
       if (!poster) return null;
       return {
         title: baseTitle(rep.title), alt: rep.alt ? baseTitle(rep.alt) : '',
-        answers: g.items.flatMap((x) => [x.title, x.alt]).filter(Boolean),
+        answers: g.items.flatMap((x) => [x.title, x.alt, ...(x.parts || []).flatMap((p) => [p.title, p.alt])]).filter(Boolean),
         year: rep.year || '', rating: rep.rating || null, url: rep.url || '', poster, kind: 'anime',
         dropped: rep.state === 'Abgebrochen' // abgebrochen: nicht bei Higher or Lower
       };

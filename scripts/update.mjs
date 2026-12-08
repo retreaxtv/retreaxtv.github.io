@@ -565,7 +565,8 @@ async function anime(cfg) {
   const query = `query ($u: String) {
     MediaListCollection(userName: $u, type: ANIME) { lists { entries {
       status progress updatedAt score(format: POINT_10_DECIMAL)
-      media { id episodes siteUrl title { romaji english } startDate { year } coverImage { extraLarge large } }
+      media { id format episodes siteUrl title { romaji english } startDate { year month day } coverImage { extraLarge large }
+        relations { edges { relationType node { id } } } }
     } } }
     User(name: $u) { statistics { anime { minutesWatched episodesWatched } } }
   }`;
@@ -586,7 +587,7 @@ async function anime(cfg) {
   const STATUS = { CURRENT: 'Schaut gerade', REPEATING: 'Schaut erneut', PAUSED: 'Pausiert', DROPPED: 'Abgebrochen' };
   await mkdir(THUMBS, { recursive: true });
   const have = new Set(await readdir(THUMBS));
-  const list = [];
+  const one = [];
   for (const e of seen) {
     const m = e.media;
     const name = `anime-al-${m.id}.jpg`;
@@ -597,20 +598,70 @@ async function anime(cfg) {
       catch (err) { warn('Anime-Bild: ' + err.message); }
     }
     const done = e.status === 'COMPLETED';
-    list.push({
+    const sd = m.startDate || {};
+    one.push({
+      id: m.id, format: m.format, start: (sd.year || 9999) * 1e4 + (sd.month || 12) * 100 + (sd.day || 31),
+      links: (m.relations?.edges || []).filter((x) => x.relationType === 'SEQUEL' || x.relationType === 'PREQUEL').map((x) => x.node.id),
+      updated: e.updatedAt || 0,
       title: m.title.english || m.title.romaji,
       alt: m.title.english && m.title.romaji && m.title.english !== m.title.romaji ? m.title.romaji : '',
-      year: m.startDate?.year ? String(m.startDate.year) : '',
+      year: sd.year ? String(sd.year) : '',
       // AniList speichert bis 10 (mit Kommastellen), die Seite zeigt Sterne bis 5 in halben Schritten
-      rating: e.score ? Math.round(e.score) / 2 : null,
+      score: e.score || 0,
       done,
       state: STATUS[e.status] || '',
       eps: done ? m.episodes || e.progress || null : e.progress || null,
-      watched: e.updatedAt ? new Date(e.updatedAt * 1000).toISOString() : null,
       url: m.siteUrl || `https://anilist.co/anime/${m.id}`,
       poster
     });
   }
+  // Staffeln einer Reihe zusammenfassen: Fortsetzungen (Sequel/Prequel) hängen zusammen, auch über einen
+  // Film dazwischen. Filme selbst bleiben eigene Einträge.
+  const byMedia = new Map(one.map((x) => [x.id, x]));
+  const root = new Map(one.map((x) => [x.id, x.id]));
+  const find = (id) => { while (root.get(id) !== id) id = root.get(id); return id; };
+  for (const x of one) for (const y of x.links) if (byMedia.has(y)) root.set(find(x.id), find(y));
+  // Fehlt eine Staffel dazwischen in der Liste, reißt die Kette: dann hilft der gleiche Grundname
+  // ("Attack on Titan Final Season" → "Attack on Titan").
+  const baseName = (t) => {
+    const b = String(t).replace(/\s*(?:\d+(?:st|nd|rd|th)[\s-]*(?:season|cour)|season\s*\d+|part\s*\d+|final season)\b.*$/i, '').trim() || String(t);
+    return b.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim();
+  };
+  const byName = new Map();
+  for (const x of one) {
+    if (x.format === 'MOVIE') continue;
+    const k = baseName(x.title);
+    if (byName.has(k)) root.set(find(x.id), find(byName.get(k))); else byName.set(k, x.id);
+  }
+  const groups = new Map();
+  for (const x of one) {
+    const key = x.format === 'MOVIE' ? 'm' + x.id : 'g' + find(x.id);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(x);
+  }
+  const list = [...groups.values()].map((g) => {
+    g.sort((a, b) => a.start - b.start);
+    const first = g[0];
+    const scored = g.filter((x) => x.score);
+    const avg = scored.length ? scored.reduce((n, x) => n + x.score, 0) / scored.length : 0;
+    const latest = [...g].sort((a, b) => b.updated - a.updated)[0];
+    const open = g.filter((x) => !x.done).sort((a, b) => b.updated - a.updated)[0];
+    const eps = g.reduce((n, x) => n + (x.eps || 0), 0);
+    return {
+      title: first.title,
+      alt: first.alt,
+      year: first.year,
+      rating: avg ? Math.round(avg) / 2 : null,
+      done: !open,
+      state: open ? open.state : '',
+      eps: eps || null,
+      seasons: g.length > 1 ? g.length : undefined,
+      parts: g.length > 1 ? g.map((x) => ({ title: x.title, alt: x.alt, rating: x.score ? Math.round(x.score) / 2 : null, state: x.done ? '' : x.state })) : undefined,
+      watched: latest.updated ? new Date(latest.updated * 1000).toISOString() : null,
+      url: first.url,
+      poster: first.poster || (g.find((x) => x.poster) || {}).poster || ''
+    };
+  }).sort((a, b) => Date.parse(b.watched || 0) - Date.parse(a.watched || 0));
   const rated = list.filter((x) => x.rating);
   const count = cfg.anime?.count || 6;
   const st = j.data?.User?.statistics?.anime || {};
