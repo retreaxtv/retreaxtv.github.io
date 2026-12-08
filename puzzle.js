@@ -9,6 +9,8 @@
   const SEED = 'c'; // ändern, um alle Rätsel neu auszulosen
   const ARCHIVE_DAYS = 30; // so viele vergangene Rätsel lassen sich nachspielen
   const KIND = { film: 'Film', series: 'Serie', game: 'Game', anime: 'Anime' };
+  // Monatliche Rangliste (Cloudflare Worker, siehe Ordner rangliste/). Leer = Rangliste aus.
+  const BOARD = '';
   const MARK = { wrong: '🟥', skip: '⬛', right: '🟩' };
 
   const getJSON = async (p, fb) => { try { const r = await fetch(p, { cache: 'no-cache' }); return r.ok ? await r.json() : fb; } catch { return fb; } };
@@ -159,6 +161,57 @@
       }
     };
 
+    // --- Rangliste ---
+    const monthName = (m) => new Date(m + '-15T12:00:00Z').toLocaleDateString('de-DE', { month: 'long', timeZone: 'UTC' });
+    const token = () => {
+      let t = store.get('pzToken', '');
+      if (!t) { t = [...crypto.getRandomValues(new Uint8Array(24))].map((b) => b.toString(36).padStart(2, '0')).join(''); store.set('pzToken', t); }
+      return t;
+    };
+    const showBoard = (b) => {
+      const box = $('pzBoard');
+      if (!box || !b) return;
+      const me = store.get('pzName', '');
+      $('pzBoardMonth').textContent = monthName(b.month);
+      $('pzBoardList').innerHTML = b.top.length ? b.top.map((p, i) => `<li${me && p.name.toLowerCase() === me.toLowerCase() ? ' class="me"' : ''}>
+        <b class="pz-rank-no">${i + 1}.</b><span class="pz-rank-name">${esc(p.name)}</span><span class="pz-rank-days">${p.days} Rätsel</span><b class="pz-rank-pts">${p.points}</b></li>`).join('')
+        : '<li class="empty">Noch keine Einträge in diesem Monat. Sei als Erstes dabei!</li>';
+      box.hidden = false;
+    };
+    const loadBoard = async () => {
+      if (!BOARD) return;
+      try { const r = await fetch(BOARD + '/board', { cache: 'no-store' }); if (r.ok) showBoard(await r.json()); } catch {}
+    };
+    const rankForm = () => {
+      if (!BOARD || !live || !state.won) return '';
+      const sent = store.get('pzSent:' + day, null);
+      if (sent) return `<p class="pz-sent">✓ Eingetragen als <b>${esc(sent.name)}</b> · +${sent.points} Punkte</p>`;
+      return `<form class="pz-rank" id="pzRank" autocomplete="off">
+          <label class="visually-hidden" for="pzName">Dein Name für die Rangliste</label>
+          <input type="text" id="pzName" maxlength="20" placeholder="Dein Name" value="${esc(store.get('pzName', ''))}">
+          <button type="submit" class="btn pz-go">Eintragen</button>
+          <p class="pz-rank-msg" id="pzRankMsg" aria-live="polite">Trag dich in die Rangliste ein: +${MAX + 1 - state.guesses.length} Punkte</p>
+        </form>`;
+    };
+    const sendRank = async (e) => {
+      e.preventDefault();
+      const name = $('pzName').value.trim();
+      const msg = $('pzRankMsg');
+      if (name.length < 2) { msg.textContent = 'Bitte gib einen Namen mit mindestens 2 Zeichen ein.'; return; }
+      const btn = e.target.querySelector('button');
+      btn.disabled = true; msg.textContent = 'Wird eingetragen…';
+      try {
+        const r = await fetch(BOARD + '/submit', { method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ day, name, token: token(), guesses: state.guesses }) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok) { msg.textContent = j.error || 'Das hat nicht geklappt. Versuch es später nochmal.'; btn.disabled = false; return; }
+        store.set('pzName', j.name);
+        store.set('pzSent:' + day, { name: j.name, points: j.points });
+        render();
+        showBoard(j.board);
+      } catch { msg.textContent = 'Keine Verbindung zur Rangliste. Versuch es später nochmal.'; btn.disabled = false; }
+    };
+
     const share = () => {
       const row = state.guesses.map((g) => MARK[g.type]).join('');
       return `Retreax Cover-Rätsel ${fmtDay(day)} ${state.won ? state.guesses.length : 'X'}/${MAX}\n${row}\nhttps://retreax.de/#raetsel`;
@@ -193,7 +246,7 @@
       if (!state.done) return;
       const st = stats();
       res.innerHTML = `
-        <p class="pz-verdict">${state.won ? `Richtig! Geschafft mit ${state.guesses.length} von ${MAX} Versuchen.` : 'Leider nicht erraten.'}</p>
+        <div class="pz-top"><p class="pz-verdict">${state.won ? `Richtig! Geschafft mit ${state.guesses.length} von ${MAX} Versuchen.` : 'Leider nicht erraten.'}</p>${rankForm()}</div>
         <p class="pz-answer"><a href="${esc(answer.url)}" target="_blank" rel="noopener">${esc(answer.title)}</a> <span class="year">${esc(answer.year)}</span>
           <span class="pill">${KIND[answer.kind]}</span>${answer.rating ? ` <span class="stars" aria-label="Meine Bewertung: ${String(answer.rating).replace('.', ',')} von 5 Sternen">${stars(answer.rating)}</span>` : ''}</p>
         ${live ? '' : '<p class="pz-note">Archiv-Rätsel zählen nicht für deine Statistik und Streak.</p>'}
@@ -214,6 +267,7 @@
         if (c) c.textContent = clock(left);
         if (today() !== todayAtStart) { clearInterval(timer); todayAtStart = today(); if (live) open(todayAtStart); }
       }, 1000);
+      $('pzRank')?.addEventListener('submit', sendRank);
       $('pzShare').addEventListener('click', async () => {
         const text = share();
         const b = $('pzShare');
@@ -298,7 +352,7 @@
       if (await open(b.dataset.day)) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 
-    if (await open(today())) section.hidden = false;
+    if (await open(today())) { section.hidden = false; loadBoard(); }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

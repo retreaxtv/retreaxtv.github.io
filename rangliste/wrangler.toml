@@ -1,0 +1,8 @@
+name = "retreax-rangliste"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "retreax-rangliste"
+database_id = "WIRD_BEIM_EINRICHTEN_GESETZT"

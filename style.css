@@ -352,6 +352,25 @@ body.cinema .cinema-btn{background:#000000c0;border-color:#ffffff40;color:#fff}
 .pz-note{margin:-8px 0 14px;color:var(--soft);font-size:14px}
 .pz-next b{color:var(--bulb);font-variant-numeric:tabular-nums}
 .pz-archive{margin-top:22px}
+.pz-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:6px 0 4px}
+.pz-top .pz-verdict{margin:0}
+.pz-rank{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;max-width:320px}
+.pz-rank input{height:40px;width:0;flex:1 1 140px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:inherit}
+.pz-rank input:focus{outline:2px solid var(--bulb);outline-offset:1px}
+.pz-rank .btn{min-height:40px;padding:6px 16px}
+.pz-rank-msg{flex-basis:100%;margin:0;font-size:13px;color:var(--soft)}
+.pz-sent{margin:0;color:#00e054;font-weight:600}
+.pz-board{margin-top:22px}
+.pz-board h3{margin:0 0 10px;font:800 24px "Big Shoulders Display",sans-serif}
+.pz-board-list{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px;max-width:560px}
+.pz-board-list li{display:grid;grid-template-columns:34px minmax(0,1fr) auto 56px;align-items:center;gap:10px;padding:8px 14px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
+.pz-board-list li.me{border-color:var(--bulb)}
+.pz-board-list li.empty{display:block;color:var(--soft)}
+.pz-rank-no{font:800 20px "Big Shoulders Display",sans-serif;color:var(--soft)}
+.pz-board-list li:nth-child(1) .pz-rank-no{color:var(--bulb)}
+.pz-rank-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.pz-rank-days{font-size:13px;color:var(--soft)}
+.pz-rank-pts{text-align:right;font:800 22px "Big Shoulders Display",sans-serif}
 .pz-archive h3{margin:0 0 10px;font:800 24px "Big Shoulders Display",sans-serif}
 .pz-days{list-style:none;margin:0;padding:2px 2px 8px;display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
 .pz-day{position:relative;display:grid;gap:1px;min-width:92px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);
