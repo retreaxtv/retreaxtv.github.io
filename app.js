@@ -436,9 +436,9 @@
           const st = g && g.stats;
           if (!st) return [];
           const t = [['Games', num(st.games)]];
-          if (st.hours) t.push(['Gespielt', `~ ${num(st.hours)} Std.`]);
-          if (st.avg) t.push(['Ø Bewertung', `${String(st.avg).replace('.', ',')} ★`]);
           if (st.likes) t.push(['Mit Herz', `${st.likes} ♥`]);
+          if (st.avg) t.push(['Ø Bewertung', `${String(st.avg).replace('.', ',')} ★`]);
+          if (st.hours) t.push(['Gespielt', `~ ${num(st.hours)} Std.`]);
           return t;
         }
       },
