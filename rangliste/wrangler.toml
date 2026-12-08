@@ -5,4 +5,4 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "retreax-rangliste"
-database_id = "WIRD_BEIM_EINRICHTEN_GESETZT"
+database_id = "ead0950a-2d95-4436-b9aa-4f6389ec289e"

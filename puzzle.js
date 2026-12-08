@@ -10,7 +10,7 @@
   const ARCHIVE_DAYS = 30; // so viele vergangene Rätsel lassen sich nachspielen
   const KIND = { film: 'Film', series: 'Serie', game: 'Game', anime: 'Anime' };
   // Monatliche Rangliste (Cloudflare Worker, siehe Ordner rangliste/). Leer = Rangliste aus.
-  const BOARD = '';
+  const BOARD = 'https://retreax-rangliste.rangliste.workers.dev';
   const MARK = { wrong: '🟥', skip: '⬛', right: '🟩' };
 
   const getJSON = async (p, fb) => { try { const r = await fetch(p, { cache: 'no-cache' }); return r.ok ? await r.json() : fb; } catch { return fb; } };
