@@ -398,7 +398,7 @@
     const pog = cfg.games || {};
     const g = feed.games || null;
     const an = feed.anime || null;
-    const mal = cfg.anime || {};
+    const al = cfg.anime || {};
     const sr = feed.series || null;
     const trakt = cfg.series || {};
     const fs = feed.lbStats;
@@ -463,9 +463,9 @@
         lists: { recent: (an && an.recent) || [], top: (an && an.top) || [] },
         all: async () => (an && an.all) || [],
         placeholder: 'Anime suchen…',
-        link: mal.user ? `https://myanimelist.net/animelist/${encodeURIComponent(mal.user)}` : '',
+        link: al.user ? `https://anilist.co/user/${encodeURIComponent(al.user)}/animelist` : '',
         linkText: 'Meine Animeliste',
-        site: 'MyAnimeList',
+        site: 'AniList',
         tiles: () => {
           const st = an && an.stats;
           if (!st) return [];
@@ -498,7 +498,7 @@
       $('lbLinkText').textContent = k.linkText;
       $('lbDots').hidden = kind !== 'films';
       $('pogIcon').hidden = kind !== 'games';
-      $('malIcon').hidden = kind !== 'anime';
+      $('alIcon').hidden = kind !== 'anime';
       $('traktIcon').hidden = kind !== 'series';
       const tiles = k.tiles();
       const el = $('lbStats');
@@ -601,7 +601,7 @@
         </div>
         <div class="rv-body">
           <h3>${esc(r.title)} <span class="year">${esc(r.year)}</span>${site !== 'Pile of Games' && isNew(r.watched) ? ' <span class="new inline">Neu</span>' : ''}</h3>
-          <p class="meta">${stars(r.rating)}${r.liked ? '<span class="heart" aria-label="Gefällt mir">♥</span>' : ''}${r.rewatch ? '<span class="pill">Rewatch</span>' : ''}${r.done ? `<span class="pill">${site === 'Pile of Games' ? 'Durchgespielt' : 'Fertig geschaut'}</span>` : ''}${r.state ? `<span class="pill">${esc(r.state)}</span>` : ''}${r.eps ? `<span class="pill hours">${Number(r.eps).toLocaleString('de-DE')} ${r.eps === 1 ? 'Folge' : 'Folgen'}</span>` : ''}${r.hours ? `<span class="pill hours">${Number(r.hours).toLocaleString('de-DE')} Std.</span>` : ''}${site === 'Pile of Games' || site === 'MyAnimeList' ? '' : `<span class="when">${esc(ago(r.watched))}</span>`}</p>
+          <p class="meta">${stars(r.rating)}${r.liked ? '<span class="heart" aria-label="Gefällt mir">♥</span>' : ''}${r.rewatch ? '<span class="pill">Rewatch</span>' : ''}${r.done ? `<span class="pill">${site === 'Pile of Games' ? 'Durchgespielt' : 'Fertig geschaut'}</span>` : ''}${r.state ? `<span class="pill">${esc(r.state)}</span>` : ''}${r.eps ? `<span class="pill hours">${Number(r.eps).toLocaleString('de-DE')} ${r.eps === 1 ? 'Folge' : 'Folgen'}</span>` : ''}${r.hours ? `<span class="pill hours">${Number(r.hours).toLocaleString('de-DE')} Std.</span>` : ''}${site === 'Pile of Games' || site === 'AniList' ? '' : `<span class="when">${esc(ago(r.watched))}</span>`}</p>
           ${r.spoiler
             ? `<p class="spoiler">Enthält Spoiler – auf ${esc(site)} lesen</p>`
             : r.text ? `<p class="rv-text">${esc(r.text)}</p>` : ''}

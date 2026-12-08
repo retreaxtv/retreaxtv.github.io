@@ -558,56 +558,62 @@ async function games(cfg) {
   };
 }
 
-// MyAnimeList: öffentliche Animeliste (ohne "Plan to Watch"), neueste Änderungen und Bestbewertete.
+// AniList: öffentliche Animeliste (ohne "Geplant") über die offizielle GraphQL-Schnittstelle, ohne Schlüssel.
 async function anime(cfg) {
   const user = cfg.anime?.user;
   if (!user) return null;
-  const raw = [];
-  for (let off = 0; off < 3000; off += 300) {
-    const page = JSON.parse(await get(`https://myanimelist.net/animelist/${encodeURIComponent(user)}/load.json?status=7&offset=${off}`));
-    raw.push(...page);
-    if (page.length < 300) break;
+  const query = `query ($u: String) {
+    MediaListCollection(userName: $u, type: ANIME) { lists { entries {
+      status progress updatedAt score(format: POINT_10_DECIMAL)
+      media { id episodes siteUrl title { romaji english } startDate { year } coverImage { extraLarge large } }
+    } } }
+    User(name: $u) { statistics { anime { minutesWatched episodesWatched } } }
+  }`;
+  const r = await fetch('https://graphql.anilist.co', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': UA },
+    body: JSON.stringify({ query, variables: { u: user } })
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.errors) throw new Error(j.errors?.[0]?.message || `HTTP ${r.status}`);
+  // Jeder Anime nur einmal (eigene Listen können Einträge doppelt enthalten), "Geplant" weglassen
+  const byId = new Map();
+  for (const e of (j.data?.MediaListCollection?.lists || []).flatMap((l) => l.entries || [])) {
+    if (e.status !== 'PLANNING' && e.media) byId.set(e.media.id, e);
   }
-  if (!raw.length) throw new Error('Liste leer oder privat');
-  // 1 schaut gerade, 2 gesehen, 3 pausiert, 4 abgebrochen, 6 geplant (weggelassen)
-  const STATUS = { 1: 'Schaut gerade', 3: 'Pausiert', 4: 'Abgebrochen' };
-  const yy = new Date().getFullYear() % 100;
-  const year = (s) => { const m = /(\d{2})$/.exec(s || ''); if (!m) return ''; const n = +m[1]; return String(n > yy + 1 ? 1900 + n : 2000 + n); };
-  const seen = raw.filter((a) => a.status !== 6).sort((a, b) => b.updated_at - a.updated_at);
+  const seen = [...byId.values()].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  if (!seen.length) throw new Error('Liste leer oder privat');
+  const STATUS = { CURRENT: 'Schaut gerade', REPEATING: 'Schaut erneut', PAUSED: 'Pausiert', DROPPED: 'Abgebrochen' };
   await mkdir(THUMBS, { recursive: true });
   const have = new Set(await readdir(THUMBS));
   const list = [];
-  for (const a of seen) {
-    const name = `anime-${a.anime_id}.jpg`;
+  for (const e of seen) {
+    const m = e.media;
+    const name = `anime-al-${m.id}.jpg`;
     let poster = '';
     if (have.has(name)) poster = `data/thumbs/${name}`;
-    else if (a.anime_image_path) {
-      // Größeres Bild ohne die verkleinernde "/r/192x272"-Variante
-      const src = a.anime_image_path.replace(/\/r\/\d+x\d+/, '').replace(/\?.*$/, '');
-      try { await writeFile(join(THUMBS, name), await get(src, 'buffer')); poster = `data/thumbs/${name}`; }
-      catch (e) { warn('Anime-Bild: ' + e.message); }
+    else if (m.coverImage?.extraLarge || m.coverImage?.large) {
+      try { await writeFile(join(THUMBS, name), await get(m.coverImage.extraLarge || m.coverImage.large, 'buffer')); poster = `data/thumbs/${name}`; }
+      catch (err) { warn('Anime-Bild: ' + err.message); }
     }
+    const done = e.status === 'COMPLETED';
     list.push({
-      title: a.anime_title_eng || a.anime_title,
-      alt: a.anime_title_eng && a.anime_title_eng !== a.anime_title ? a.anime_title : '',
-      year: year(a.anime_start_date_string),
-      rating: a.score ? a.score / 2 : null, // MAL bewertet mit 1–10, die Seite zeigt Sterne bis 5
-      done: a.status === 2,
-      state: STATUS[a.status] || '',
-      eps: a.status === 2 ? a.anime_num_episodes || a.num_watched_episodes || null : a.num_watched_episodes || null,
-      watched: a.updated_at ? new Date(a.updated_at * 1000).toISOString() : null,
-      url: 'https://myanimelist.net' + a.anime_url,
+      title: m.title.english || m.title.romaji,
+      alt: m.title.english && m.title.romaji && m.title.english !== m.title.romaji ? m.title.romaji : '',
+      year: m.startDate?.year ? String(m.startDate.year) : '',
+      // AniList speichert bis 10 (mit Kommastellen), die Seite zeigt Sterne bis 5 in halben Schritten
+      rating: e.score ? Math.round(e.score) / 2 : null,
+      done,
+      state: STATUS[e.status] || '',
+      eps: done ? m.episodes || e.progress || null : e.progress || null,
+      watched: e.updatedAt ? new Date(e.updatedAt * 1000).toISOString() : null,
+      url: m.siteUrl || `https://anilist.co/anime/${m.id}`,
       poster
     });
   }
   const rated = list.filter((x) => x.rating);
   const count = cfg.anime?.count || 6;
-  // Geschaute Zeit: "Days" aus den Anime-Statistiken des Profils
-  let minutes = 0;
-  try {
-    const days = (await get(`https://myanimelist.net/profile/${encodeURIComponent(user)}`)).match(/Days: <\/span>([\d.,]+)/)?.[1];
-    minutes = Math.round(Number(String(days).replace(',', '')) * 1440) || 0;
-  } catch (e) { warn('Anime-Zeit: ' + e.message); }
+  const st = j.data?.User?.statistics?.anime || {};
   return {
     recent: list.slice(0, count),
     all: list,
@@ -615,9 +621,9 @@ async function anime(cfg) {
     stats: {
       anime: list.length,
       done: list.filter((x) => x.done).length,
-      minutes,
-      episodes: seen.reduce((s, a) => s + (a.num_watched_episodes || (a.status === 2 ? a.anime_num_episodes : 0) || 0), 0),
-      avg: rated.length ? Math.round(rated.reduce((s, x) => s + x.rating, 0) / rated.length * 10) / 10 : null
+      minutes: st.minutesWatched || 0,
+      episodes: st.episodesWatched || list.reduce((n, x) => n + (x.eps || 0), 0),
+      avg: rated.length ? Math.round(rated.reduce((n, x) => n + x.rating, 0) / rated.length * 10) / 10 : null
     }
   };
 }
@@ -795,7 +801,7 @@ try {
   if (g) { feed.games = g; console.log('✓ Games: ' + g.recent.length); }
 } catch (e) { warn('Games: ' + e.message + ' (alter Stand bleibt)'); if (old.games) feed.games = old.games; }
 
-// Anime von MyAnimeList
+// Anime von AniList
 try {
   const a = await anime(cfg);
   if (a) { feed.anime = a; console.log('✓ Anime: ' + a.all.length); }
