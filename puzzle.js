@@ -25,6 +25,7 @@
   const hash = (s) => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
   const stars = (r) => r ? '★'.repeat(Math.floor(r)) + (r % 1 >= 0.5 ? '½' : '') : '';
   const fmtDay = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const fmtWeekday = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { weekday: 'long', timeZone: 'UTC' });
   // Sekunden bis Mitternacht in deutscher Zeit
   const untilMidnight = () => {
     const p = Object.fromEntries(new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' })
@@ -160,7 +161,7 @@
 
     const share = () => {
       const row = state.guesses.map((g) => MARK[g.type]).join('');
-      return `Retreax Cover-Rätsel #${no} ${state.won ? state.guesses.length : 'X'}/${MAX}\n${row}\nhttps://retreax.de/#raetsel`;
+      return `Retreax Cover-Rätsel ${fmtDay(day)} ${state.won ? state.guesses.length : 'X'}/${MAX}\n${row}\nhttps://retreax.de/#raetsel`;
     };
 
     // Archiv: vergangene Rätsel als Kacheln, mit Stand aus dem Browser
@@ -173,17 +174,17 @@
       if (!days.length) return;
       $('pzArchiveList').innerHTML = days.map((d) => {
         const s = store.get('pz:' + d, null);
-        const status = s && s.done ? (s.won ? 'won' : 'lost') : s && s.guesses && s.guesses.length ? 'open' : 'new';
-        const label = { won: 'Gelöst', lost: 'Nicht gelöst', open: 'Angefangen', new: 'Offen' }[status];
-        return `<li><button type="button" class="pz-day ${status}${d === day ? ' current' : ''}" data-day="${d}" aria-label="Rätsel Nr. ${dayNo(d)} vom ${fmtDay(d)}, ${label}">
-          <b>Nr. ${dayNo(d)}</b><span>${fmtDay(d)}</span><i>${{ won: '✓', lost: '✗', open: '…', new: '' }[status]}</i></button></li>`;
+        const status = s && s.done ? (s.won ? 'won' : 'lost') : s && s.guesses && s.guesses.length ? 'open' : 'unplayed';
+        const label = { won: 'Gelöst', lost: 'Nicht gelöst', open: 'Angefangen', unplayed: 'Offen' }[status];
+        return `<li><button type="button" class="pz-day ${status}${d === day ? ' current' : ''}" data-day="${d}" aria-label="Rätsel vom ${fmtDay(d)}, ${label}">
+          <b>${fmtDay(d)}</b><span>${fmtWeekday(d)}</span><i>${{ won: '✓', lost: '✗', open: '…', unplayed: '' }[status]}</i></button></li>`;
       }).join('');
     };
 
     const render = () => {
       draw();
       tries();
-      $('pzNo').textContent = live ? `Nr. ${no}` : `Archiv · Nr. ${no} vom ${fmtDay(day)}`;
+      $('pzNo').textContent = live ? `Heute · ${fmtDay(day)}` : `Archiv · ${fmtDay(day)}`;
       $('pzBack').hidden = live;
       $('pzHint').innerHTML = state.done ? '' : hint();
       $('pzForm').hidden = state.done;
