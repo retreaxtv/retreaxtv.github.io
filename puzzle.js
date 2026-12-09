@@ -205,6 +205,14 @@
           <p class="pz-rank-msg" id="pzRankMsg" aria-live="polite">Trag dich in die Rangliste ein: +${MAX + 1 - state.guesses.length} Punkte</p>
         </form>`;
     };
+    // Wer schon einmal eingetragen war (Name und Schlüssel im Browser), wird nach dem Lösen automatisch eingetragen
+    let autoDay = '';
+    const autoRank = () => {
+      const form = $('pzRank');
+      if (!form || autoDay === day || !store.get('pzName', '') || !store.get('pzToken', '')) return;
+      autoDay = day;
+      form.requestSubmit();
+    };
     const sendRank = async (e) => {
       e.preventDefault();
       const name = $('pzName').value.trim();
@@ -286,6 +294,7 @@
         if (today() !== todayAtStart) { clearInterval(timer); todayAtStart = today(); if (live) open(todayAtStart); }
       }, 1000);
       $('pzRank')?.addEventListener('submit', sendRank);
+      autoRank();
       $('pzBoardBtn')?.addEventListener('click', () => { boardView = true; render(); });
       $('pzShare').addEventListener('click', async () => {
         const text = share();
