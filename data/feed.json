@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T13:47:11.957Z",
+  "updated": "2026-12-09T15:49:01.640Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -2584,7 +2584,7 @@
         "rating": 4,
         "done": false,
         "state": "",
-        "eps": 23,
+        "eps": 16,
         "watched": null,
         "logged": "2026-12-06T15:16:08.000Z",
         "url": "https://trakt.tv/shows/dragons",
@@ -2658,7 +2658,7 @@
         "rating": 4,
         "done": false,
         "state": "",
-        "eps": 23,
+        "eps": 16,
         "watched": null,
         "logged": "2026-12-06T15:16:08.000Z",
         "url": "https://trakt.tv/shows/dragons",
@@ -2742,7 +2742,7 @@
         "rating": 5,
         "done": false,
         "state": "",
-        "eps": 43,
+        "eps": 32,
         "watched": null,
         "logged": "2026-12-06T15:10:19.000Z",
         "url": "https://trakt.tv/shows/game-of-thrones",
@@ -2752,9 +2752,9 @@
         "title": "Arcane",
         "year": "2021",
         "rating": 5,
-        "done": false,
+        "done": true,
         "state": "",
-        "eps": null,
+        "eps": 18,
         "watched": null,
         "logged": "2026-12-06T14:48:24.000Z",
         "url": "https://trakt.tv/shows/arcane",
@@ -2768,7 +2768,7 @@
         "rating": 5,
         "done": false,
         "state": "",
-        "eps": 43,
+        "eps": 32,
         "watched": null,
         "logged": "2026-12-06T15:10:19.000Z",
         "url": "https://trakt.tv/shows/game-of-thrones",
@@ -2778,9 +2778,9 @@
         "title": "Arcane",
         "year": "2021",
         "rating": 5,
-        "done": false,
+        "done": true,
         "state": "",
-        "eps": null,
+        "eps": 18,
         "watched": null,
         "logged": "2026-12-06T14:48:24.000Z",
         "url": "https://trakt.tv/shows/arcane",
@@ -2838,12 +2838,12 @@
     "stats": {
       "series": 12,
       "episodes": 250,
-      "minutes": 13010,
+      "minutes": 13009,
       "src": {
         "watched": 12,
         "history": 250,
         "ratings": 12,
-        "at": "2026-12-09T13:47:11.951Z"
+        "at": "2026-12-09T15:49:01.633Z"
       },
       "avg": 4.1
     }
