@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T08:28:18.645Z",
+  "updated": "2026-12-14T12:00:13.124Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -2543,6 +2543,18 @@
   "series": {
     "recent": [
       {
+        "title": "Marvel's The Punisher",
+        "year": "2017",
+        "rating": 4,
+        "done": false,
+        "state": "",
+        "eps": 10,
+        "watched": "2026-12-13T22:35:00.000Z",
+        "logged": "2026-12-13T22:35:00.000Z",
+        "url": "https://trakt.tv/shows/marvel-s-the-punisher",
+        "poster": "data/thumbs/serie-112663.webp"
+      },
+      {
         "title": "The Boys",
         "year": "2019",
         "rating": 4,
@@ -2560,7 +2572,7 @@
         "rating": 4,
         "done": false,
         "state": "",
-        "eps": 7,
+        "eps": 4,
         "watched": null,
         "logged": "2026-12-07T03:49:33.000Z",
         "url": "https://trakt.tv/shows/the-amazing-digital-circus",
@@ -2572,7 +2584,7 @@
         "rating": 3.5,
         "done": false,
         "state": "",
-        "eps": 9,
+        "eps": 4,
         "watched": null,
         "logged": "2026-12-06T16:02:08.000Z",
         "url": "https://trakt.tv/shows/your-friendly-neighborhood-spider-man",
@@ -2601,21 +2613,21 @@
         "logged": "2026-12-06T15:15:13.000Z",
         "url": "https://trakt.tv/shows/money-heist",
         "poster": "data/thumbs/serie-118572.webp"
-      },
-      {
-        "title": "Loki",
-        "year": "2021",
-        "rating": 4.5,
-        "done": false,
-        "state": "",
-        "eps": null,
-        "watched": null,
-        "logged": "2026-12-06T15:14:27.000Z",
-        "url": "https://trakt.tv/shows/loki",
-        "poster": "data/thumbs/serie-146535.webp"
       }
     ],
     "all": [
+      {
+        "title": "Marvel's The Punisher",
+        "year": "2017",
+        "rating": 4,
+        "done": false,
+        "state": "",
+        "eps": 10,
+        "watched": "2026-12-13T22:35:00.000Z",
+        "logged": "2026-12-13T22:35:00.000Z",
+        "url": "https://trakt.tv/shows/marvel-s-the-punisher",
+        "poster": "data/thumbs/serie-112663.webp"
+      },
       {
         "title": "The Boys",
         "year": "2019",
@@ -2634,7 +2646,7 @@
         "rating": 4,
         "done": false,
         "state": "",
-        "eps": 7,
+        "eps": 4,
         "watched": null,
         "logged": "2026-12-07T03:49:33.000Z",
         "url": "https://trakt.tv/shows/the-amazing-digital-circus",
@@ -2646,7 +2658,7 @@
         "rating": 3.5,
         "done": false,
         "state": "",
-        "eps": 9,
+        "eps": 4,
         "watched": null,
         "logged": "2026-12-06T16:02:08.000Z",
         "url": "https://trakt.tv/shows/your-friendly-neighborhood-spider-man",
@@ -2701,18 +2713,6 @@
         "poster": "data/thumbs/serie-146518.webp"
       },
       {
-        "title": "Marvel's The Punisher",
-        "year": "2017",
-        "rating": 4,
-        "done": false,
-        "state": "",
-        "eps": null,
-        "watched": null,
-        "logged": "2026-12-06T15:13:21.000Z",
-        "url": "https://trakt.tv/shows/marvel-s-the-punisher",
-        "poster": "data/thumbs/serie-112663.webp"
-      },
-      {
         "title": "Marvel's Daredevil",
         "year": "2015",
         "rating": 4.5,
@@ -2754,7 +2754,7 @@
         "rating": 5,
         "done": false,
         "state": "",
-        "eps": 2,
+        "eps": null,
         "watched": null,
         "logged": "2026-12-06T14:48:24.000Z",
         "url": "https://trakt.tv/shows/arcane",
@@ -2780,7 +2780,7 @@
         "rating": 5,
         "done": false,
         "state": "",
-        "eps": 2,
+        "eps": null,
         "watched": null,
         "logged": "2026-12-06T14:48:24.000Z",
         "url": "https://trakt.tv/shows/arcane",
@@ -2811,6 +2811,18 @@
         "poster": "data/thumbs/serie-77938.webp"
       },
       {
+        "title": "Marvel's The Punisher",
+        "year": "2017",
+        "rating": 4,
+        "done": false,
+        "state": "",
+        "eps": 10,
+        "watched": "2026-12-13T22:35:00.000Z",
+        "logged": "2026-12-13T22:35:00.000Z",
+        "url": "https://trakt.tv/shows/marvel-s-the-punisher",
+        "poster": "data/thumbs/serie-112663.webp"
+      },
+      {
         "title": "The Boys",
         "year": "2019",
         "rating": 4,
@@ -2821,29 +2833,17 @@
         "logged": "2026-12-08T09:40:02.000Z",
         "url": "https://trakt.tv/shows/the-boys-2019",
         "poster": "data/thumbs/serie-139960.webp"
-      },
-      {
-        "title": "The Amazing Digital Circus",
-        "year": "2023",
-        "rating": 4,
-        "done": false,
-        "state": "",
-        "eps": 7,
-        "watched": null,
-        "logged": "2026-12-07T03:49:33.000Z",
-        "url": "https://trakt.tv/shows/the-amazing-digital-circus",
-        "poster": "data/thumbs/serie-233619.webp"
       }
     ],
     "stats": {
       "series": 12,
       "episodes": 25,
-      "minutes": 1006,
+      "minutes": 1209,
       "src": {
         "watched": 12,
         "history": 25,
         "ratings": 12,
-        "at": "2026-12-14T08:28:18.639Z"
+        "at": "2026-12-14T12:00:13.118Z"
       },
       "avg": 4.1
     }
