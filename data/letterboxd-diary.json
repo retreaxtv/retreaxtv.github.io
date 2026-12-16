@@ -3,6 +3,34 @@
  "complete": true,
  "entries": [
   {
+   "id": "letterboxd-review-1633793611",
+   "title": "The Hunger Games: Sunrise on the Reaping",
+   "year": "2026",
+   "rating": 4.5,
+   "liked": true,
+   "watched": "2026-12-16",
+   "rewatch": false,
+   "url": "https://letterboxd.com/retreax/film/the-hunger-games-sunrise-on-the-reaping/",
+   "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/8/2/6/9/2/1182692-the-hunger-games-sunrise-on-the-reaping-0-600-0-900-crop.jpg?v=91001efc76",
+   "text": "Haymitch ist wirklich ein so goated Charakter. Kann sein ich habe noch nie einen Charakter so viel leiden sehen wie ihn. Optisch war der Film wieder absolut Peak und der meiner Meinung nach Beste Film mit Catching Fire aus der Tribute von Panem Reihe",
+   "spoiler": false,
+   "runtime": 159
+  },
+  {
+   "id": "letterboxd-watch-1633790319",
+   "title": "Avengers: Doomsday",
+   "year": "2026",
+   "rating": 4,
+   "liked": false,
+   "watched": "2026-12-16",
+   "rewatch": false,
+   "url": "https://letterboxd.com/retreax/film/avengers-doomsday/",
+   "poster": "https://a.ltrbxd.com/resized/film-poster/9/0/3/8/8/9/903889-avengers-doomsday-0-600-0-900-crop.jpg?v=200498b411",
+   "text": "",
+   "spoiler": false,
+   "runtime": 152
+  },
+  {
    "id": "letterboxd-watch-1617218311",
    "title": "Chronicle",
    "year": "2012",

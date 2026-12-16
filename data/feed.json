@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T16:48:52.918Z",
+  "updated": "2026-12-16T18:51:48.256Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -72,6 +72,30 @@
   ],
   "reviews": [
     {
+      "title": "The Hunger Games: Sunrise on the Reaping",
+      "year": "2026",
+      "rating": 4.5,
+      "liked": true,
+      "rewatch": false,
+      "watched": "2026-12-16",
+      "url": "https://letterboxd.com/retreax/film/the-hunger-games-sunrise-on-the-reaping/",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/8/2/6/9/2/1182692-the-hunger-games-sunrise-on-the-reaping-0-600-0-900-crop.jpg?v=91001efc76",
+      "text": "Haymitch ist wirklich ein so goated Charakter. Kann sein ich habe noch nie einen Charakter so viel leiden sehen wie ihn. Optisch war der Film wieder absolut Peak und der meiner Meinung nach Beste Film mit Catching Fire aus der Tribute von Panem Reihe",
+      "spoiler": false
+    },
+    {
+      "title": "Avengers: Doomsday",
+      "year": "2026",
+      "rating": 4,
+      "liked": false,
+      "rewatch": false,
+      "watched": "2026-12-16",
+      "url": "https://letterboxd.com/retreax/film/avengers-doomsday/",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/9/0/3/8/8/9/903889-avengers-doomsday-0-600-0-900-crop.jpg?v=200498b411",
+      "text": "",
+      "spoiler": false
+    },
+    {
       "title": "Interstellar",
       "year": "2014",
       "rating": 5,
@@ -118,43 +142,19 @@
       "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/5/6/0/16560-cars-2-0-600-0-900-crop.jpg?v=cb91a3561f",
       "text": "James Bond mit Autos - Hook ist der absolute Goat in dem Film. Es hat absolut gar nichts mit dem ersten Teil und Piston Cups zutun aber dieser Themenwechsel ist trotzdem gut gelungen find ich. Kommt aber auch ein gutes Stück Nostalgie mit sich",
       "spoiler": false
-    },
-    {
-      "title": "Zootopia 2",
-      "year": "2025",
-      "rating": 3,
-      "liked": false,
-      "rewatch": false,
-      "watched": "2025-12-28",
-      "url": "https://letterboxd.com/retreax/film/zootopia-2/",
-      "poster": "https://a.ltrbxd.com/resized/film-poster/9/7/7/3/4/2/977342-zootopia-2-0-600-0-900-crop.jpg?v=00a15a97bc",
-      "text": "",
-      "spoiler": false
-    },
-    {
-      "title": "Zootopia",
-      "year": "2016",
-      "rating": 4,
-      "liked": false,
-      "rewatch": false,
-      "watched": "2025-12-28",
-      "url": "https://letterboxd.com/retreax/film/zootopia/",
-      "poster": "https://a.ltrbxd.com/resized/film-poster/1/9/2/4/1/0/192410-zootopia-0-600-0-900-crop.jpg?v=e22eae9a2a",
-      "text": "",
-      "spoiler": false
     }
   ],
   "lbStats": {
     "since": "2025-12-28",
     "year": "2026",
-    "yearCount": 87,
+    "yearCount": 89,
     "yearComplete": true,
-    "monthCount": 5,
+    "monthCount": 7,
     "monthComplete": true,
-    "total": 89,
+    "total": 91,
     "avg": 3.7,
-    "likes": 14,
-    "minutes": 10136,
+    "likes": 15,
+    "minutes": 10447,
     "top": [
       {
         "title": "The Batman",
@@ -211,6 +211,19 @@
         "runtime": 98
       },
       {
+        "title": "The Hunger Games: Sunrise on the Reaping",
+        "year": "2026",
+        "rating": 4.5,
+        "liked": true,
+        "watched": "2026-12-16",
+        "rewatch": false,
+        "url": "https://letterboxd.com/retreax/film/the-hunger-games-sunrise-on-the-reaping/",
+        "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/8/2/6/9/2/1182692-the-hunger-games-sunrise-on-the-reaping-0-600-0-900-crop.jpg?v=91001efc76",
+        "text": "Haymitch ist wirklich ein so goated Charakter. Kann sein ich habe noch nie einen Charakter so viel leiden sehen wie ihn. Optisch war der Film wieder absolut Peak und der meiner Meinung nach Beste Film mit Catching Fire aus der Tribute von Panem Reihe",
+        "spoiler": false,
+        "runtime": 159
+      },
+      {
         "title": "The Hunger Games: Catching Fire",
         "year": "2013",
         "watched": "2026-12-01",
@@ -223,20 +236,6 @@
         "poster": "https://a.ltrbxd.com/resized/sm/upload/0a/6m/bl/rt/esWEsDI83IYqUBGSN69hb4A1Vfu-0-600-0-900-crop.jpg?v=a9ecd05d8f",
         "spoiler": false,
         "runtime": 146
-      },
-      {
-        "title": "Coraline",
-        "year": "2009",
-        "watched": "2026-11-01",
-        "rating": 4.5,
-        "rewatch": false,
-        "liked": true,
-        "text": "So ein wunderschöner Film. Man muss wirklich bedenken, dass alles Handgemacht ist und es so viel  Arbeit sein muss etwas so darzustellen. Einfach nur unglaublich. Auch die Geschichte rund um die fehlende Aufmerksamkeit von Coralines Eltern, die sie in der anderen Welt findet, ist sehr gut umgesetzt 😼",
-        "boxd": "https://boxd.it/h65lyj",
-        "url": "https://letterboxd.com/retreax/film/coraline/",
-        "poster": "https://a.ltrbxd.com/resized/film-poster/4/2/7/7/9/42779-coraline-0-600-0-900-crop.jpg?v=b792483e2a",
-        "spoiler": false,
-        "runtime": 100
       }
     ]
   },
@@ -2842,7 +2841,7 @@
         "watched": 12,
         "history": 25,
         "ratings": 12,
-        "at": "2026-12-16T16:48:52.911Z"
+        "at": "2026-12-16T18:51:48.249Z"
       },
       "avg": 4.1
     }
