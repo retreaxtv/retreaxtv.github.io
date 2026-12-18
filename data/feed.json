@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T08:56:47.725Z",
+  "updated": "2026-12-18T10:43:20.874Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -2541,6 +2541,18 @@
   "series": {
     "recent": [
       {
+        "title": "Daredevil: Born Again",
+        "year": "2025",
+        "rating": 3.5,
+        "done": false,
+        "state": "",
+        "eps": 8,
+        "watched": null,
+        "logged": "2026-12-18T10:40:59.000Z",
+        "url": "https://trakt.tv/shows/daredevil-born-again",
+        "poster": "data/thumbs/serie-195845.webp"
+      },
+      {
         "title": "Marvel's The Punisher",
         "year": "2017",
         "rating": 4,
@@ -2570,7 +2582,7 @@
         "rating": 4,
         "done": false,
         "state": "",
-        "eps": 4,
+        "eps": 3,
         "watched": null,
         "logged": "2026-12-07T03:49:33.000Z",
         "url": "https://trakt.tv/shows/the-amazing-digital-circus",
@@ -2582,7 +2594,7 @@
         "rating": 3.5,
         "done": false,
         "state": "",
-        "eps": 4,
+        "eps": null,
         "watched": null,
         "logged": "2026-12-06T16:02:08.000Z",
         "url": "https://trakt.tv/shows/your-friendly-neighborhood-spider-man",
@@ -2599,21 +2611,21 @@
         "logged": "2026-12-06T15:16:08.000Z",
         "url": "https://trakt.tv/shows/dragons",
         "poster": "data/thumbs/serie-44060.webp"
-      },
-      {
-        "title": "Money Heist",
-        "year": "2017",
-        "rating": 3.5,
-        "done": false,
-        "state": "",
-        "eps": null,
-        "watched": null,
-        "logged": "2026-12-06T15:15:13.000Z",
-        "url": "https://trakt.tv/shows/money-heist",
-        "poster": "data/thumbs/serie-118572.webp"
       }
     ],
     "all": [
+      {
+        "title": "Daredevil: Born Again",
+        "year": "2025",
+        "rating": 3.5,
+        "done": false,
+        "state": "",
+        "eps": 8,
+        "watched": null,
+        "logged": "2026-12-18T10:40:59.000Z",
+        "url": "https://trakt.tv/shows/daredevil-born-again",
+        "poster": "data/thumbs/serie-195845.webp"
+      },
       {
         "title": "Marvel's The Punisher",
         "year": "2017",
@@ -2644,7 +2656,7 @@
         "rating": 4,
         "done": false,
         "state": "",
-        "eps": 4,
+        "eps": 3,
         "watched": null,
         "logged": "2026-12-07T03:49:33.000Z",
         "url": "https://trakt.tv/shows/the-amazing-digital-circus",
@@ -2656,7 +2668,7 @@
         "rating": 3.5,
         "done": false,
         "state": "",
-        "eps": 4,
+        "eps": null,
         "watched": null,
         "logged": "2026-12-06T16:02:08.000Z",
         "url": "https://trakt.tv/shows/your-friendly-neighborhood-spider-man",
@@ -2728,7 +2740,7 @@
         "rating": 3.5,
         "done": false,
         "state": "",
-        "eps": 7,
+        "eps": 4,
         "watched": null,
         "logged": "2026-12-06T15:10:52.000Z",
         "url": "https://trakt.tv/shows/visionquest",
@@ -2834,14 +2846,14 @@
       }
     ],
     "stats": {
-      "series": 12,
+      "series": 13,
       "episodes": 25,
-      "minutes": 1209,
+      "minutes": 1306,
       "src": {
-        "watched": 12,
+        "watched": 13,
         "history": 25,
-        "ratings": 12,
-        "at": "2026-12-18T08:56:47.719Z"
+        "ratings": 13,
+        "at": "2026-12-18T10:43:20.647Z"
       },
       "avg": 4.1
     }
