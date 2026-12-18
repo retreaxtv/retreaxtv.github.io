@@ -15,6 +15,7 @@
   bar.addEventListener('click', (e) => { const b = e.target.closest('button[data-game]'); if (b) show(b.dataset.game); });
 
   window.rxGame = {
+    show: (g) => show(g, false),
     ready(g) {
       const b = bar.querySelector(`button[data-game="${g}"]`);
       if (!b) return;

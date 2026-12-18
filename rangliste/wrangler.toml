@@ -6,3 +6,12 @@ compatibility_date = "2026-12-01"
 binding = "DB"
 database_name = "retreax-rangliste"
 database_id = "ead0950a-2d95-4436-b9aa-4f6389ec289e"
+
+# 1v1 in der Timeline (Räume und Warteschlange)
+[[durable_objects.bindings]]
+name = "DUEL"
+class_name = "Duel"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Duel"]
