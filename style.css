@@ -482,3 +482,4 @@ body.cinema .jump{display:none}
 .pz-duel{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
 .pz-duel .pz-lead,.pz-duel .pz-note{margin:0}
 #pzDuelBtn{margin-top:14px}
+.pz-sent-btns{display:flex;flex-wrap:wrap;gap:8px}

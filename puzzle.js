@@ -218,7 +218,8 @@
       if (!BOARD || !live || !state.won) return '';
       const sent = store.get('pzSent:' + day, null);
       if (sent) return `<div class="pz-sent-box"><p class="pz-sent">✓ Eingetragen als <b>${esc(sent.name)}</b> · +${sent.points} Punkte</p>
-          <button type="button" class="btn ghost pz-board-btn" id="pzBoardBtn">🏆 Monatliche Rangliste</button></div>`;
+          <span class="pz-sent-btns"><button type="button" class="btn ghost pz-board-btn" id="pzBoardBtn">🏆 Monatliche Rangliste</button>
+          <button type="button" class="btn ghost pz-board-btn" id="pzDuelBtn2">⚔️ 1v1-Modus</button></span></div>`;
       return `<form class="pz-rank" id="pzRank" autocomplete="off">
           <label class="visually-hidden" for="pzName">Dein Name für die Rangliste</label>
           <input type="text" id="pzName" maxlength="20" placeholder="Dein Name" value="${esc(store.get('pzName', ''))}">
@@ -313,6 +314,7 @@
       res.closest('.pz-side').classList.toggle('board-mode', state.done && boardView);
       if (!state.done) return;
       if (boardView) {
+        $('pzDuelBtn').hidden = true;
         res.innerHTML = boardHtml();
         $('pzBoardBack').addEventListener('click', () => { boardView = false; render(); });
         loadBoard();
@@ -344,6 +346,9 @@
       $('pzRank')?.addEventListener('submit', sendRank);
       autoRank();
       $('pzBoardBtn')?.addEventListener('click', () => { boardView = true; render(); });
+      // 1v1-Modus steht dann rechts neben der Rangliste statt darunter
+      $('pzDuelBtn').hidden = !!$('pzDuelBtn2');
+      $('pzDuelBtn2')?.addEventListener('click', () => window.rxDuel?.menu('cover'));
       $('pzShare').addEventListener('click', async () => {
         const text = share();
         const b = $('pzShare');
