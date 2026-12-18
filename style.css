@@ -486,7 +486,12 @@ body.cinema .jump{display:none}
 .vs-kinds{display:flex;flex-wrap:wrap;gap:8px}
 .vs-kind{position:relative}
 .vs-kind input{position:absolute;opacity:0;pointer-events:none}
-.vs-kind span{display:inline-block;padding:8px 16px;border-radius:999px;border:2px solid var(--line);font-weight:700;cursor:pointer;user-select:none;transition:background .15s,border-color .15s}
-.vs-kind input:checked+span{background:var(--bulb);border-color:var(--bulb);color:#3a1a2a}
+/* Jede Kategorie mit eigener Farbe; aus = nur farbiger Rand */
+.vs-kind[data-kind="film"]{--k:#ff9f43}
+.vs-kind[data-kind="series"]{--k:#ff5c8a}
+.vs-kind[data-kind="game"]{--k:#2ed47a}
+.vs-kind[data-kind="anime"]{--k:#5aa9ff}
+.vs-kind span{display:inline-block;padding:8px 16px;border-radius:999px;border:2px solid color-mix(in srgb,var(--k,var(--line)) 55%,transparent);color:var(--k,var(--ink));font-weight:700;cursor:pointer;user-select:none;transition:background .15s,border-color .15s,color .15s}
+.vs-kind input:checked+span{background:var(--k,var(--bulb));border-color:var(--k,var(--bulb));color:#1d1020}
 .vs-kind input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
 .vs-only{font-weight:400;color:var(--soft)}

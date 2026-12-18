@@ -57,7 +57,7 @@
           <button type="button" class="btn ghost" data-vs="menu">Abbrechen</button>
         </div>`,
       setup: `<p class="pz-lead">Welche Kategorien sollen im Duell vorkommen? Tippe an, was du drin haben willst.</p>
-        <div class="vs-kinds" role="group" aria-label="Kategorien">${KINDS.map(([k, l]) => `<label class="vs-kind"><input type="checkbox" value="${k}" ${kinds.includes(k) ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>
+        <div class="vs-kinds" role="group" aria-label="Kategorien">${KINDS.map(([k, l]) => `<label class="vs-kind" data-kind="${k}"><input type="checkbox" value="${k}" ${kinds.includes(k) ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>
         <div class="pz-actions">
           <button type="button" class="btn pz-go" data-vs="create">🔗 Link erstellen</button>
           <button type="button" class="btn ghost" data-vs="menu">Zurück</button>
