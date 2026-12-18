@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18T11:22:02.954Z",
+  "updated": "2026-12-18T12:58:21.185Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -2541,6 +2541,42 @@
   "series": {
     "recent": [
       {
+        "title": "The Falcon and the Winter Soldier",
+        "year": "2021",
+        "rating": 3,
+        "done": false,
+        "state": "",
+        "eps": null,
+        "watched": null,
+        "logged": "2026-12-18T11:09:08.000Z",
+        "url": "https://trakt.tv/shows/the-falcon-and-the-winter-soldier",
+        "poster": "data/thumbs/serie-146573.webp"
+      },
+      {
+        "title": "Moon Knight",
+        "year": "2022",
+        "rating": 4,
+        "done": false,
+        "state": "",
+        "eps": null,
+        "watched": null,
+        "logged": "2026-12-18T11:08:30.000Z",
+        "url": "https://trakt.tv/shows/moon-knight",
+        "poster": "data/thumbs/serie-151840.webp"
+      },
+      {
+        "title": "Hawkeye",
+        "year": "2021",
+        "rating": 3,
+        "done": false,
+        "state": "",
+        "eps": null,
+        "watched": null,
+        "logged": "2026-12-18T11:08:01.000Z",
+        "url": "https://trakt.tv/shows/hawkeye-2021",
+        "poster": "data/thumbs/serie-146415.webp"
+      },
+      {
         "title": "Daredevil: Born Again",
         "year": "2025",
         "rating": 3.5,
@@ -2575,45 +2611,45 @@
         "logged": "2026-12-08T09:40:02.000Z",
         "url": "https://trakt.tv/shows/the-boys-2019",
         "poster": "data/thumbs/serie-139960.webp"
-      },
-      {
-        "title": "The Amazing Digital Circus",
-        "year": "2023",
-        "rating": 4,
-        "done": false,
-        "state": "",
-        "eps": 3,
-        "watched": null,
-        "logged": "2026-12-07T03:49:33.000Z",
-        "url": "https://trakt.tv/shows/the-amazing-digital-circus",
-        "poster": "data/thumbs/serie-233619.webp"
-      },
-      {
-        "title": "Your Friendly Neighborhood Spider-Man",
-        "year": "2025",
-        "rating": 3.5,
-        "done": false,
-        "state": "",
-        "eps": null,
-        "watched": null,
-        "logged": "2026-12-06T16:02:08.000Z",
-        "url": "https://trakt.tv/shows/your-friendly-neighborhood-spider-man",
-        "poster": "data/thumbs/serie-191188.webp"
-      },
-      {
-        "title": "Dragons",
-        "year": "2012",
-        "rating": 4,
-        "done": false,
-        "state": "",
-        "eps": null,
-        "watched": null,
-        "logged": "2026-12-06T15:16:08.000Z",
-        "url": "https://trakt.tv/shows/dragons",
-        "poster": "data/thumbs/serie-44060.webp"
       }
     ],
     "all": [
+      {
+        "title": "The Falcon and the Winter Soldier",
+        "year": "2021",
+        "rating": 3,
+        "done": false,
+        "state": "",
+        "eps": null,
+        "watched": null,
+        "logged": "2026-12-18T11:09:08.000Z",
+        "url": "https://trakt.tv/shows/the-falcon-and-the-winter-soldier",
+        "poster": "data/thumbs/serie-146573.webp"
+      },
+      {
+        "title": "Moon Knight",
+        "year": "2022",
+        "rating": 4,
+        "done": false,
+        "state": "",
+        "eps": null,
+        "watched": null,
+        "logged": "2026-12-18T11:08:30.000Z",
+        "url": "https://trakt.tv/shows/moon-knight",
+        "poster": "data/thumbs/serie-151840.webp"
+      },
+      {
+        "title": "Hawkeye",
+        "year": "2021",
+        "rating": 3,
+        "done": false,
+        "state": "",
+        "eps": null,
+        "watched": null,
+        "logged": "2026-12-18T11:08:01.000Z",
+        "url": "https://trakt.tv/shows/hawkeye-2021",
+        "poster": "data/thumbs/serie-146415.webp"
+      },
       {
         "title": "Daredevil: Born Again",
         "year": "2025",
@@ -2833,29 +2869,29 @@
         "poster": "data/thumbs/serie-112663.webp"
       },
       {
-        "title": "The Boys",
-        "year": "2019",
+        "title": "Moon Knight",
+        "year": "2022",
         "rating": 4,
         "done": false,
         "state": "",
         "eps": null,
         "watched": null,
-        "logged": "2026-12-08T09:40:02.000Z",
-        "url": "https://trakt.tv/shows/the-boys-2019",
-        "poster": "data/thumbs/serie-139960.webp"
+        "logged": "2026-12-18T11:08:30.000Z",
+        "url": "https://trakt.tv/shows/moon-knight",
+        "poster": "data/thumbs/serie-151840.webp"
       }
     ],
     "stats": {
-      "series": 13,
-      "episodes": 342,
-      "minutes": 16924,
+      "series": 16,
+      "episodes": 360,
+      "minutes": 17854,
       "src": {
-        "watched": 13,
+        "watched": 16,
         "history": 25,
-        "ratings": 13,
-        "at": "2026-12-18T11:22:02.948Z"
+        "ratings": 16,
+        "at": "2026-12-18T12:58:20.817Z"
       },
-      "avg": 4.1
+      "avg": 3.9
     }
   }
 }
