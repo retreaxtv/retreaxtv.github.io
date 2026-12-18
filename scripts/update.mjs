@@ -747,6 +747,7 @@ async function series(cfg) {
   await mkdir(THUMBS, { recursive: true });
   const have = new Set(await readdir(THUMBS));
   const list = [];
+  let fullMinutes = 0;
   for (const [id, e] of shows) {
     const s = e.show;
     let poster = '';
@@ -779,6 +780,8 @@ async function series(cfg) {
       }
     }
     const aired = s.aired_episodes || 0;
+    // Stunden so gerechnet, als wäre jede Serie komplett geschaut: alle bisher ausgestrahlten Folgen × Folgenlänge
+    fullMinutes += aired * (s.runtime || 0);
     list.push({
       title: s.title,
       year: s.year ? String(s.year) : '',
@@ -803,7 +806,7 @@ async function series(cfg) {
     stats: {
       series: list.length,
       episodes: stats?.episodes?.watched || list.reduce((n, x) => n + (x.eps || 0), 0),
-      minutes: Math.max(stats?.episodes?.minutes || 0, histMinutes),
+      minutes: fullMinutes || Math.max(stats?.episodes?.minutes || 0, histMinutes),
       src,
       avg: rated.length ? Math.round(rated.reduce((s, x) => s + x.rating, 0) / rated.length * 10) / 10 : null
     }
