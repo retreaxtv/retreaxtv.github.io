@@ -24,7 +24,8 @@
   const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
   const shift = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
   const dayNo = (d) => Math.round((Date.parse(d) - Date.parse(START)) / 864e5) + 1;
-  const hash = (s) => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const fnv = (s) => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const mix = (s) => { let h = fnv(s); h ^= h >>> 16; h = Math.imul(h, 0x7feb352d); h ^= h >>> 15; h = Math.imul(h, 0x846ca68b); h ^= h >>> 16; return h >>> 0; };
   const stars = (r) => r ? '★'.repeat(Math.floor(r)) + (r % 1 >= 0.5 ? '½' : '') : '';
   const fmtDay = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const fmtWeekday = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('de-DE', { weekday: 'long', timeZone: 'UTC' });
@@ -80,11 +81,27 @@
     return out.filter((x) => { const k = x.kind + '|' + norm(x.title); if (seen.has(k)) return false; seen.add(k); return true; });
   }
 
-  // Das Rätsel eines Tages: der Titel mit dem kleinsten Hash aus Datum und Titel.
-  // Neue Einträge verschieben die Auswahl so nur selten.
-  const pick = (list, day, skip) => list
-    .filter((x) => !skip.has(x.poster))
-    .reduce((best, x) => { const h = hash(SEED + '|' + day + '|' + x.kind + '|' + x.title); return !best || h < best.h ? { x, h } : best; }, null)?.x;
+  // Welches Cover an welchem Tag dran ist, steht in data/puzzle.json (vom Update-Skript ein paar Tage im Voraus
+  // festgelegt, nie mehr geändert). Fehlt ein Tag dort noch, wird er genauso berechnet wie in scripts/puzzle-plan.mjs:
+  // innerhalb von 30 Tagen wiederholt sich kein Cover.
+  const GAP = 30;
+  const itemKey = (x) => x.kind + '|' + norm(x.title);
+  const order = (list, days, d) => {
+    const recent = new Set();
+    for (let i = 1; i <= GAP; i++) { const p = days[shift(d, -i)]; if (p) recent.add(itemKey(p)); }
+    return list.filter((x) => !recent.has(itemKey(x)))
+      .map((x) => ({ x, h: mix(SEED + '|' + d + '|' + x.kind + '|' + x.title) }))
+      .sort((a, b) => a.h - b.h).map((c) => c.x);
+  };
+  const plan = (list, fixed, upTo) => {
+    const days = { ...fixed };
+    const known = Object.keys(days).sort();
+    for (let d = known.length ? shift(known[known.length - 1], 1) : START; d <= upTo; d = shift(d, 1)) {
+      const best = order(list, days, d)[0];
+      if (best) days[d] = { kind: best.kind, title: best.title };
+    }
+    return days;
+  };
 
   const loadImg = (src) => new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = src; });
 
@@ -93,6 +110,7 @@
     if (!section) return;
     const list = await (window.rxPool = pool());
     if (list.length < 10) return; // zu wenig Cover für ein Rätsel
+    const fixed = (await getJSON('data/puzzle.json', { days: {} })).days || {};
 
     const canvas = $('pzCanvas');
     const ctx = canvas.getContext('2d');
@@ -310,12 +328,14 @@
 
     // Rätsel eines Tages laden (heute oder aus dem Archiv)
     const open = async (d) => {
-      const bad = new Set();
+      // Geplantes Cover des Tages; lädt sein Bild nicht, das nächste aus der Reihenfolge
+      const days = plan(list, fixed, d);
+      const p = days[d];
+      const planned = p && list.find((x) => itemKey(x) === itemKey(p));
+      const options = [...new Set([planned, ...order(list, days, d)].filter(Boolean))].slice(0, 5);
       let a, im;
-      for (let i = 0; i < 5 && !im; i++) {
-        a = pick(list, d, bad);
-        if (!a) return false;
-        try { im = await loadImg(a.poster); } catch { bad.add(a.poster); }
+      for (const x of options) {
+        try { im = await loadImg(x.poster); a = x; break; } catch {}
       }
       if (!im) return false;
       boardView = false;

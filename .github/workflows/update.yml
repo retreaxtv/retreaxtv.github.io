@@ -5,7 +5,7 @@ on:
     - cron: "17 */2 * * *"   # alle 2 Stunden
   workflow_dispatch:          # manuell über den Actions-Tab
   push:
-    paths: ["config.json", "scripts/update.mjs"]    # sofort, wenn sich Einstellungen oder das Skript ändern
+    paths: ["config.json", "scripts/update.mjs", "scripts/puzzle-plan.mjs"]    # sofort, wenn sich Einstellungen oder das Skript ändern
 
 permissions:
   contents: write

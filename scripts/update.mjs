@@ -5,6 +5,7 @@
 import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { updatePlan } from './puzzle-plan.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CONFIG = process.argv[2] || join(ROOT, 'config.json');
@@ -881,3 +882,7 @@ else {
   await writeFile(OUT, JSON.stringify({ updated: new Date().toISOString(), ...feed }, null, 2) + '\n');
   console.log('data/feed.json aktualisiert.');
 }
+
+// Cover-Rätsel: die nächsten Tage festlegen (ohne Wiederholung innerhalb von 30 Tagen)
+try { const n = await updatePlan(ROOT); if (n) console.log('✓ Cover-Rätsel: ' + n + ' Tag(e) neu geplant'); }
+catch (e) { warn('Cover-Rätsel-Plan: ' + e.message); }

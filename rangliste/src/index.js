@@ -25,7 +25,11 @@ const cors = (origin) => ({
 
 const norm = (s) => String(s || '').toLocaleLowerCase('de').normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
-const hash = (s) => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const fnv = (s) => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const mix = (s) => { let h = fnv(s); h ^= h >>> 16; h = Math.imul(h, 0x7feb352d); h ^= h >>> 15; h = Math.imul(h, 0x846ca68b); h ^= h >>> 16; return h >>> 0; };
+const shift = (d, n) => new Date(Date.parse(d) + n * 864e5).toISOString().slice(0, 10);
+const START = '2026-12-06';
+const GAP = 30;
 const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
 // --- Gleiche Titel-Auswahl wie puzzle.js ---
@@ -54,7 +58,7 @@ function animeGroups(list) {
 }
 async function pool() {
   const get = async (p, fb) => { try { const r = await fetch(SITE + '/' + p, { cf: { cacheTtl: 300 } }); return r.ok ? await r.json() : fb; } catch { return fb; } };
-  const [feed, diary] = await Promise.all([get('data/feed.json', {}), get('data/letterboxd-diary.json', { entries: [] })]);
+  const [feed, diary, planned] = await Promise.all([get('data/feed.json', {}), get('data/letterboxd-diary.json', { entries: [] }), get('data/puzzle.json', { days: {} })]);
   const out = [];
   const add = (list, kind) => { for (const x of list || []) if (x && x.title && x.poster) out.push({ title: x.title, alt: x.alt || '', poster: x.poster, kind }); };
   add(diary.entries, 'film');
@@ -62,12 +66,34 @@ async function pool() {
   add(feed.games && feed.games.all, 'game');
   out.push(...animeGroups((feed.anime && feed.anime.all) || []));
   const seen = new Set();
-  return out.filter((x) => { const k = x.kind + '|' + norm(x.title); if (seen.has(k)) return false; seen.add(k); return true; });
+  const list = out.filter((x) => { const k = x.kind + '|' + norm(x.title); if (seen.has(k)) return false; seen.add(k); return true; });
+  return { list, fixed: planned.days || {} };
 }
-// Die ersten Kandidaten des Tages (der Browser nimmt den nächsten, wenn ein Cover nicht lädt)
-const candidates = (list, day, n = 3) => list
-  .map((x) => ({ x, h: hash(SEED + '|' + day + '|' + x.kind + '|' + x.title) }))
-  .sort((a, b) => a.h - b.h).slice(0, n).map((c) => c.x);
+// Gleiche Planung wie scripts/puzzle-plan.mjs und puzzle.js: data/puzzle.json, sonst berechnet, keine Wiederholung in 30 Tagen
+const itemKey = (x) => x.kind + '|' + norm(x.title);
+const order = (list, days, d) => {
+  const recent = new Set();
+  for (let i = 1; i <= GAP; i++) { const p = days[shift(d, -i)]; if (p) recent.add(itemKey(p)); }
+  return list.filter((x) => !recent.has(itemKey(x)))
+    .map((x) => ({ x, h: mix(SEED + '|' + d + '|' + x.kind + '|' + x.title) }))
+    .sort((a, b) => a.h - b.h).map((c) => c.x);
+};
+const plan = (list, fixed, upTo) => {
+  const days = { ...fixed };
+  const known = Object.keys(days).sort();
+  for (let d = known.length ? shift(known[known.length - 1], 1) : START; d <= upTo; d = shift(d, 1)) {
+    const best = order(list, days, d)[0];
+    if (best) days[d] = { kind: best.kind, title: best.title };
+  }
+  return days;
+};
+// Geplantes Cover des Tages und die nächsten (der Browser nimmt das nächste, wenn ein Bild nicht lädt)
+const candidates = ({ list, fixed }, day, n = 3) => {
+  const days = plan(list, fixed, day);
+  const p = days[day];
+  const planned = p && list.find((x) => itemKey(x) === itemKey(p));
+  return [...new Set([planned, ...order(list, days, day)].filter(Boolean))].slice(0, n + 1);
+};
 const answersOf = (x) => [x.title, x.alt, ...(x.answers || [])].filter(Boolean).map(norm);
 
 // --- Name prüfen ---
