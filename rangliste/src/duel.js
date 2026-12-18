@@ -8,6 +8,7 @@
 import { pool, checkName, norm } from './index.js';
 
 export const GAMES = ['tl', 'cover', 'hl'];
+const KINDS = ['film', 'series', 'game', 'anime'];
 const ROUNDS = 5, N = 4, MAX = 6, CHAIN = 300;
 const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), (b) => LETTERS[b % LETTERS.length]).join('');
@@ -67,6 +68,7 @@ export class Duel {
     this.waiting = null; // Warteschlange: { ws, id }
     this.players = []; // Raum: { ws, name, round, points, tries, out, wantsAgain }
     this.type = null;
+    this.kinds = KINDS; // beim Einladen wählbar: nur bestimmte Kategorien
     this.game = null;
   }
 
@@ -74,11 +76,12 @@ export class Duel {
     const url = new URL(req.url);
     const name = checkName(url.searchParams.get('name')).name || 'Gast';
     const type = GAMES.includes(url.searchParams.get('game')) ? url.searchParams.get('game') : 'tl';
+    const picked = String(url.searchParams.get('kinds') || '').split(',').filter((k) => KINDS.includes(k));
     const pair = new WebSocketPair();
     const [client, ws] = Object.values(pair);
     ws.accept();
     if (url.pathname === '/duel/queue') this.queue(ws, String(url.searchParams.get('id') || '').slice(0, 80));
-    else this.join(ws, name, type);
+    else this.join(ws, name, type, picked.length ? picked : KINDS);
     return new Response(null, { status: 101, webSocket: client });
   }
 
@@ -102,9 +105,9 @@ export class Duel {
   }
 
   // --- Raum ---
-  join(ws, name, type) {
+  join(ws, name, type, kinds) {
     this.players = this.players.filter((p) => !p.gone);
-    if (!this.players.length) this.type = type;
+    if (!this.players.length) { this.type = type; this.kinds = kinds; }
     const fail = (msg) => { send(ws, { t: 'error', msg }); try { ws.close(1000, 'abgelehnt'); } catch {} };
     if (this.players.length >= 2) return fail('Dieses Duell ist schon voll.');
     if (this.type !== type) return fail('Dieser Link gehört zu einem anderen Minigame.');
@@ -126,14 +129,14 @@ export class Duel {
 
   async start() {
     const { list } = await pool();
-    const game = DEAL[this.type](list);
+    const game = DEAL[this.type](list.filter((x) => this.kinds.includes(x.kind)));
     if (this.players.length < 2) return;
-    if (!game) { for (const p of this.players) send(p.ws, { t: 'error', msg: 'Gerade können keine Cover verteilt werden.' }); return; }
+    if (!game) { for (const p of this.players) send(p.ws, { t: 'error', msg: 'In den gewählten Kategorien gibt es zu wenige Cover für dieses Spiel.' }); return; }
     this.game = { ...game, ended: false };
     const names = this.players.map((p) => p.name);
     this.players.forEach((p, i) => {
       Object.assign(p, { round: 0, points: 0, tries: 0, out: false, wantsAgain: false });
-      send(p.ws, { t: 'start', game: this.type, you: i, names, cards: game.show, first: game.first });
+      send(p.ws, { t: 'start', game: this.type, you: i, names, kinds: this.kinds, cards: game.show, first: game.first });
     });
   }
 

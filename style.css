@@ -483,3 +483,10 @@ body.cinema .jump{display:none}
 .pz-duel .pz-lead,.pz-duel .pz-note{margin:0}
 #pzDuelBtn{margin-top:14px}
 .pz-sent-btns{display:flex;flex-wrap:wrap;gap:8px}
+.vs-kinds{display:flex;flex-wrap:wrap;gap:8px}
+.vs-kind{position:relative}
+.vs-kind input{position:absolute;opacity:0;pointer-events:none}
+.vs-kind span{display:inline-block;padding:8px 16px;border-radius:999px;border:2px solid var(--line);font-weight:700;cursor:pointer;user-select:none;transition:background .15s,border-color .15s}
+.vs-kind input:checked+span{background:var(--bulb);border-color:var(--bulb);color:#3a1a2a}
+.vs-kind input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.vs-only{font-weight:400;color:var(--soft)}

@@ -9,6 +9,8 @@
     cover: 'Ihr bekommt beide dieselben 5 Cover aus meinen Reviews. 1. Versuch 6 Punkte, 2. Versuch 5 Punkte … 6. Versuch 1 Punkt. Wer am Ende mehr Punkte hat, gewinnt.',
     hl: 'Ihr bekommt beide dieselben Cover. Es geht so lange, bis einer falsch liegt und der andere mehr Punkte hat.'
   };
+  const KINDS = [['film', 'Filme'], ['series', 'Serien'], ['game', 'Games'], ['anime', 'Anime']];
+  const kindNames = (ks) => KINDS.filter(([k]) => ks.includes(k)).map(([, l]) => l).join(', ');
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const store = {
     get: (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } },
@@ -21,6 +23,8 @@
   const games = {}; // g → { panel, lobby, start, msg, redraw, solo }
   let duel = null; // { game, you, names, cards, opp: { round, points, out }, end, left, meAgain, oppAgain }
   let ws = null, ping = null, cur = null, view = '', code = '', note = '';
+  // Beim Einladen gewählte Kategorien (bleiben im Browser gespeichert)
+  let kinds = store.get('duelKinds', KINDS.map(([k]) => k));
 
   const hangUp = () => {
     clearInterval(ping); ping = null;
@@ -52,9 +56,16 @@
           <button type="button" class="btn pz-go" data-vs="host">🔗 Freund einladen</button>
           <button type="button" class="btn ghost" data-vs="menu">Abbrechen</button>
         </div>`,
+      setup: `<p class="pz-lead">Welche Kategorien sollen im Duell vorkommen? Tippe an, was du drin haben willst.</p>
+        <div class="vs-kinds" role="group" aria-label="Kategorien">${KINDS.map(([k, l]) => `<label class="vs-kind"><input type="checkbox" value="${k}" ${kinds.includes(k) ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div>
+        <div class="pz-actions">
+          <button type="button" class="btn pz-go" data-vs="create">🔗 Link erstellen</button>
+          <button type="button" class="btn ghost" data-vs="menu">Zurück</button>
+        </div>`,
       host: `<p class="pz-lead">Schick diesen Link an deinen Gegner. Sobald er ihn öffnet, geht es los.</p>
         <div class="tl-link"><input id="vsLink" readonly value="${esc(location.origin + location.pathname + '#' + cur + '-' + code)}">
           <button type="button" class="btn pz-go" data-vs="copy">Kopieren</button></div>
+        <p class="pz-note">Kategorien: ${kindNames(kinds)}</p>
         <p class="pz-lead tl-wait">Warte auf deinen Gegner ${dots}</p>
         <button type="button" class="btn ghost" data-vs="menu">Abbrechen</button>`
     }[view];
@@ -81,10 +92,10 @@
     };
     ping = setInterval(() => { try { w.send('{"t":"ping"}'); } catch {} }, 25000);
   };
-  const enterRoom = (c, name) => {
+  const enterRoom = (c, name, ks) => {
     code = c;
     const g = cur;
-    connect(`/duel/room/${c}?game=${g}&name=${encodeURIComponent(name)}`, (m) => {
+    connect(`/duel/room/${c}?game=${g}&name=${encodeURIComponent(name)}${ks ? '&kinds=' + ks.join(',') : ''}`, (m) => {
       if (m.t === 'error') { hangUp(); view = 'menu'; note = m.msg; render(); return; }
       if (m.t === 'wait') return;
       const G = games[g];
@@ -104,6 +115,15 @@
       else return G.msg(m);
       G.redraw();
     });
+  };
+
+  // Reichen die Cover der gewählten Kategorien für das Spiel? (gleiche Grenzen wie auf dem Server)
+  const enough = async (g, ks) => {
+    const list = (await window.rxPool).filter((x) => ks.includes(x.kind));
+    if (g === 'cover') return list.length >= 5;
+    if (g === 'hl') { const r = list.filter((x) => x.rating && !x.dropped); return r.length >= 20 && new Set(r.map((x) => x.rating)).size > 1; }
+    const years = new Set(list.map((x) => parseInt(x.year, 10)).filter((y) => y >= 1900 && y <= 2100));
+    return list.length >= 20 && years.size >= 8;
   };
 
   const open = (g, v) => {
@@ -136,16 +156,23 @@
       });
     }
     if (act === 'host') {
-      let name = myName() || 'Gast';
-      if (document.getElementById('vsName')) { name = saveName(); if (!name) return; }
+      if (document.getElementById('vsName') && !saveName()) return;
       hangUp();
+      view = 'setup'; note = ''; render();
+    }
+    if (act === 'create') {
+      const name = myName() || 'Gast';
+      const ks = [...document.querySelectorAll('.vs-kind input:checked')].map((i) => i.value);
+      if (!ks.length) { note = 'Wähl mindestens eine Kategorie aus.'; return render(); }
+      kinds = ks; store.set('duelKinds', ks);
+      if (!(await enough(cur, ks))) { note = `In ${kindNames(ks)} gibt es zu wenige Cover für dieses Spiel. Nimm noch eine Kategorie dazu.`; return render(); }
       try {
         const r = await fetch(`${API}/duel/new`);
         const c = (await r.json()).code;
         if (!c) throw new Error();
         view = 'host'; note = ''; code = c; render();
-        enterRoom(c, name);
-      } catch { view = 'menu'; note = 'Der Server ist gerade nicht erreichbar. Versuch es später nochmal.'; render(); }
+        enterRoom(c, name, ks);
+      } catch { view = 'setup'; note = 'Der Server ist gerade nicht erreichbar. Versuch es später nochmal.'; render(); }
     }
     if (act === 'join') { const name = saveName(); if (!name) return; note = ''; enterRoom(code, name); }
     if (act === 'copy') {
@@ -186,7 +213,7 @@
     send: (m) => { if (ws) ws.send(JSON.stringify(m)); return !!ws; },
     leave,
     // Anzeige oben im Duell: "Du gegen X"
-    head: (d) => `<b>⚔️ Du gegen ${esc(d.names[1 - d.you])}</b>`,
+    head: (d) => `<b>⚔️ Du gegen ${esc(d.names[1 - d.you])}</b>${d.kinds && d.kinds.length < KINDS.length ? ` <span class="vs-only">· nur ${kindNames(d.kinds)}</span>` : ''}`,
     oppName: (d) => esc(d.names[1 - d.you]),
     // Ende des Duells oder Gegner weg: Ergebnis und Knöpfe; sonst ''
     status(d) {
