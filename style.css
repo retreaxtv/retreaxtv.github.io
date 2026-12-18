@@ -474,3 +474,11 @@ body.cinema .jump{display:none}
 .pz-actions .btn:disabled{opacity:.45;cursor:default}
 @media (max-width:860px){.hl.tl{grid-template-columns:1fr;grid-template-areas:"side" "row" "act";grid-template-rows:none}}
 @media (max-width:560px){.tl-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 1v1-Modus (vs.js): Lobby über dem jeweiligen Spiel */
+.vs-lobby{display:none}
+.vs-on>.vs-lobby{display:flex}
+.vs-on>:not(.vs-lobby){display:none!important}
+.pz-duel{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.pz-duel .pz-lead,.pz-duel .pz-note{margin:0}
+#pzDuelBtn{margin-top:14px}

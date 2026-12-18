@@ -130,6 +130,9 @@
 
     // Aktuelles Rätsel
     let day, no, answer, img, state, key, live, timer;
+    // 1v1-Modus (vs.js): 5 zufällige Cover, der Server prüft die Tipps
+    let duel = null, dRound = 0, dPoints = 0, pending = null;
+    const ROUNDS = 5;
 
     const draw = () => {
       const W = canvas.width, H = canvas.height;
@@ -164,7 +167,7 @@
 
     const finish = (won) => {
       state.done = true; state.won = won;
-      if (!live) return; // Archiv-Rätsel zählen nicht für die Statistik
+      if (!live || duel) return; // Archiv-Rätsel zählen nicht für die Statistik
       const st = stats();
       if (st.last !== day) {
         st.played++;
@@ -279,6 +282,33 @@
       clearInterval(timer);
       const res = $('pzResult');
       res.hidden = !state.done;
+      $('pzDuelBtn').hidden = !!duel;
+      $('pzDuel').hidden = !duel;
+      if (duel) {
+        $('pzArchive').hidden = true;
+        res.closest('.pz-side').classList.remove('board-mode');
+        const D = window.rxDuel, opp = D.oppName(duel);
+        $('pzDuel').innerHTML = `<p class="pz-lead">${D.head(duel)}</p>
+          <dl class="pz-stats hl-score tl-score">
+            <div><dt>Cover</dt><dd>${Math.min(dRound + 1, ROUNDS)}/${ROUNDS}</dd></div>
+            <div><dt>Du</dt><dd>${dPoints}</dd></div>
+            <div><dt>${opp}</dt><dd>${duel.opp.points}</dd></div>
+          </dl>
+          <p class="pz-note">${opp}: ${duel.opp.round >= ROUNDS ? 'fertig' : `Cover ${duel.opp.round + 1}/${ROUNDS}`}</p>`;
+        const status = D.status(duel);
+        if (status) { $('pzForm').hidden = true; res.hidden = false; }
+        if (res.hidden) { res.innerHTML = ''; return; }
+        const last = dRound >= ROUNDS - 1;
+        const g = state.guesses.at(-1);
+        res.innerHTML = `${state.done ? `<p class="pz-verdict">${state.won ? `Richtig! +${MAX + 1 - state.guesses.length} Punkte.` : 'Leider nicht erraten.'}</p>
+          <p class="pz-answer"><a href="${esc(answer.url)}" target="_blank" rel="noopener">${esc(answer.title)}</a> <span class="year">${esc(answer.year)}</span>
+            <span class="pill">${KIND[answer.kind]}</span>${answer.rating ? ` <span class="stars">${stars(answer.rating)}</span>` : ''}</p>` : ''}
+          ${status || (last
+            ? `<p class="pz-note tl-wait">Warte auf ${opp} ${D.dots}</p>`
+            : '<div class="pz-actions"><button type="button" class="btn pz-go" id="pzNextDuel">Nächstes Cover</button></div>')}`;
+        $('pzNextDuel')?.addEventListener('click', () => { if (state.done && dRound < ROUNDS - 1) { dRound++; duelCover(); } });
+        return;
+      }
       archive();
       res.closest('.pz-side').classList.toggle('board-mode', state.done && boardView);
       if (!state.done) return;
@@ -352,6 +382,11 @@
 
     const guess = (type, text) => {
       if (state.done) return;
+      if (duel) {
+        if (pending || duel.end || duel.left) return;
+        if (window.rxDuel.send({ t: 'guess', text, skip: type === 'skip' })) pending = { type, text };
+        return;
+      }
       const right = type === 'guess' && [answer.title, answer.alt, ...(answer.answers || [])].some((t) => t && norm(t) === norm(text));
       state.guesses.push({ type: right ? 'right' : type === 'skip' ? 'skip' : 'wrong', text });
       if (right) finish(true);
@@ -399,6 +434,31 @@
       const b = e.target.closest('button[data-day]');
       if (!b) return;
       if (await open(b.dataset.day)) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // --- 1v1-Modus ---
+    const duelCover = async () => {
+      const c = duel.cards[dRound];
+      try { img = await loadImg(c.poster); } catch { img = new Image(); }
+      answer = { kind: c.kind, year: c.year, title: '', url: '' };
+      state = { guesses: [], done: false, won: false };
+      pending = null;
+      $('pzMsg').textContent = ''; $('pzInput').value = '';
+      render();
+    };
+    $('pzDuelBtn').addEventListener('click', () => window.rxDuel?.menu('cover'));
+    window.rxDuel?.register('cover', $('gmCover'), {
+      start: (d) => { duel = d; dRound = 0; dPoints = 0; clearInterval(timer); duelCover(); },
+      msg: (m) => {
+        if (m.t !== 'guessed' || !duel || !pending) return;
+        state.guesses.push({ type: m.right ? 'right' : pending.type === 'skip' ? 'skip' : 'wrong', text: pending.text });
+        pending = null;
+        dPoints = m.points;
+        if (m.done) { state.done = true; state.won = m.right; answer = m.answer; }
+        render();
+      },
+      redraw: () => duel && render(),
+      solo: () => { duel = null; pending = null; open(today()); }
     });
 
     if (await open(today())) section.hidden = false;

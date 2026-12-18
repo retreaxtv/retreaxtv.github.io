@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261218e">
+<link rel="stylesheet" href="style.css?v=20261218f">
 </head>
 <body>
 
@@ -103,6 +103,7 @@
         <div class="pz-cover"><canvas id="pzCanvas" width="300" height="450" role="img" aria-label="Verpixeltes Cover"></canvas></div>
         <div class="pz-side">
           <p class="pz-lead">Erkennst du das Cover? Es ist ein Film, eine Serie, ein Game oder ein Anime, den ich bewertet habe. Mit jedem falschen Tipp wird das Bild schärfer. Du hast 6 Versuche.</p>
+          <div class="pz-duel" id="pzDuel" hidden></div>
           <ol class="pz-tries" id="pzTries" aria-label="Deine Versuche"></ol>
           <p class="pz-hint" id="pzHint" aria-live="polite"></p>
           <form class="pz-form" id="pzForm" autocomplete="off">
@@ -119,6 +120,7 @@
           </form>
           <p class="pz-msg" id="pzMsg" aria-live="polite"></p>
           <div class="pz-result" id="pzResult" aria-live="polite" hidden></div>
+          <button type="button" class="btn ghost tl-duel-btn" id="pzDuelBtn">⚔️ 1v1-Modus</button>
         </div>
       </div>
       <div class="pz-archive" id="pzArchive" hidden>
@@ -126,8 +128,8 @@
         <ul class="pz-days" id="pzArchiveList"></ul>
       </div>
       </div>
-      <div class="hl" id="gmHL" hidden></div>
-      <div class="hl tl" id="gmTL" hidden></div>
+      <div id="gmHL" hidden><div class="hl" id="hlBody"></div></div>
+      <div id="gmTL" hidden><div class="hl tl" id="tlBody"></div></div>
     </div>
   </section>
 
@@ -182,11 +184,12 @@
   <p class="legal"><a href="datenschutz.html">Datenschutz</a> · <a href="nutzungsbedingungen.html">Nutzungsbedingungen</a></p>
 </footer>
 
-<script src="app.js?v=20261218e"></script>
-<script src="puzzle.js?v=20261218e" defer></script>
-<script src="games.js?v=20261218e" defer></script>
-<script src="hl.js?v=20261218e" defer></script>
-<script src="tl.js?v=20261218e" defer></script>
-<script src="nav.js?v=20261218e" defer></script>
+<script src="app.js?v=20261218f"></script>
+<script src="vs.js?v=20261218f" defer></script>
+<script src="puzzle.js?v=20261218f" defer></script>
+<script src="games.js?v=20261218f" defer></script>
+<script src="hl.js?v=20261218f" defer></script>
+<script src="tl.js?v=20261218f" defer></script>
+<script src="nav.js?v=20261218f" defer></script>
 </body>
 </html>

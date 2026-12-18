@@ -4,7 +4,7 @@
 // Der Worker rechnet das Rätsel des Tages selbst nach (gleiche Auswahl wie puzzle.js) und glaubt dem
 // Browser keine Punkte. Punkte: 1. Versuch 6, 2. Versuch 5, … 6. Versuch 1.
 
-import { Duel, newCode } from './duel.js';
+import { Duel, newCode, GAMES } from './duel.js';
 export { Duel };
 
 const SITE = 'https://retreax.de';
@@ -26,7 +26,7 @@ const cors = (origin) => ({
   vary: 'origin'
 });
 
-const norm = (s) => String(s || '').toLocaleLowerCase('de').normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+export const norm = (s) => String(s || '').toLocaleLowerCase('de').normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
 const fnv = (s) => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 const mix = (s) => { let h = fnv(s); h ^= h >>> 16; h = Math.imul(h, 0x7feb352d); h ^= h >>> 15; h = Math.imul(h, 0x846ca68b); h ^= h >>> 16; return h >>> 0; };
@@ -55,7 +55,9 @@ function animeGroups(list) {
     return {
       title: baseTitle(rep.title), alt: rep.alt ? baseTitle(rep.alt) : '',
       answers: g.items.flatMap((x) => [x.title, x.alt, ...(x.parts || []).flatMap((p) => [p.title, p.alt])]).filter(Boolean),
-      poster, kind: 'anime', year: rep.year || ''
+      poster, kind: 'anime', year: rep.year || '', url: rep.url || '',
+      rating: rep.rating || null,
+      dropped: rep.state === 'Abgebrochen'
     };
   }).filter(Boolean);
 }
@@ -63,7 +65,7 @@ export async function pool() {
   const get = async (p, fb) => { try { const r = await fetch(SITE + '/' + p, { cf: { cacheTtl: 300 } }); return r.ok ? await r.json() : fb; } catch { return fb; } };
   const [feed, diary, planned] = await Promise.all([get('data/feed.json', {}), get('data/letterboxd-diary.json', { entries: [] }), get('data/puzzle.json', { days: {} })]);
   const out = [];
-  const add = (list, kind) => { for (const x of list || []) if (x && x.title && x.poster) out.push({ title: x.title, alt: x.alt || '', year: x.year || '', poster: x.poster, kind }); };
+  const add = (list, kind) => { for (const x of list || []) if (x && x.title && x.poster) out.push({ title: x.title, alt: x.alt || '', year: x.year || '', url: x.url || x.boxd || '', rating: x.rating || null, poster: x.poster, kind }); };
   add(diary.entries, 'film');
   add(feed.series && feed.series.all, 'series');
   add(feed.games && feed.games.all, 'game');
@@ -170,7 +172,8 @@ export default {
       if (room || url.pathname === '/duel/queue') {
         if (req.headers.get('upgrade') !== 'websocket') return json({ error: 'Nur per WebSocket.' }, 426, origin);
         if (!ORIGINS.includes(origin)) return json({ error: 'Nicht erlaubt.' }, 403, origin);
-        const id = env.DUEL.idFromName(room ? 'room:' + room[1] : 'lobby');
+        const game = GAMES.includes(url.searchParams.get('game')) ? url.searchParams.get('game') : 'tl';
+        const id = env.DUEL.idFromName(room ? 'room:' + room[1] : 'lobby:' + game);
         return env.DUEL.get(id).fetch(req);
       }
       if (req.method === 'POST' && url.pathname === '/submit') return await submit(req, env, origin);
