@@ -453,7 +453,8 @@
           const st = sr && sr.stats;
           if (!st) return [];
           const t = [['Serien', num(st.series)]];
-          if (st.episodes) t.push(['Folgen', num(st.episodes)]);
+          const fav = ((sr && sr.all) || []).filter((x) => x.rating >= 5).length;
+          if (fav) t.push(['Volle 5 ★', num(fav)]);
           if (st.avg) t.push(['Ø Bewertung', `${String(st.avg).replace('.', ',')} ★`]);
           if (st.minutes) t.push(['Geschaute Stunden', `~ ${num(Math.round(st.minutes / 60))}`]);
           return t;
