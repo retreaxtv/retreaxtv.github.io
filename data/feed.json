@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T22:39:04.622Z",
+  "updated": "2026-12-20T00:59:59.151Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -72,6 +72,18 @@
   ],
   "reviews": [
     {
+      "title": "Dune: Part Two",
+      "year": "2024",
+      "rating": 4,
+      "liked": false,
+      "rewatch": false,
+      "watched": "2026-12-19",
+      "url": "https://letterboxd.com/retreax/film/dune-part-two/",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/6/1/7/4/4/3/617443-dune-part-two-0-600-0-900-crop.jpg?v=cc533700f8",
+      "text": "",
+      "spoiler": false
+    },
+    {
       "title": "Ray Gunn",
       "year": "2026",
       "rating": 3.5,
@@ -130,31 +142,19 @@
       "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/8/2/6/9/2/1182692-the-hunger-games-sunrise-on-the-reaping-0-600-0-900-crop.jpg?v=91001efc76",
       "text": "Haymitch ist wirklich ein so goated Charakter. Kann sein ich habe noch nie einen Charakter so viel leiden sehen wie ihn. Optisch war der Film wieder absolut Peak und der meiner Meinung nach Beste Film mit Catching Fire aus der Tribute von Panem Reihe",
       "spoiler": false
-    },
-    {
-      "title": "Avengers: Doomsday",
-      "year": "2026",
-      "rating": 3,
-      "liked": false,
-      "rewatch": false,
-      "watched": "2026-12-16",
-      "url": "https://letterboxd.com/retreax/film/avengers-doomsday/",
-      "poster": "https://a.ltrbxd.com/resized/film-poster/9/0/3/8/8/9/903889-avengers-doomsday-0-600-0-900-crop.jpg?v=200498b411",
-      "text": "",
-      "spoiler": false
     }
   ],
   "lbStats": {
     "since": "2025-12-28",
     "year": "2026",
-    "yearCount": 93,
+    "yearCount": 94,
     "yearComplete": true,
-    "monthCount": 11,
+    "monthCount": 12,
     "monthComplete": true,
-    "total": 95,
+    "total": 96,
     "avg": 3.7,
     "likes": 15,
-    "minutes": 10930,
+    "minutes": 11097,
     "top": [
       {
         "title": "The Batman",
@@ -2889,7 +2889,7 @@
         "watched": 16,
         "history": 25,
         "ratings": 16,
-        "at": "2026-12-19T22:39:04.616Z"
+        "at": "2026-12-20T00:59:59.143Z"
       },
       "avg": 3.9
     }
