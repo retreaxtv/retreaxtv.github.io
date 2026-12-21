@@ -3,6 +3,20 @@
  "complete": true,
  "entries": [
   {
+   "id": "letterboxd-review-1644662320",
+   "title": "Klaus",
+   "year": "2019",
+   "rating": 4.5,
+   "liked": false,
+   "watched": "2026-12-21",
+   "rewatch": false,
+   "url": "https://letterboxd.com/retreax/film/klaus/",
+   "poster": "https://a.ltrbxd.com/resized/film-poster/4/3/8/7/5/1/438751-klaus-0-600-0-900-crop.jpg?v=f935de3efa",
+   "text": "Wunderschöne Animation. Peak Musik. Absolut tolle Charaktere und so eine schöne Entwicklung",
+   "spoiler": false,
+   "runtime": 97
+  },
+  {
    "id": "letterboxd-review-1639652302",
    "title": "Ray Gunn",
    "year": "2026",
