@@ -3,6 +3,20 @@
  "complete": true,
  "entries": [
   {
+   "id": "letterboxd-review-1646825519",
+   "title": "The Polar Express",
+   "year": "2004",
+   "rating": 3.5,
+   "liked": false,
+   "watched": "2026-12-22",
+   "rewatch": false,
+   "url": "https://letterboxd.com/retreax/film/the-polar-express/",
+   "poster": "https://a.ltrbxd.com/resized/film-poster/4/8/8/8/3/48883-the-polar-express-0-600-0-900-crop.jpg?v=3f712d66a6",
+   "text": "Mein Kindheits Weihnachtsfilm. Goated Musik. „Erste Klasse“ - ich brauche diesen Kakao ☕️",
+   "spoiler": false,
+   "runtime": 100
+  },
+  {
    "id": "letterboxd-review-1644662320",
    "title": "Klaus",
    "year": "2019",

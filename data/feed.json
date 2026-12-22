@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T18:57:39.255Z",
+  "updated": "2026-12-22T20:51:32.964Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -72,6 +72,18 @@
   ],
   "reviews": [
     {
+      "title": "The Polar Express",
+      "year": "2004",
+      "rating": 3.5,
+      "liked": false,
+      "rewatch": false,
+      "watched": "2026-12-22",
+      "url": "https://letterboxd.com/retreax/film/the-polar-express/",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/4/8/8/8/3/48883-the-polar-express-0-600-0-900-crop.jpg?v=3f712d66a6",
+      "text": "Mein Kindheits Weihnachtsfilm. Goated Musik. „Erste Klasse“ - ich brauche diesen Kakao ☕️",
+      "spoiler": false
+    },
+    {
       "title": "Klaus",
       "year": "2019",
       "rating": 4.5,
@@ -130,31 +142,19 @@
       "poster": "https://a.ltrbxd.com/resized/film-poster/6/1/9/5/1/0/619510-the-hunger-games-the-ballad-of-songbirds-snakes-0-600-0-900-crop.jpg?v=180f24b89f",
       "text": "",
       "spoiler": false
-    },
-    {
-      "title": "The Punisher: One Last Kill",
-      "year": "2026",
-      "rating": 3,
-      "liked": false,
-      "rewatch": false,
-      "watched": "2026-12-18",
-      "url": "https://letterboxd.com/retreax/film/the-punisher-one-last-kill/",
-      "poster": "https://a.ltrbxd.com/resized/film-poster/1/3/1/7/4/7/0/1317470-untitled-the-punisher-special-0-600-0-900-crop.jpg?v=5a39a454db",
-      "text": "",
-      "spoiler": false
     }
   ],
   "lbStats": {
     "since": "2025-12-28",
     "year": "2026",
-    "yearCount": 95,
+    "yearCount": 96,
     "yearComplete": true,
-    "monthCount": 13,
+    "monthCount": 14,
     "monthComplete": true,
-    "total": 97,
+    "total": 98,
     "avg": 3.7,
     "likes": 15,
-    "minutes": 11194,
+    "minutes": 11294,
     "top": [
       {
         "title": "The Batman",
@@ -2888,7 +2888,7 @@
         "watched": 16,
         "history": 25,
         "ratings": 16,
-        "at": "2026-12-22T18:57:39.249Z"
+        "at": "2026-12-22T20:51:32.957Z"
       },
       "avg": 3.9
     }
