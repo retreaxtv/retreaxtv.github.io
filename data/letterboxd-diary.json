@@ -3,6 +3,20 @@
  "complete": true,
  "entries": [
   {
+   "id": "letterboxd-watch-1664085754",
+   "title": "A Minecraft Movie",
+   "year": "2025",
+   "rating": 2,
+   "liked": false,
+   "watched": "2026-12-29",
+   "rewatch": true,
+   "url": "https://letterboxd.com/retreax/film/a-minecraft-movie/1/",
+   "poster": "https://a.ltrbxd.com/resized/film-poster/8/5/4/6/9/1/854691-a-minecraft-movie-0-600-0-900-crop.jpg?v=074e7fed9e",
+   "text": "",
+   "spoiler": false,
+   "runtime": 101
+  },
+  {
    "id": "letterboxd-review-1646825519",
    "title": "The Polar Express",
    "year": "2004",
