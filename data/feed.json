@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T20:50:53.368Z",
+  "updated": "2026-12-29T22:42:29.092Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -72,6 +72,18 @@
   ],
   "reviews": [
     {
+      "title": "Ray Gunn",
+      "year": "2026",
+      "rating": 4,
+      "liked": false,
+      "rewatch": true,
+      "watched": "2026-12-29",
+      "url": "https://letterboxd.com/retreax/film/ray-gunn/1/",
+      "poster": "https://a.ltrbxd.com/resized/film-poster/8/4/4/9/1/6/844916-ray-gunn-0-600-0-900-crop.jpg?v=fa18cd163d",
+      "text": "",
+      "spoiler": false
+    },
+    {
       "title": "A Minecraft Movie",
       "year": "2025",
       "rating": 2,
@@ -130,31 +142,19 @@
       "poster": "https://a.ltrbxd.com/resized/film-poster/8/4/4/9/1/6/844916-ray-gunn-0-600-0-900-crop.jpg?v=fa18cd163d",
       "text": "Hat echt Spaß gemacht zu schauen. Die krass moderne Welt zu sehen war sehr interessant vor allem zur heutigen Zeit mit AI. Die Welt im Film ist ja von Menschen, sowie von Alien besetzt und wir sehen, dass dort Unterschiede gemacht werden und beide jeweils anders behandelt werden. Aber nicht jeder Mensch sieht die Aliens mit angewiderten Augen. Unser Main Character hat sogar einen Alien als Partner und ist wohl einer der wenigen Menschen die „noch in den Spiegel schauen“ können. Coole Musik und die Visuals waren auch sehr geil. An manchen stellen war der Film etwas vorhersehbar aber das hat mich nicht wirklich gestört.",
       "spoiler": false
-    },
-    {
-      "title": "Dune",
-      "year": "2021",
-      "rating": 4,
-      "liked": false,
-      "rewatch": false,
-      "watched": "2026-12-18",
-      "url": "https://letterboxd.com/retreax/film/dune-2021/",
-      "poster": "https://a.ltrbxd.com/resized/sm/upload/nx/8b/vs/gc/cDbNAY0KM84cxXhmj8f0dLWza3t-0-600-0-900-crop.jpg?v=49eed12751",
-      "text": "",
-      "spoiler": false
     }
   ],
   "lbStats": {
     "since": "2025-12-28",
     "year": "2026",
-    "yearCount": 97,
+    "yearCount": 98,
     "yearComplete": true,
-    "monthCount": 15,
+    "monthCount": 16,
     "monthComplete": true,
-    "total": 99,
+    "total": 100,
     "avg": 3.7,
     "likes": 15,
-    "minutes": 11395,
+    "minutes": 11515,
     "top": [
       {
         "title": "The Batman",
@@ -2888,7 +2888,7 @@
         "watched": 16,
         "history": 25,
         "ratings": 16,
-        "at": "2026-12-29T20:50:53.362Z"
+        "at": "2026-12-29T22:42:29.087Z"
       },
       "avg": 3.9
     }
