@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T22:44:51.739Z",
+  "updated": "2027-01-01T01:12:48.351Z",
   "youtube": [],
   "posts": [],
   "instagram": [
@@ -146,10 +146,10 @@
   ],
   "lbStats": {
     "since": "2025-12-28",
-    "year": "2026",
-    "yearCount": 98,
+    "year": "2027",
+    "yearCount": 0,
     "yearComplete": true,
-    "monthCount": 16,
+    "monthCount": 0,
     "monthComplete": true,
     "total": 100,
     "avg": 3.7,
@@ -2888,7 +2888,7 @@
         "watched": 16,
         "history": 25,
         "ratings": 16,
-        "at": "2026-12-31T22:44:51.730Z"
+        "at": "2027-01-01T01:12:48.346Z"
       },
       "avg": 3.9
     }
